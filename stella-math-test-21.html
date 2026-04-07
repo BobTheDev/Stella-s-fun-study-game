@@ -153,7 +153,7 @@
     let petPaused = false;
     
     const GameConfig = {
-        maxLevel: 20, maxPets: 10, keepPercent: 0.8,
+        maxLevel: 50, maxPets: 10, keepPercent: 0.8,
         hStop: 55, hSlow: 105, sFactor: 0.3
     };
 
@@ -270,7 +270,7 @@
 
         const req = { f: 15 + currentLevel * 5, c: 20 + currentLevel * 8 };
         const nextBtn = document.getElementById('next-level-btn');
-        if (currentLevel >= 20) {
+        if (currentLevel >= 50) {
             document.getElementById('next-req-text').innerText = t('maxL');
             nextBtn.style.display = 'none';
         } else {
@@ -291,6 +291,9 @@
             if (currentLevel === 3) rewardId = "Golden Lab";
             if (currentLevel === 5) rewardId = "White Fox";
             if (currentLevel === 7) rewardId = "Ruby Dragon";
+            if (currentLevel === 10) rewardId = "Mini Pig";
+            if (currentLevel === 14) rewardId = "Panda Bear";
+            if (currentLevel === 18) rewardId = "Bluebird";
 
             if (rewardId) {
                 const petData = ShopData.pets.find(p => p.id === rewardId);
