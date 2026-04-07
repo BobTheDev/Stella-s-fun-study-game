@@ -15,7 +15,10 @@
 Language affects:
 1. UI text strings (titles, labels, buttons) — use `getLangText(key)` for translations.
 2. Math problem generation — Chinese mode uses 中文 characters in problems; English uses digits/words.
-3. Pet names and descriptions are language-specific (see `petCatalog`).
+3. Pet translations live in `ShopData.pets[].zh/en` — not a separate catalog object.
+
+## Question Mixing (Levels 1-15)
+For levels 1-15, Math and English questions have a 50/50 random chance to appear. Levels >15 show only math problems. Both subjects are displayed together in the level hint bar (`hints[curLang][idx]`).
 
 ## Key Functions
 - `generateQuestion()`: Creates math problems (levels ≤4) or loads English questions from JSON files (`english-questions/`) for levels 5+. Respects `curLang` for text rendering.
