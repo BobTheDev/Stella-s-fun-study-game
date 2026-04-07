@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Stella's Adventure: Evolution v17.1</title>
+    <style>
+        html { font-size: 16px; }
+        * { user-select: none; box-sizing: border-box; }
+        body { margin: 0; overflow: hidden; background: #2c5a2a; font-family: 'Segoe UI', cursive, sans-serif; }
+        canvas { display: block; background: #9bcd6c; }
+        
+        /* UI Panels */
+        #ui-top-left {
+            position: absolute; top: 20px; left: 20px; pointer-events: none; z-index: 10;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .stat-group { display: flex; gap: 10px; }
+        .stat-box {
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px);
+            padding: 8px 16px; border-radius: 40px;
+            font-weight: bold; font-size: 1.1rem; color: #f9f3d9;
+            display: flex; align-items: center; gap: 8px;
+            border-left: 5px solid #ffb347; pointer-events: auto;
+        }
+        .total-flowers-box { font-size: 0.8rem; background: rgba(0,0,0,0.5); border-left: 3px solid #ffecb3; }
+        
+        .top-right-group { position: absolute; top: 20px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 10; }
+        .level-panel {
+            background: rgba(0, 0, 0, 0.75); padding: 8px 20px; border-radius: 40px;
+            display: flex; align-items: center; gap: 12px; border: 1px solid #ffd966;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #fff9ef; border-radius: 30px; display: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 4px solid #f7bc45;
+            z-index: 100; padding: 20px; max-height: 85vh; overflow-y: auto; width: 500px;
+        }
+        
+        /* Math Option Highlighting */
+        .option-btn {
+            display: block; width: 100%; padding: 12px; margin: 8px 0;
+            border: 3px solid #ffcf9a; border-radius: 60px;
+            background: white; cursor: pointer; font-size: 1.2rem; font-weight: bold;
+            transition: all 0.2s;
+        }
+        .option-btn.keyboard-focus {
+            border-color: #e67e22; background: #ffefcf; transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(230, 126, 34, 0.4);
+        }
+        .option-btn.correct-highlight {
+            background: #c8e6c9 !important; border-color: #4caf50 !important;
+        }
+
+        .item-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .item-btn {
+            padding: 8px; border: 2px solid #eeddbb; border-radius: 15px;
+            cursor: pointer; background: white; width: 110px; font-size: 0.75rem; font-weight: bold;
+            text-align: center;
+        }
+        .item-btn.active { background: #ff8c42 !important; color: white; border-color: #c55a1a; }
+        
+        #confirm-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 200;
+        }
+        .sys-btn { padding: 6px 15px; border-radius: 20px; border: none; cursor: pointer; font-weight: bold; background: #5a5a5a; color: white; }
+    </style>
+</head>
+<body>
+
+<div id="ui-top-left">
+    <div class="stat-group">
+        <div class="stat-box">💰 <span id="coin-count">0</span></div>
+        <div class="stat-box">🌸 <span id="flower-count">0</span></div>
+        <div class="stat-box">🍖 <span id="food-count">0</span></div>
+    </div>
+    <div class="stat-box total-flowers-box">🏆 <span id="label-total-flowers">总花朵</span>: <span id="total-flower-count">0</span></div>
+    <div id="pet-capacity-hint" style="color: white; font-size: 0.7rem; margin-top: 4px; text-shadow: 1px 1px 2px black;"></div>
+</div>
+
+<div class="top-right-group">
+    <div style="display:flex; gap: 5px;">
+        <button class="sys-btn" id="new-game-btn" style="background:#e74c3c">New Game</button>
+        <button class="sys-btn" id="lang-toggle" style="background:#4a90e2">EN/CN</button>
+    </div>
+    <div class="level-panel">
+        <div style="color:#ffecb3;">
+            <span id="label-level-text"></span> <strong id="current-level">1</strong>
+            <span id="debugIcon" style="cursor:pointer; margin-left:5px;" onclick="toggleDebug()">🔧</span>
+        </div>
+        <span id="next-req-text" style="font-size:0.75rem; color:#ffde9c;"></span>
+        <button id="next-level-btn" class="sys-btn" style="background:orange; color:black;">✨</button>
+    </div>
+</div>
+
+<div id="debug-modal" class="modal">
+    <h2 style="text-align:center">🛠 Debug Menu</h2>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="sys-btn" onclick="coins+=100;updateUI()">Add 100 Coins</button>
+        <button class="sys-btn" onclick="flowers+=50;updateUI()">Add 50 Flowers</button>
+        <button class="sys-btn" onclick="currentLevel++;updateUI()">Level Up</button>
+        <button class="sys-btn" onclick="localStorage.clear();location.reload();">Reset Game</button>
+        <button class="sys-btn" onclick="togglePetPause()" id="toggle-pet-pause">⏸️ Pause Pets</button>
+    </div>
+    <button onclick="closeAllModals()" class="sys-btn" style="display:block; margin:20px auto 0;">Close</button>
+</div>
+
+<div id="wardrobe" class="modal">
+    <h2 id="shop-title" style="text-align:center">🎪 Shop</h2>
+    <div id="shop-container"></div>
+    <div style="text-align:center; margin-top:15px;">
+        <button id="open-pets-btn" onclick="togglePets()" class="sys-btn" style="background:#f0a55a; color:black;">🐾 Pets</button>
+        <button onclick="closeAllModals()" class="sys-btn">Close [C]</button>
+    </div>
+</div>
+
+<div id="pet-panel" class="modal">
+    <h2 id="pet-title" style="text-align:center">🐾 My Pets</h2>
+    <div id="pet-list-container"></div>
+    <button onclick="closeAllModals()" class="sys-btn" style="display:block; margin:10px auto;">Close [P]</button>
+</div>
+
+<div id="math-modal" class="modal">
+    <div id="math-level-hint" style="text-align:center; font-size:0.75rem; color:#a0522d; margin-bottom:6px; font-weight:bold; letter-spacing:1px;"></div>
+    <div id="question-text" style="font-size:1.8rem; font-weight:bold; text-align:center; margin-bottom:15px;"></div>
+    <div id="options-container"></div>
+    <div id="feedback-box" style="text-align:center; font-weight:bold; height:20px;"></div>
+</div>
+
+<div id="confirm-modal">
+    <div style="background:white; padding:25px; border-radius:30px; text-align:center; border:4px solid #ffb347;">
+        <p id="confirm-text"></p>
+        <button id="confirm-yes" class="sys-btn" style="background:#4caf50;">Confirm</button>
+        <button id="confirm-no" class="sys-btn">Cancel</button>
+    </div>
+</div>
+
+<canvas id="gameCanvas"></canvas>
+
+<script>
+    // ---------- 配置与状态 ----------
+    let curLang = localStorage.getItem('stella_lang') || 'zh';
+    let coins = 0, flowers = 0, totalFlowers = 0, currentLevel = 1, petFood = 10;
+    let garden = [], trees = [], particles = [];
+    let equipped = { outfits: "Pink Dress", shoes: "Sneakers", hair: "Black Bob" };
+    let ownedItems = { outfits: {"Pink Dress": true}, shoes: {"Sneakers": true}, hair: {"Black Bob": true} };
+    let petsOwned = [], nextPetId = 1;
+    let menuOpen = false, petPanelOpen = false, mathActive = false, debugOpen = false, selectedMathIndex = 0;
+    let lastHungerTick = Date.now();
+    let petPaused = false;
+    
+    const GameConfig = {
+        maxLevel: 20, maxPets: 10, keepPercent: 0.8,
+        hStop: 55, hSlow: 105, sFactor: 0.3
+    };
+
+    const Texts = {
+        zh: {
+            nextReq: "🌼 需: 🌸{f} + 💰{c}", maxL: "已达满级", confirmBuy: "花费 💰{p} 购买 {n}？",
+            correct: "✨ 正确! +10金币 +1花朵", wrong: "❌ 错误! 答案是 {a}",
+            petLimit: "容量已满! (当前上限: {m})", rewardPet: "🎁 恭喜! 升级获得免费宠物: {n}!",
+            petHome: "🏠 待命", petFollow: "🐾 跟随", petRelease: "🍃 放生",
+            confirmRelease: "确定要让 {n} 回归森林吗？",
+            cat_outfit: "👗 传说神装", cat_shoe: "👟 疾风神鞋", cat_hair: "💇‍♀️ 幻彩发型", cat_pet: "🐾 圣兽伙伴", cat_supply: "🍎 补给物资",
+            hint: "键盘上下移动，空格/回车选择答案",
+            shopTitle: "🎪 奇幻嘉年华商店",
+            buyFood: "购买了宠物饼干！🍖+5",
+            labelLevel: "等级",
+            btnNewGame: "新游戏",
+            confirmNewGame: "确定要抹掉所有进度重新开始吗？"
+        },
+        en: {
+            nextReq: "🌼 Need: 🌸{f} + 💰{c}", maxL: "Max Level", confirmBuy: "Buy {n} for 💰{p}?",
+            correct: "✨ Correct! +10c +1f", wrong: "❌ Wrong! Was {a}",
+            petLimit: "Capacity full! (Max: {m})", rewardPet: "🎁 Level up bonus! Free pet: {n}!",
+            petHome: "🏠 Stay", petFollow: "🐾 Follow", petRelease: "🍃 Free",
+            confirmRelease: "Are you sure to release {n}?",
+            cat_outfit: "👗 Epic Outfits", cat_shoe: "👟 Swift Boots", cat_hair: "💇‍♀️ Magic Hair", cat_pet: "🐾 Holy Pets", cat_supply: "🍎 Supplies",
+            hint: "Use Arrows to move, Space/Enter to select",
+            shopTitle: "🎪 Fantasy Carnival Shop",
+            buyFood: "Bought Pet Biscuits! 🍖+5",
+            labelLevel: "Level",
+            btnNewGame: "New Game",
+            confirmNewGame: "Are you sure you want to erase all progress and start over?"
+        }
+    };
+
+    const ShopData = {
+        outfits: [
+            { id: "Pink Dress", zh: "粉樱梦境", en: "Cherry Dream", price: 0, unlock: 1, type: 'normal', color: "#ffb6c1" },
+            { id: "Leafy Cape", zh: "森林隐者斗篷", en: "Forest Ranger", price: 30, unlock: 2, type: 'normal', color: "#2e7d32" },
+            { id: "Star Suit", zh: "星魂战甲", en: "Astral Plate", price: 60, unlock: 5, type: 'sparkle', color: "#1a237e" },
+            { id: "Rainbow Cloak", zh: "银河棱镜神袍", en: "Prism Archmage", price: 80, unlock: 4, type: 'rainbow' },
+            { id: "Neon Runner", zh: "赛博霓虹战服", en: "Cyber Neon", price: 100, unlock: 8, type: 'trail', color: "#00e5ff" },
+            { id: "Dragon Knight", zh: "赤焰龙骑士", en: "Dragon Knight", price: 150, unlock: 12, type: 'sparkle', color: "#d32f2f" },
+            { id: "Abyss Shadow", zh: "幽冥暗影披风", en: "Abyss Shadow", price: 200, unlock: 15, type: 'trail', color: "#212121" }
+        ],
+        shoes: [
+            { id: "Sneakers", zh: "学徒布鞋", en: "Apprentice Shoes", price: 0, unlock: 1, effect: 'foot' },
+            { id: "Cloud Sandals", zh: "轻盈云端靴", en: "Cloud Jumpers", price: 20, unlock: 2, effect: 'cloud' },
+            { id: "Bubble Bounce", zh: "波纹漫步者", en: "Wave Walkers", price: 45, unlock: 6, effect: 'bubble' },
+            { id: "Fire Walkers", zh: "凤凰余烬靴", en: "Phoenix Embers", price: 50, unlock: 4, effect: 'fire' },
+            { id: "Star Sliders", zh: "星轨滑板鞋", en: "Star Drifters", price: 70, unlock: 8, effect: 'star' },
+            { id: "Rainbow Sneakers", zh: "极光奔跑者", en: "Aurora Chaser", price: 90, unlock: 10, effect: 'rainbow' },
+            { id: "Lava Stompers", zh: "熔岩粉碎者", en: "Lava Stompers", price: 130, unlock: 13, effect: 'fire' },
+            { id: "Void Steppers", zh: "虚空穿梭者", en: "Void Steppers", price: 180, unlock: 16, effect: 'star' }
+        ],
+        hair: [
+            { id: "Black Bob", zh: "初学者短发", en: "Junior Bob", price: 0, unlock: 1, color: "#111" },
+            { id: "Punk Blue", zh: "雷霆重金属", en: "Thunder Blue", price: 15, unlock: 3, color: "#4169e1", fx: 'electric' },
+            { id: "Golden Locks", zh: "圣光流金", en: "Golden Radiance", price: 20, unlock: 2, color: "#faf0be", fx: 'sparkle' },
+            { id: "Candy Twintails", zh: "缤纷糖果马尾", en: "Candy Twintails", price: 45, unlock: 4, color: "#ffb347", fx: 'candy' },
+            { id: "Rainbow Mix", zh: "极光变幻染", en: "Aurora Mix", price: 60, unlock: 6, color: 'rainbow', fx: 'rainbow' },
+            { id: "Frozen Spikes", zh: "冰晶之巅", en: "Frozen Spikes", price: 110, unlock: 11, color: "#e1f5fe", fx: 'sparkle' },
+            { id: "Flame Crown", zh: "余烬之冠", en: "Ember Crown", price: 160, unlock: 14, color: "#ff5722", fx: 'electric' }
+        ],
+        pets: [
+            { id: "Guinea Pig", zh: "花斑荷兰猪", en: "Guinea Pig", price: 20, unlock: 1, color: "#d4a96a" },
+            { id: "Calico Cat", zh: "虎斑小灵猫", en: "Spirit Cat", price: 30, unlock: 1, color: "#e67e22" },
+            { id: "Golden Lab", zh: "圣光金毛犬", en: "Light Hound", price: 40, unlock: 2, color: "#f1c40f" },
+            { id: "White Fox", zh: "极地幻影狐", en: "Frost Fox", price: 100, unlock: 3, color: "#ecf0f1" },
+            { id: "Ruby Dragon", zh: "烈焰红幼龙", en: "Ember Dragon", price: 150, unlock: 5, color: "#c0392b" }
+        ],
+        supplies: [
+            { id: "Pet Biscuit", zh: "超级宠物饼干", en: "Super Biscuit", price: 15, unlock: 1, amount: 5 }
+        ]
+    };
+
+    // ---------- 初始化与 UI ----------
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const player = { x: 300, y: 300, speed: 4.5, anim: 0, moving: false, idleTime: 0 };
+    const wizard = { x: 500, y: 300, r: 50, innerR: 15 };
+    let keys = {}, playerTrail = [], petTrails = [];
+    let mouseTarget = null; // 鼠标点击目标位置
+
+    function t(k) { return Texts[curLang][k] || k; }
+
+	function clampPlayer() {
+		const minX = 25, minY = 25;
+		const maxX = canvas.width - 25;
+		const maxY = canvas.height - 25;
+		player.x = Math.min(Math.max(player.x, minX), maxX);
+		player.y = Math.min(Math.max(player.y, minY), maxY);
+	}
+
+	function clampWizard() {
+		const r = wizard.r;
+		const minX = r, minY = r;
+		const maxX = canvas.width - r;
+		const maxY = canvas.height - r;
+		wizard.x = Math.min(Math.max(wizard.x, minX), maxX);
+		wizard.y = Math.min(Math.max(wizard.y, minY), maxY);
+	}
+
+    function updateUI() {
+        document.getElementById('coin-count').innerText = Math.floor(coins);
+        document.getElementById('flower-count').innerText = flowers;
+        document.getElementById('total-flower-count').innerText = totalFlowers;
+        document.getElementById('food-count').innerText = petFood;
+        document.getElementById('current-level').innerText = currentLevel;
+        document.getElementById('label-level-text').innerText = t('labelLevel');
+        document.getElementById('new-game-btn').innerText = t('btnNewGame');
+        
+        const maxP = Math.min(10, currentLevel);
+        document.getElementById('pet-capacity-hint').innerText = `Pets: ${petsOwned.length} / ${maxP}`;
+
+        const req = { f: 15 + currentLevel * 5, c: 20 + currentLevel * 8 };
+        const nextBtn = document.getElementById('next-level-btn');
+        if (currentLevel >= 20) {
+            document.getElementById('next-req-text').innerText = t('maxL');
+            nextBtn.style.display = 'none';
+        } else {
+            document.getElementById('next-req-text').innerText = t('nextReq').replace('{f}', req.f).replace('{c}', req.c);
+            nextBtn.disabled = (flowers < req.f || coins < req.c);
+        }
+    }
+
+    function goToNextLevel() {
+        const req = { f: 15 + currentLevel * 5, c: 20 + currentLevel * 8 };
+        if (flowers >= req.f && coins >= req.c) {
+            coins -= req.c;
+            flowers = Math.floor(flowers * GameConfig.keepPercent);
+            currentLevel++;
+            
+            let rewardId = null;
+            if (currentLevel === 2) rewardId = "Calico Cat";
+            if (currentLevel === 3) rewardId = "Golden Lab";
+            if (currentLevel === 5) rewardId = "White Fox";
+            if (currentLevel === 7) rewardId = "Ruby Dragon";
+
+            if (rewardId) {
+                const petData = ShopData.pets.find(p => p.id === rewardId);
+                addPet(rewardId, true); 
+                alert(t('rewardPet').replace('{n}', curLang==='zh'?petData.zh:petData.en));
+            }
+
+            if (document.activeElement) {
+                document.activeElement.blur();
+            }
+
+            resetWorld();
+            updateUI();
+            saveGame();
+        }
+    }
+
+    // 灵狐配色预设
+    const WHITE_FOX_PATTERNS = [
+        { body:'#ecf0f1', ear:'#d5dbdb', highlight:'#ffffff', eye:'#2c3e50', nose:'#e74c3c' },
+        { body:'#bdc3c7', ear:'#95a5a6', highlight:'#ecf0f1', eye:'#7f8c8c' },
+        { body:'#95a5a6', ear:'#7f8c8d', highlight:'#bdc3c7', eye:'#34495e' }
+    ];
+
+    // 荷兰猪花纹预设：每种都有底色+1-2块花斑+耳朵颜色+是否有背脊纹
+    const GP_PATTERNS = [
+        { base:'#f5e6c8', spots:['#6b3a1f','#3a1a05'], ear:'#f4a0a0', ridge:false }, // 奶白棕斑
+        { base:'#e8d5b0', spots:['#1a1a1a','#8B4513'], ear:'#ffb6b6', ridge:true  }, // 米色黑棕
+        { base:'#d4b896', spots:['#f0f0f0','#cc8844'], ear:'#f9c8c8', ridge:false }, // 棕白橙斑
+        { base:'#f7f0e0', spots:['#4a2800','#4a2800'], ear:'#ffaaaa', ridge:true  }, // 白底深棕
+        { base:'#c8a87a', spots:['#1a1a1a','#f5f0e8'], ear:'#f0b0b0', ridge:false }, // 橙底黑白
+        { base:'#e6cfa0', spots:['#8b0000','#d2691e'], ear:'#ffc0cb', ridge:true  }, // 金色红棕
+        { base:'#f0e8d8', spots:['#555555','#888888'], ear:'#ffb8c0', ridge:false }, // 白底灰斑
+        { base:'#b8956a', spots:['#fff8f0','#d4a050'], ear:'#f8b8b8', ridge:true  }, // 深棕奶白
+    ];
+
+    // 灵猫花纹预设：三花猫配色（白底+橙黑花斑）
+    const CAT_PATTERNS = [
+        { body:'#fff8f0', orange:'#ff8c00', black:'#2d2d2d', earInner:'#ffb6c1' }, // 经典三花
+        { body:'#f5f5f5', orange:'#ffa500', black:'#1a1a1a', earInner:'#ffc0cb' }, // 浅色三花
+        { body:'#fff', orange:'#ff7f00', black:'#333', earInner:'#ffb6c1' },      // 白底三花
+        { body:'#ffe4c4', orange:'#ff6600', black:'#1a0a00', earInner:'#ffaaaa' }, // 奶油三花
+    ];
+
+    // 金毛犬配色预设
+    const GOLDEN_LAB_PATTERNS = [
+        { body:'#f9c96a', ear:'#f1c40f', highlight:'#ffdc7a', nose:'#d48080', paw:'#e6b85c' }, // 金色
+        { body:'#e6b85c', ear:'#d19e3e', highlight:'#f9c96a', nose:'#c0605a', paw:'#d4a96a' }, // 深金色
+        { body:'#f1c40f', ear:'#d4a96a', highlight:'#f5d16d', nose:'#b05050', paw:'#f5d16d' }, // 标准金毛
+        { body:'#f5d16d', ear:'#f9c96a', highlight:'#fff8dc', nose:'#d48080', paw:'#f9c96a' }  // 浅金色
+    ];
+
+    // 火龙配色预设
+    const RUBY_DRAGON_PATTERNS = [
+        { body: '#c0392b', eye: '#8b0000', scale: '#e74c3c', horn: '#7a1b00', flame: '#ff4500' },
+        { body: '#e74c3c', eye: '#c0392b', scale: '#ff6b6b', horn: '#8b0000' }
+    ];
+
+    function addPet(id, free = false) {
+        const maxP = Math.min(10, currentLevel);
+        if (petsOwned.length >= maxP) {
+            if (!free) alert(t('petLimit').replace('{m}', maxP));
+            return;
+        }
+        const tmpl = ShopData.pets.find(p => p.id === id);
+        const pet = { id: nextPetId++, templateId: id, color: tmpl.color, active: true, hunger: 100 };
+
+        // 荷兰猪：随机分配花纹，保证每只都不同（用 nextPetId 偏移避免连续相同）
+        if (id === 'Guinea Pig') {
+            const idx = (petsOwned.filter(p=>p.templateId==='Guinea Pig').length + Math.floor(Math.random()*3)) % GP_PATTERNS.length;
+            pet.gpPattern = idx;
+            // 随机斑块位置参数，形成独特个体
+            pet.gpSpot1 = { dx: (Math.random()-0.5)*10, dy: (Math.random()-0.5)*6, rx: 5+Math.random()*5, ry: 3+Math.random()*4 };
+            pet.gpSpot2 = { dx: (Math.random()-0.5)*8,  dy: (Math.random()-0.5)*4, rx: 3+Math.random()*4, ry: 2+Math.random()*3 };
+            pet.gpWhirl = Math.random() < 0.5; // 是否有头部漩涡毛
+        }
+
+        // 灵猫：随机分配花纹（三花猫配色）
+        if (id === 'Calico Cat') {
+            const idx = (petsOwned.filter(p=>p.templateId==='Calico Cat').length + Math.floor(Math.random()*3)) % CAT_PATTERNS.length;
+            pet.colorPattern = idx;
+        }
+
+        // 金毛犬：随机分配配色
+        if (id === 'Golden Lab') {
+            const idx = (petsOwned.filter(p=>p.templateId==='Golden Lab').length + Math.floor(Math.random()*3)) % GOLDEN_LAB_PATTERNS.length;
+            pet.colorPattern = idx;
+        }
+
+        // 火龙：随机分配配色
+        if (id === 'Ruby Dragon') {
+            const idx = (petsOwned.filter(p=>p.templateId==='Ruby Dragon').length + Math.floor(Math.random()*3)) % RUBY_DRAGON_PATTERNS.length;
+            pet.colorPattern = idx;
+        }
+        petsOwned.push(pet);
+        rebuildPetTrails();
+    }
+
+    // ---------- 绘图核心 ----------
+    function drawStella() {
+        const {x, y, anim, moving} = player;
+        const bob = moving ? Math.sin(anim*0.2)*4 : 0;
+        const outfit = ShopData.outfits.find(o => o.id === equipped.outfits);
+        const hair = ShopData.hair.find(h => h.id === equipped.hair);
+        const shoe = ShopData.shoes.find(s => s.id === equipped.shoes);
+
+        ctx.fillStyle = "rgba(0,0,0,0.1)";
+        ctx.beginPath(); ctx.ellipse(x, y+28, 15, 8, 0, 0, Math.PI*2); ctx.fill();
+
+        let bodyColor = outfit.color;
+        if (outfit.type === 'rainbow') bodyColor = `hsl(${Date.now()%360}, 70%, 60%)`;
+        if (outfit.id === "Neon Runner") bodyColor = `hsl(${(Date.now()*0.2)%360}, 80%, 60%)`;
+        
+        if (outfit.type === 'sparkle' && Math.random() > 0.8) emitParticles(x, y, 'sparkle');
+        if (outfit.type === 'trail' && moving) emitParticles(x, y, 'cloud');
+
+        ctx.fillStyle = bodyColor;
+        ctx.beginPath(); ctx.roundRect(x-16, y-8+bob, 32, 32, 10); ctx.fill();
+        if (outfit.type === 'sparkle') {
+            ctx.fillStyle = "white";
+            for(let i=0; i<3; i++) ctx.fillRect(x-10+Math.random()*20, y+Math.random()*20+bob, 2, 2);
+        }
+
+        const hColor = (hair.color === 'rainbow' || hair.id === 'Rainbow Mix') ? `hsl(${Date.now()%360}, 75%, 60%)` : hair.color;
+        ctx.fillStyle = hColor;
+
+        if (hair.id === 'Candy Twintails') {
+            const swing = Math.sin(anim*0.15) * 10;
+            ctx.beginPath();
+            ctx.ellipse(x-18, y-15+bob+swing, 8, 15, Math.PI/4, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(x+18, y-15+bob-swing, 8, 15, -Math.PI/4, 0, Math.PI*2); ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(x, y-22+bob, 18, Math.PI, 0);
+        ctx.fill();
+        ctx.fillRect(x-18, y-22+bob, 36, 12);
+
+        ctx.fillStyle = "#f7d9aa";
+        ctx.beginPath(); ctx.arc(x, y-18+bob, 13, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#333";
+        ctx.fillRect(x-5, y-20+bob, 2, 3); ctx.fillRect(x+3, y-20+bob, 2, 3);
+
+        if (shoe.id === "Rainbow Sneakers" && moving && player.anim % 3 === 0) {
+            emitParticles(x, y, 'rainbow-mark');
+        }
+    }
+
+    function drawWizard() {
+        const pulse = Math.sin(Date.now() * 0.005);
+        ctx.strokeStyle = `rgba(138, 43, 226, ${0.3 + pulse*0.1})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(wizard.x, wizard.y, wizard.r + pulse*5, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = `rgba(138, 43, 226, ${0.1 + pulse*0.05})`;
+        ctx.fill();
+        ctx.fillStyle = "rgba(138, 43, 226, 0.8)";
+        ctx.beginPath(); ctx.arc(wizard.x, wizard.y, wizard.innerR, 0, Math.PI*2); ctx.fill();
+    }
+
+    // 绘制荷兰猪：圆润矮胖体型，三角小耳，花斑，短鼻，胡须
+    function drawGuineaPig(cx, cy, pet) {
+        const pat = GP_PATTERNS[pet.gpPattern || 0];
+        const s1 = pet.gpSpot1 || { dx:0, dy:0, rx:6, ry:4 };
+        const s2 = pet.gpSpot2 || { dx:6, dy:3, rx:4, ry:3 };
+        const bob = 0; // 可接入动画偏移
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // --- 阴影 ---
+        ctx.fillStyle = "rgba(0,0,0,0.12)";
+        ctx.beginPath(); ctx.ellipse(0, 9, 12, 5, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 耳朵（在身体之下层，略靠上） ---
+        ctx.fillStyle = pat.ear;
+        // 左耳
+        ctx.beginPath(); ctx.ellipse(-9, -7, 5, 4, -0.4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#c0605a';
+        ctx.beginPath(); ctx.ellipse(-9, -7, 3, 2.2, -0.4, 0, Math.PI*2); ctx.fill();
+        // 右耳
+        ctx.fillStyle = pat.ear;
+        ctx.beginPath(); ctx.ellipse(9, -7, 5, 4, 0.4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#c0605a';
+        ctx.beginPath(); ctx.ellipse(9, -7, 3, 2.2, 0.4, 0, Math.PI*2); ctx.fill();
+
+        // --- 身体主色（圆润椭圆） ---
+        ctx.fillStyle = pat.base;
+        ctx.beginPath(); ctx.ellipse(0, 2, 13, 10, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 花斑1 ---
+        ctx.fillStyle = pat.spots[0];
+        ctx.beginPath(); ctx.ellipse(s1.dx, s1.dy, s1.rx, s1.ry, 0.3, 0, Math.PI*2); ctx.fill();
+
+        // --- 花斑2 ---
+        ctx.fillStyle = pat.spots[1];
+        ctx.beginPath(); ctx.ellipse(-s2.dx+2, s2.dy+2, s2.rx, s2.ry, -0.2, 0, Math.PI*2); ctx.fill();
+
+        // --- 背脊纹（部分品种）---
+        if (pat.ridge) {
+            ctx.strokeStyle = 'rgba(0,0,0,0.12)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(-6, -5); ctx.quadraticCurveTo(0, -11, 6, -5);
+            ctx.stroke();
+        }
+
+        // --- 头部（叠在身体前面）---
+        ctx.fillStyle = pat.base;
+        ctx.beginPath(); ctx.ellipse(0, -6, 9, 8, 0, 0, Math.PI*2); ctx.fill();
+
+        // 头部花斑（与身体花斑颜色对应，增加整体感）
+        ctx.fillStyle = pat.spots[0] + 'bb'; // 半透明
+        ctx.beginPath(); ctx.ellipse(s1.dx*0.4, -6+s1.dy*0.3, s1.rx*0.7, s1.ry*0.6, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 漩涡毛（额头） ---
+        if (pet.gpWhirl) {
+            ctx.strokeStyle = 'rgba(0,0,0,0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(0, -10, 2.5, 0, Math.PI * 1.6);
+            ctx.stroke();
+        }
+
+        // --- 眼睛（大圆眼，荷兰猪特征）---
+        ctx.fillStyle = '#1a0a00';
+        ctx.beginPath(); ctx.arc(-3.5, -7, 2.2, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(3.5, -7, 2.2, 0, Math.PI*2); ctx.fill();
+        // 眼睛高光
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.beginPath(); ctx.arc(-2.8, -7.7, 0.8, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(4.2, -7.7, 0.8, 0, Math.PI*2); ctx.fill();
+
+        // --- 鼻子（荷兰猪特征：扁圆鼻） ---
+        ctx.fillStyle = '#d48080';
+        ctx.beginPath(); ctx.ellipse(0, -3, 3, 2, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#b05050';
+        ctx.fillRect(-1.5, -3.2, 1, 1.5); ctx.fillRect(0.5, -3.2, 1, 1.5); // 鼻孔
+
+        // --- 嘴巴（W形小嘴）---
+        ctx.strokeStyle = '#8b4040';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-2.5, -1.5); ctx.lineTo(-0.8, -0.5); ctx.lineTo(0, -1.2); ctx.lineTo(0.8, -0.5); ctx.lineTo(2.5, -1.5);
+        ctx.stroke();
+
+        // --- 胡须 ---
+        ctx.strokeStyle = 'rgba(200,180,150,0.7)';
+        ctx.lineWidth = 0.8;
+        [-1, 0, 1].forEach(row => {
+            ctx.beginPath(); ctx.moveTo(-3, -2+row*1.2); ctx.lineTo(-9, -3+row*1.5); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(3, -2+row*1.2); ctx.lineTo(9, -3+row*1.5); ctx.stroke();
+        });
+
+        // --- 四条小短腿 ---
+        ctx.fillStyle = pat.base;
+        [[-7,8],[-3,10],[3,10],[7,8]].forEach(([lx, ly]) => {
+            ctx.beginPath(); ctx.ellipse(lx, ly, 3, 2.5, 0, 0, Math.PI*2); ctx.fill();
+        });
+
+        ctx.restore();
+    }
+
+    // 绘制灵猫：经典侧面蹲坐形象，三花猫配色
+    function drawSpiritCat(cx, cy, pet) {
+        const pat = CAT_PATTERNS[pet.colorPattern || 0];
+        
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // --- 阴影 ---
+        ctx.fillStyle = "rgba(0,0,0,0.12)";
+        ctx.beginPath(); ctx.ellipse(0, 12, 14, 5, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 尾巴（向后弯曲）---
+        ctx.strokeStyle = pat.body;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(10, 5);
+        ctx.quadraticCurveTo(18, 0, 16, -8);
+        ctx.quadraticCurveTo(14, -15, 10, -12);
+        ctx.stroke();
+
+        // --- 后腿（蹲坐姿势）---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(6, 8, 8, 5, 0.3, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-2, 10, 6, 4, -0.2, 0, Math.PI*2); ctx.fill();
+
+        // --- 身体（椭圆形）---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14, 10, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 身体花斑（橙色和黑色）---
+        ctx.fillStyle = pat.orange;
+        ctx.beginPath(); ctx.ellipse(-5, -2, 5, 4, 0.5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = pat.black;
+        ctx.beginPath(); ctx.ellipse(4, 1, 4, 3, -0.3, 0, Math.PI*2); ctx.fill();
+
+        // --- 头部 ---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(-8, -8, 10, 9, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 头部花斑 ---
+        ctx.fillStyle = pat.orange;
+        ctx.beginPath(); ctx.ellipse(-10, -12, 4, 3, 0.5, 0, Math.PI*2); ctx.fill();
+
+        // --- 耳朵（三角形）---
+        ctx.fillStyle = pat.body;
+        // 左耳
+        ctx.beginPath(); ctx.moveTo(-14, -14); ctx.lineTo(-18, -22); ctx.lineTo(-10, -16); ctx.closePath(); ctx.fill();
+        // 右耳
+        ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(-2, -23); ctx.lineTo(-2, -15); ctx.closePath(); ctx.fill();
+
+        // 耳朵内部
+        ctx.fillStyle = pat.earInner;
+        ctx.beginPath(); ctx.moveTo(-14, -15); ctx.lineTo(-16, -20); ctx.lineTo(-11, -16); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-6, -16); ctx.lineTo(-4, -21); ctx.lineTo(-3, -16); ctx.closePath(); ctx.fill();
+
+        // --- 眼睛（杏仁形）---
+        ctx.fillStyle = '#2d1b0a';
+        ctx.beginPath(); ctx.ellipse(-11, -9, 2.5, 3, 0, 0, Math.PI*2); ctx.fill();
+        // 瞳孔（竖直）
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.ellipse(-11, -9, 1, 2.2, 0, 0, Math.PI*2); ctx.fill();
+        // 眼睛高光
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-10, -10, 1, 0, Math.PI*2); ctx.fill();
+
+        // --- 鼻子 ---
+        ctx.fillStyle = '#ff9999';
+        ctx.beginPath(); ctx.moveTo(-14, -6); ctx.lineTo(-16, -5); ctx.lineTo(-14, -4); ctx.closePath(); ctx.fill();
+
+        // --- 嘴巴 ---
+        ctx.strokeStyle = '#8b4513';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(-13, -2); ctx.lineTo(-11, -3); ctx.stroke();
+
+        // --- 胡须（3根）---
+        ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(-12, -5); ctx.lineTo(-20, -6); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-12, -4); ctx.lineTo(-21, -3); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-12, -3); ctx.lineTo(-20, -1); ctx.stroke();
+
+        // --- 前腿（直立）---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(-10, 10, 3, 6, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-6, 10, 3, 6, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 肉垫 ---
+        ctx.fillStyle = '#ffcccc';
+        ctx.beginPath(); ctx.ellipse(-10, 14, 2, 1.5, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-6, 14, 2, 1.5, 0, 0, Math.PI*2); ctx.fill();
+
+        ctx.restore();
+    }
+
+    // 绘制金毛犬：金毛犬特征（长耳朵、蓬松毛发、下垂的耳朵）
+    function drawGoldenLab(cx, cy, pet) {
+        const pat = GOLDEN_LAB_PATTERNS[pet.colorPattern || 0];
+        
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // --- 阴影 ---
+        ctx.fillStyle = "rgba(0,0,0,0.12)";
+        ctx.beginPath(); ctx.ellipse(0, 12, 14, 5, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 尾巴（蓬松，向下弯曲）---
+        ctx.strokeStyle = pat.body;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(10, 5);
+        ctx.quadraticCurveTo(18, 0, 16, -8);
+        ctx.quadraticCurveTo(14, -15, 10, -12);
+        ctx.stroke();
+
+        // --- 后腿 ---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(6, 8, 8, 5, 0.3, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-2, 10, 6, 4, -0.2, 0, Math.PI*2); ctx.fill();
+
+        // --- 身体（蓬松的金毛）---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14, 10, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 胸部（蓬松的毛发）---
+        ctx.fillStyle = pat.highlight;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14, 8, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 头部 ---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(-8, -8, 10, 9, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 耳朵（长而下垂的耳朵）---
+        ctx.fillStyle = pat.ear;
+        // 左耳（下垂）
+        ctx.beginPath(); 
+        ctx.moveTo(-14, -14); 
+        ctx.quadraticCurveTo(-18, -22, -10, -16);
+        ctx.quadraticCurveTo(-6, -20, -10, -14); 
+        ctx.closePath(); 
+        ctx.fill();
+
+        // 右耳（下垂）
+        ctx.beginPath(); 
+        ctx.moveTo(-6, -15); 
+        ctx.quadraticCurveTo(-2, -23, -2, -15); 
+        ctx.quadraticCurveTo(2, -19, -6, -15); 
+        ctx.closePath(); 
+        ctx.fill();
+
+        // --- 眼睛（温和的金毛犬眼睛）---
+        ctx.fillStyle = '#2d1b0a';
+        ctx.beginPath(); ctx.ellipse(-11, -9, 2.5, 3, 0, 0, Math.PI*2); ctx.fill();
+        // 瞳孔（温和的椭圆形）
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.ellipse(-11, -9, 1, 2.2, 0, 0, Math.PI*2); ctx.fill();
+        // 眼睛高光
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-10, -10, 1, 0, Math.PI*2); ctx.fill();
+
+        // --- 鼻子 ---
+        ctx.fillStyle = pat.nose;
+        ctx.beginPath(); ctx.arc(-14, -6, 3, 0, Math.PI*2); ctx.fill();
+
+        // --- 嘴巴 ---
+        ctx.strokeStyle = '#8b4513';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(-14, -4); ctx.lineTo(-13, -2); ctx.lineTo(-11, -3); ctx.stroke();
+
+        // --- 前腿（直立）---
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(-10, 10, 3, 6, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-6, 10, 3, 6, 0, 0, Math.PI*2); ctx.fill();
+
+        // --- 肉垫 ---
+        ctx.fillStyle = pat.paw;
+        ctx.beginPath(); ctx.ellipse(-10, 14, 2, 1.5, 0, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-6, 14, 2, 1.5, 0, 0, Math.PI*2); ctx.fill();
+
+        ctx.restore();
+    }
+
+    function emitParticles(x, y, type) {
+        if (type === 'fire') particles.push(new Particle(x, y+25, '#ff4500', (Math.random()-0.5)*2, Math.random()*2, 20, 4));
+        else if (type === 'bubble') particles.push(new Particle(x, y+25, '#a2d2ff', (Math.random()-0.5)*1, -Math.random()*2, 40, 5));
+        else if (type === 'star') particles.push(new Particle(x, y+25, '#ffd700', (Math.random()-0.5)*3, (Math.random()-0.5)*3, 15, 3));
+        else if (type === 'foot') particles.push(new Particle(x, y+28, 'rgba(0,0,0,0.1)', 0, 0, 50, 4));
+        else if (type === 'sparkle') particles.push(new Particle(x+(Math.random()-0.5)*30, y+(Math.random()-0.5)*30, '#fff', 0, -1, 20, 2));
+        else if (type === 'cloud') particles.push(new Particle(x, y+25, 'rgba(255,255,255,0.4)', (Math.random()-0.5)*1, -0.5, 30, 8));
+        else if (type === 'rainbow-mark') {
+            const hue = (Date.now() * 0.5) % 360;
+            particles.push(new Particle(x, y+28, `hsl(${hue}, 80%, 60%)`, 0, 0, 45, 6));
+        }
+    }
+
+    class Particle {
+        constructor(x, y, c, vx, vy, l, s) { Object.assign(this, {x,y,c,vx,vy,l,maxL:l,s}); }
+        update() { this.x += this.vx; this.y += this.vy; this.l--; }
+        draw(ctx) {
+            ctx.globalAlpha = this.l / this.maxL;
+            ctx.fillStyle = this.c; ctx.beginPath(); ctx.arc(this.x, this.y, this.s, 0, Math.PI*2); ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+    }
+
+    function generateMathQuestion(level) {
+        let q, a, type;
+
+        // 根据等级决定可用题型的权重
+        // level 1-3: 纯加法
+        // level 4-6: 加法+减法
+        // level 7-9: 乘法为主+加减法
+        // level 10-12: 加减乘混合
+        // level 13-15: 除法+乘法
+        // level 16-20: 全类型综合
+
+        let pool = [];
+        if (level <= 3)       pool = ['add','add','add'];
+        else if (level <= 6)  pool = ['add','sub','sub'];
+        else if (level <= 9)  pool = ['mul','mul','mul','add','sub'];
+        else if (level <= 12) pool = ['add','sub','mul','mul'];
+        else if (level <= 15) pool = ['mul','div','div','sub'];
+        else                  pool = ['add','sub','mul','mul','div','div'];
+
+        type = pool[Math.floor(Math.random() * pool.length)];
+
+        if (type === 'add') {
+            // level 1: 10以内, level 2-3: 20以内, level 4+: 100以内
+            let max = level <= 1 ? 10 : level <= 3 ? 20 : 100;
+            let n1 = 1 + Math.floor(Math.random() * (max - 1));
+            let n2 = 1 + Math.floor(Math.random() * (max - n1));
+            q = `${n1} + ${n2}`; a = n1 + n2;
+
+        } else if (type === 'sub') {
+            // level 4: 20以内, level 5: 50以内, level 6+: 100以内
+            let max = level <= 4 ? 20 : level <= 5 ? 50 : 100;
+            let n1 = 2 + Math.floor(Math.random() * (max - 2));
+            let n2 = 1 + Math.floor(Math.random() * (n1 - 1));
+            q = `${n1} - ${n2}`; a = n1 - n2;
+
+        } else if (type === 'mul') {
+            // level 7-8: 乘数限1-5, level 9+: 完整99乘法表
+            let maxFactor = level <= 8 ? 5 : 9;
+            let n1 = 2 + Math.floor(Math.random() * (maxFactor - 1));
+            let n2 = 2 + Math.floor(Math.random() * (maxFactor - 1));
+            q = `${n1} × ${n2}`; a = n1 * n2;
+
+        } else { // div
+            // 基于99乘法表的整除题
+            // level 13-14: 除数1-5, level 15+: 除数1-9
+            let maxDiv = level <= 14 ? 5 : 9;
+            let n2 = 2 + Math.floor(Math.random() * (maxDiv - 1));
+            let n1 = n2 * (2 + Math.floor(Math.random() * 8)); // 结果2-9
+            q = `${n1} ÷ ${n2}`; a = n1 / n2;
+        }
+
+        return { q, a, type };
+    }
+
+    function startMath() {
+        mathActive = true; selectedMathIndex = 0;
+        document.getElementById('feedback-box').innerText = ''; 
+        document.getElementById('math-modal').style.display = 'block';
+
+        // 显示当前题型提示
+        const levelHint = document.getElementById('math-level-hint');
+        if (levelHint) {
+            const hints = {
+                zh: ['','10以内加法','20以内加法','50以内加法','20以内减法','50以内减法','100以内减法',
+                     '小乘法表(1-5)','小乘法表(1-5)','99乘法表','加减乘混合','加减乘混合','加减乘混合',
+                     '乘除混合','乘除混合','乘除混合','综合练习','综合练习','综合练习','综合练习','综合练习'],
+                en: ['','Add ≤10','Add ≤20','Add ≤50','Sub ≤20','Sub ≤50','Sub ≤100',
+                     'Times 1-5','Times 1-5','Times 1-9','Mixed +-×','Mixed +-×','Mixed +-×',
+                     'Mixed ×÷','Mixed ×÷','Mixed ×÷','All Ops','All Ops','All Ops','All Ops','All Ops']
+            };
+            const idx = Math.min(currentLevel, 20);
+            levelHint.innerText = (hints[curLang] || hints.zh)[idx];
+        }
+        
+        const { q, a } = generateMathQuestion(currentLevel);
+        
+        document.getElementById('question-text').innerText = q + " = ?";
+
+        // 生成干扰选项（确保合理范围，避免负数和0）
+        let opts = [a];
+        let attempts = 0;
+        while (opts.length < 4 && attempts < 200) {
+            attempts++;
+            let delta;
+            if (a <= 10)       delta = Math.floor(Math.random() * 5) + 1;
+            else if (a <= 30)  delta = Math.floor(Math.random() * 8) + 1;
+            else               delta = Math.floor(Math.random() * 12) + 1;
+            let o = a + (Math.random() < 0.5 ? delta : -delta);
+            if (o > 0 && o !== a && !opts.includes(o)) opts.push(o);
+        }
+        opts.sort(() => Math.random() - 0.5);
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        opts.forEach((o, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = o;
+            if (i === 0) btn.classList.add('keyboard-focus');
+            btn.onclick = () => checkMathAns(o, a);
+            container.appendChild(btn);
+        });
+    }
+
+    function checkMathAns(input, correct) {
+        const fb = document.getElementById('feedback-box');
+        if (input === correct) {
+            fb.innerText = t('correct'); fb.style.color = "green";
+            coins += 10; flowers++; totalFlowers++;
+            
+            const petalC = `hsl(${Math.random()*360}, 70%, 75%)`;
+            garden.push({
+                x: player.x, 
+                y: player.y, 
+                color: petalC,
+                centerColor: '#ffeb3b',
+                angle: Math.random() * Math.PI,
+                isNewFlower: true
+            });
+        } else {
+            fb.innerText = t('wrong').replace('{a}', correct); fb.style.color = "red";
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => {
+                if (parseInt(b.innerText) === correct) b.classList.add('correct-highlight');
+            });
+        }
+        updateUI();
+        setTimeout(() => {
+            closeAllModals();
+            wizard.x = Math.random()*(canvas.width-100)+50;
+            wizard.y = Math.random()*(canvas.height-100)+50;
+			clampWizard();   // 新增：边界限制
+        }, 1200);
+    }
+
+    function gameLoop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        trees.forEach(t => {
+            ctx.fillStyle = "#5d3a1a"; ctx.fillRect(t.x-8, t.y, 16, 25);
+            ctx.fillStyle = "#4caf50"; ctx.beginPath(); ctx.arc(t.x, t.y-10, t.size, 0, Math.PI*2); ctx.fill();
+        });
+        
+        garden.forEach(f => {
+            if(f.isNewFlower) {
+                ctx.save();
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.angle);
+                ctx.fillStyle = f.color;
+                for(let i=0; i<5; i++) {
+                    ctx.rotate(Math.PI * 2 / 5);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 6, 4, 7, 0, 0, Math.PI*2);
+                    ctx.fill();
+                }
+                ctx.fillStyle = f.centerColor;
+                ctx.beginPath(); ctx.arc(0, 0, 3, 0, Math.PI*2); ctx.fill();
+                ctx.restore();
+            } else {
+                ctx.fillStyle = f.color; ctx.beginPath(); ctx.arc(f.x, f.y, 5, 0, Math.PI*2); ctx.fill();
+            }
+        });
+
+        drawWizard();
+
+        player.moving = false;
+        if (!menuOpen && !mathActive && !petPanelOpen && !debugOpen) {
+            // 键盘控制
+            if (keys['ArrowLeft']) { player.x -= player.speed; player.moving = true; }
+            if (keys['ArrowRight']) { player.x += player.speed; player.moving = true; }
+            if (keys['ArrowUp']) { player.y -= player.speed; player.moving = true; }
+            if (keys['ArrowDown']) { player.y += player.speed; player.moving = true; }
+            
+            // 鼠标点击移动
+            if (mouseTarget) {
+                const dx = mouseTarget.x - player.x;
+                const dy = mouseTarget.y - player.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                
+                if (dist > player.speed) {
+                    player.x += (dx / dist) * player.speed;
+                    player.y += (dy / dist) * player.speed;
+                    player.moving = true;
+                } else {
+                    // 到达目标
+                    player.x = mouseTarget.x;
+                    player.y = mouseTarget.y;
+                    mouseTarget = null;
+                }
+            }
+            
+			clampPlayer();   // 新增：边界限制
+        }
+
+        if (player.moving) {
+            player.idleTime = 0;
+            player.anim++;
+            const sEffect = ShopData.shoes.find(s => s.id === equipped.shoes).effect;
+            if (player.anim % 5 === 0) emitParticles(player.x, player.y, sEffect);
+            
+            playerTrail.unshift({x:player.x, y:player.y});
+            if(playerTrail.length > 200) playerTrail.pop();
+        } else {
+            player.idleTime += 16.6;
+        }
+
+        let now = Date.now();
+        let hungerFactor = 1;
+        if (coins < 55) hungerFactor = 0;
+        else if (coins < 105) hungerFactor = 0.5;
+
+        if (now - lastHungerTick > 3000) { 
+            let changed = false;
+            petsOwned.forEach(p => {
+                if (p.active) { 
+                    p.hunger = Math.max(0, p.hunger - (0.5 * hungerFactor));
+                    if (p.hunger < 40 && petFood > 0) {
+                        p.hunger = Math.min(100, p.hunger + 30);
+                        petFood--;
+                    }
+                    if (p.hunger <= 0) {
+                        p.active = false;
+                        changed = true;
+                    }
+                }
+            });
+            if(changed) rebuildPetTrails();
+            lastHungerTick = now;
+            updateUI();
+        }
+
+        const activePets = petsOwned.filter(p => p.active && p.hunger > 10);
+        
+        if (!petPaused) {
+        activePets.forEach((p, i) => {
+            if (!petTrails[i]) petTrails[i] = {x:player.x, y:player.y, roamX: 0, roamY: 0};
+            
+            let target;
+            if (player.moving) {
+                target = playerTrail[Math.min((i+1)*25, playerTrail.length-1)] || {x:player.x, y:player.y};
+            } else if (player.idleTime < 2000) {
+                const angle = (i / activePets.length) * Math.PI * 2;
+                target = { 
+                    x: player.x + Math.cos(angle) * 45, 
+                    y: player.y + Math.sin(angle) * 35 
+                };
+            } else {
+                if (Math.random() < 0.03) { 
+                    if (Math.random() < 0.3 && (trees.length > 0 || garden.length > 0)) {
+                        const targets = [...trees, ...garden];
+                        const nearObj = targets[Math.floor(Math.random() * targets.length)];
+                        petTrails[i].roamX = (nearObj.x - player.x) + (Math.random()-0.5)*20;
+                        petTrails[i].roamY = (nearObj.y - player.y) + (Math.random()-0.5)*20;
+                    } else {
+                        petTrails[i].roamX = (Math.random() - 0.5) * 250;
+                        petTrails[i].roamY = (Math.random() - 0.5) * 180;
+                    }
+                }
+                
+                let distToPlayer = Math.hypot(petTrails[i].roamX, petTrails[i].roamY);
+                if (distToPlayer < 50) {
+                    petTrails[i].roamX *= 1.5;
+                    petTrails[i].roamY *= 1.5;
+                }
+
+                target = { 
+                    x: player.x + petTrails[i].roamX, 
+                    y: player.y + petTrails[i].roamY 
+                };
+            }
+
+            const lerpSpeed = player.moving ? 0.15 : 0.05;
+            petTrails[i].x += (target.x - petTrails[i].x) * lerpSpeed;
+            petTrails[i].y += (target.y - petTrails[i].y) * lerpSpeed;
+        });
+        }
+
+        for(let i=particles.length-1; i>=0; i--) {
+            particles[i].update(); particles[i].draw(ctx);
+            if(particles[i].l <= 0) particles.splice(i, 1);
+        }
+
+        drawStella();
+        
+        // 绘制鼠标目标指示器
+        if (mouseTarget) {
+            const pulse = Math.sin(Date.now() * 0.01) * 0.3 + 0.7;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${pulse})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(mouseTarget.x, mouseTarget.y, 8, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(mouseTarget.x, mouseTarget.y, 4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${pulse * 0.5})`;
+            ctx.fill();
+        }
+        
+        activePets.forEach((p, i) => {
+            if(petTrails[i]) {
+                if (p.templateId === 'Guinea Pig') {
+                    drawGuineaPig(petTrails[i].x, petTrails[i].y, p);
+                } else if (p.templateId === 'Calico Cat') {
+                    drawSpiritCat(petTrails[i].x, petTrails[i].y, p);
+                } else if (p.templateId === 'Golden Lab') {
+                    drawGoldenLab(petTrails[i].x, petTrails[i].y, p);
+                } else if (p.templateId === 'White Fox') {
+                    drawWhiteFox(petTrails[i].x, petTrails[i].y, p);
+                } else if (p.templateId === 'Ruby Dragon') {
+                    drawRubyDragon(petTrails[i].x, petTrails[i].y, p);
+                } else {
+                    ctx.fillStyle = p.color; ctx.beginPath(); ctx.ellipse(petTrails[i].x, petTrails[i].y, 10, 8, 0, 0, Math.PI*2); ctx.fill();
+                }
+            }
+        });
+
+        if (Math.hypot(player.x-wizard.x, player.y-wizard.y) < wizard.r && !mathActive && !menuOpen) startMath();
+
+        requestAnimationFrame(gameLoop);
+    }
+
+    // 鼠标点击移动功能
+    canvas.addEventListener('click', (e) => {
+        if (mathActive || menuOpen || petPanelOpen || debugOpen) return;
+        
+        const rect = canvas.getBoundingClientRect();
+        const targetX = e.clientX - rect.left;
+        const targetY = e.clientY - rect.top;
+        
+        // 设置目标位置
+        mouseTarget = { x: targetX, y: targetY };
+    });
+
+    window.onkeydown = (e) => {
+        keys[e.key] = true;
+        
+        // 按方向键时清除鼠标目标
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+            mouseTarget = null;
+        }
+        
+        if (mathActive) {
+            const btns = document.querySelectorAll('.option-btn');
+            btns[selectedMathIndex]?.classList.remove('keyboard-focus');
+            if (e.key === 'ArrowDown') selectedMathIndex = (selectedMathIndex + 1) % btns.length;
+            if (e.key === 'ArrowUp') selectedMathIndex = (selectedMathIndex - 1 + btns.length) % btns.length;
+            btns[selectedMathIndex]?.classList.add('keyboard-focus');
+            if (e.key === 'Enter' || e.key === ' ') btns[selectedMathIndex]?.click();
+        } else {
+            if (e.key.toLowerCase() === 'c') {
+                if(menuOpen) closeAllModals(); else toggleShop();
+            }
+            if (e.key.toLowerCase() === 'p') {
+                if(petPanelOpen) closeAllModals(); else togglePets();
+            }
+        }
+    };
+    window.onkeyup = (e) => keys[e.key] = false;
+
+    function toggleShop() { closeAllModals(); menuOpen = true; document.getElementById('wardrobe').style.display='block'; renderShop(); }
+    function togglePets() { closeAllModals(); petPanelOpen = true; document.getElementById('pet-panel').style.display='block'; renderPetPanel(); }
+    
+    function toggleDebug() { 
+        const now = new Date();
+        const y = String(now.getFullYear()).slice(-1);
+        const m = String(now.getMonth() + 1).slice(-1);
+        const d = String(now.getDate()).slice(-1);
+        const dynamicPw = d + m + y; 
+
+        const pw = prompt(curLang === 'zh' ? "请输入管理密码：" : "Enter Admin Password:");
+        if (pw === dynamicPw) {
+            closeAllModals(); debugOpen = true; 
+            document.getElementById('debug-modal').style.display='block'; 
+        } else if (pw !== null) {
+            alert(curLang === 'zh' ? "密码错误！" : "Wrong Password!");
+        }
+    }
+    
+    function togglePetPause() {
+        petPaused = !petPaused;
+        const button = document.getElementById('toggle-pet-pause');
+        if (button) {
+            button.innerText = petPaused ? '▶️ Resume Pets' : '⏸️ Pause Pets';
+        }
+    }
+    
+    function closeAllModals() { 
+        document.querySelectorAll('.modal').forEach(m=>m.style.display='none'); 
+        menuOpen=petPanelOpen=mathActive=debugOpen=false; 
+    }
+    
+    function renderShop() {
+        document.getElementById('shop-title').innerText = t('shopTitle');
+        const container = document.getElementById('shop-container');
+        container.innerHTML = '';
+        ['supplies', 'outfits', 'shoes', 'hair', 'pets'].forEach(cat => {
+            const unlocked = ShopData[cat].filter(i => i.unlock <= currentLevel);
+            const h = document.createElement('div'); 
+            h.style="font-weight:bold; margin:15px 0 5px; color:#8d5524; border-bottom:1px solid #eeddbb"; 
+            
+            // 修复商店分类标题显示 bug: supplies 特殊处理映射到 cat_supply，其余分类去除末尾s
+            let catKey;
+            if (cat === 'supplies') {
+                catKey = 'cat_supply';
+            } else {
+                catKey = 'cat_' + cat.replace(/s$/, '');
+            }
+            h.innerText = t(catKey);
+            container.appendChild(h);
+            
+            const list = document.createElement('div'); list.className = 'item-list';
+            unlocked.forEach(item => {
+                const btn = document.createElement('button'); btn.className = 'item-btn';
+                if(equipped[cat] === item.id) btn.classList.add('active');
+                
+                let displayPrice = item.price === 0 ? "Free" : `💰${item.price}`;
+                btn.innerText = (curLang==='zh'?item.zh:item.en) + `\n${displayPrice}`;
+                
+                btn.onclick = () => {
+                    if (coins < item.price) {
+                        alert(curLang==='zh'?"金币不足！":"Not enough coins!");
+                        return;
+                    }
+                    
+                    if(cat === 'pets') {
+                        if (confirm(t('confirmBuy').replace('{n}', curLang==='zh'?item.zh:item.en).replace('{p}', item.price))) {
+                            coins -= item.price;
+                            addPet(item.id);
+                        }
+                    } else if (cat === 'supplies') {
+                        coins -= item.price;
+                        petFood += item.amount;
+                        alert(t('buyFood'));
+                        updateUI();
+                    } else {
+                        if (item.price > 0 && !ownedItems[cat][item.id]) {
+                            if (confirm(t('confirmBuy').replace('{n}', curLang==='zh'?item.zh:item.en).replace('{p}', item.price))) {
+                                coins -= item.price;
+                                ownedItems[cat][item.id] = true;
+                                equipped[cat] = item.id;
+                            }
+                        } else {
+                            equipped[cat] = item.id;
+                        }
+                    }
+                    renderShop();
+                    updateUI();
+                    saveGame();
+                };
+                list.appendChild(btn);
+            });
+            container.appendChild(list);
+        });
+    }
+	
+	window.addEventListener('resize', () => {
+		canvas.width = window.innerWidth;
+		canvas.height = window.innerHeight;
+		clampPlayer();
+		clampWizard();
+	});
+
+    function renderPetPanel() {
+        const container = document.getElementById('pet-list-container');
+        container.innerHTML = '';
+        if (petsOwned.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:#888;">${curLang==='zh'?'暂无宠物':'No pets yet.'}</p>`;
+            return;
+        }
+        const list = document.createElement('div');
+        list.className = 'item-list';
+        petsOwned.forEach(pet => {
+            const tmpl = ShopData.pets.find(p => p.id === pet.templateId);
+            const card = document.createElement('div');
+            card.className = 'item-btn';
+            card.style.width = '150px';
+            
+            const followTxt = pet.active ? t('petHome') : t('petFollow');
+
+            card.innerHTML = `
+                <div style="background:${pet.color}; height:8px; border-radius:4px; margin-bottom:5px;"></div>
+                ${curLang==='zh'?tmpl.zh:tmpl.en}<br>
+                <span style="font-size:0.6rem; color:${pet.hunger < 20 ? 'red' : '#666'}">Hunger: ${Math.floor(pet.hunger)}%</span>
+                <div style="display:flex; gap:3px; justify-content:center; margin-top:5px;">
+                    <button class="sys-btn" style="padding:4px 8px; font-size:0.6rem" onclick="feedPet(${pet.id})">🍖</button>
+                    <button class="sys-btn" style="padding:4px 8px; font-size:0.6rem; background:#4a90e2" onclick="togglePetActive(${pet.id})">${followTxt}</button>
+                    <button class="sys-btn" style="padding:4px 8px; font-size:0.6rem; background:#e74c3c" onclick="confirmReleasePet(${pet.id})">🍃</button>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+        container.appendChild(list);
+    }
+
+    function togglePetActive(id) {
+        const p = petsOwned.find(pet => pet.id === id);
+        if(p) { p.active = !p.active; rebuildPetTrails(); renderPetPanel(); saveGame(); }
+    }
+
+    function confirmReleasePet(id) {
+        const p = petsOwned.find(pet => pet.id === id);
+        if(!p) return;
+        const tmpl = ShopData.pets.find(i => i.id === p.templateId);
+        const name = curLang === 'zh' ? tmpl.zh : tmpl.en;
+        
+        const modal = document.getElementById('confirm-modal');
+        const text = document.getElementById('confirm-text');
+        const yesBtn = document.getElementById('confirm-yes');
+        const noBtn = document.getElementById('confirm-no');
+        
+        text.innerText = t('confirmRelease').replace('{n}', name);
+        modal.style.display = 'flex';
+        
+        yesBtn.onclick = () => {
+            petsOwned = petsOwned.filter(pet => pet.id !== id);
+            rebuildPetTrails();
+            modal.style.display = 'none';
+            renderPetPanel();
+            updateUI();
+            saveGame();
+        };
+        noBtn.onclick = () => modal.style.display = 'none';
+    }
+
+    function feedPet(id) {
+        if(petFood > 0) {
+            const p = petsOwned.find(pet => pet.id === id);
+            if(p) { 
+                if(p.hunger >= 100) return;
+                p.hunger = Math.min(100, p.hunger + 30); 
+                petFood--; 
+                updateUI(); 
+                renderPetPanel(); 
+                saveGame();
+            }
+        } else { alert("No food left!"); }
+    }
+
+    function resetWorld() {
+        trees = []; for(let i=0; i<15; i++) trees.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: 20+Math.random()*15});
+        garden = garden.slice(0, flowers); 
+    }
+
+    // 自动保存
+    function saveGame() {
+        const data = {
+            coins, flowers, totalFlowers, currentLevel, petFood,
+            equipped, ownedItems, petsOwned, nextPetId,
+            lang: curLang
+        };
+        localStorage.setItem('stella_save_v17', JSON.stringify(data));
+    }
+
+    function loadGame() {
+        const saved = localStorage.getItem('stella_save_v17');
+        if (saved) {
+            try {
+                const data = JSON.parse(saved);
+                coins = data.coins || 0;
+                flowers = data.flowers || 0;
+                totalFlowers = data.totalFlowers || 0;
+                currentLevel = data.currentLevel || 1;
+                petFood = data.petFood || 10;
+                equipped = data.equipped || equipped;
+                ownedItems = data.ownedItems || ownedItems;
+                petsOwned = data.petsOwned || [];
+                nextPetId = data.nextPetId || 1;
+                curLang = data.lang || curLang;
+                rebuildPetTrails();
+            } catch(e) { console.error("Load fail", e); }
+        }
+    }
+
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    document.getElementById('next-level-btn').onclick = goToNextLevel;
+    
+    document.getElementById('new-game-btn').onclick = () => {
+        if (confirm(t('confirmNewGame'))) {
+            window.onbeforeunload = null;
+            localStorage.removeItem('stella_save_v17');
+            localStorage.removeItem('stella_lang');
+            coins = 0; flowers = 0; totalFlowers = 0; 
+            currentLevel = 1; petFood = 10;
+            petsOwned = []; nextPetId = 1;
+            ownedItems = { outfits: {"Pink Dress": true}, shoes: {"Sneakers": true}, hair: {"Black Bob": true} };
+            equipped = { outfits: "Pink Dress", shoes: "Sneakers", hair: "Black Bob" };
+            location.reload();
+        }
+    };
+
+    document.getElementById('lang-toggle').onclick = () => { 
+        curLang=curLang==='zh'?'en':'zh'; 
+        localStorage.setItem('stella_lang', curLang);
+        updateUI(); 
+        if(menuOpen) renderShop(); 
+    };
+
+    loadGame();
+    resetWorld(); 
+	clampPlayer();   // 新增
+	clampWizard();   // 新增
+    updateUI(); 
+    gameLoop();
+
+    setInterval(saveGame, 60000);
+    // 绘制灵狐：狐狸特征（尖耳朵、蓬松毛发）
+    function drawWhiteFox(cx, cy, pet) {
+        const pat = WHITE_FOX_PATTERNS[pet.colorPattern || 0];
+        
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // 阴影
+        ctx.fillStyle = "rgba(0,0,0,0.12)";
+        ctx.beginPath(); ctx.ellipse(0, 12, 14, 5, 0, 0, Math.PI*2); ctx.fill();
+        
+        // 尾巴（蓬松，向下弯曲）
+        ctx.strokeStyle = pat.body;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(10, 5);
+        ctx.quadraticCurveTo(18, 0, 16, -8);
+        ctx.quadraticCurveTo(14, -15, 10, -12);
+        ctx.stroke();
+
+        // 后腿
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(6, 8, 8, 5, 0.3, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-2, 10, 6, 4, -0.2, 0, Math.PI*2); ctx.fill();
+
+        // 身体（蓬松的毛发）
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14, 10, 0, 0, Math.PI*2); ctx.fill();
+
+        // 胸部（蓬松的毛发）
+        ctx.fillStyle = pat.highlight;
+        ctx.beginPath(); ctx.ellipse(0, 0, 14, 8, 0, 0, Math.PI*2); ctx.fill();
+
+        // 头部
+        ctx.fillStyle = pat.body;
+        ctx.beginPath(); ctx.ellipse(-8, -8, 10, 9, 0, 0, Math.PI*2); ctx.fill();
+
+        // 耳朵（三角形）
+        ctx.fillStyle = pat.ear;
+        // 左耳
+        ctx.beginPath(); ctx.moveTo(-14, -14); ctx.lineTo(-18, -22); ctx.lineTo(-10, -16); ctx.closePath(); ctx.fill();
+        // 右耳
+        ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(-2, -23); ctx.lineTo(-2, -15); ctx.closePath(); ctx.fill();
+
+        // 眼睛（温和的椭圆形）
+        ctx.fillStyle = '#2d1b0a';
+        ctx.beginPath(); ctx.ellipse(-11, -9, 2.5, 3, 0, 0, Math.PI*2); ctx.fill();
+        // 瞳孔（竖直）
+        ctx.fillStyle = '#000';
+        ctx.beginPath(); ctx.ellipse(-11, -9, 1, 2.2, 0, 0, Math.PI*2); ctx.fill();
+        // 眼睛高光
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-10, -10, 1, 0, Math.PI*2); ctx.fill();
+
+        // 鼻子
+        ctx.fillStyle = '#ff9999';
+        ctx.beginPath(); ctx.moveTo(-14, -6); ctx.lineTo(-16, -5); ctx.lineTo(-14, -4); ctx.closePath(); ctx.fill();
+        
+        ctx.restore();
+    }
+
+// 绘制火龙：中国龙特征（正面视图）
+    function drawRubyDragon(cx, cy, pet) {
+        const pat = RUBY_DRAGON_PATTERNS[pet.colorPattern || 0];
+        
+        ctx.save();
+        ctx.translate(cx, cy);
+        
+        // 龙头主体 - 更加修长的中国传统龙头造型
+        ctx.fillStyle = pat.body;
+        ctx.beginPath();
+        // 绘制传统龙头的轮廓，更加修长优雅
+        ctx.ellipse(0, 0, 14, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // 龙角 - 中国传统龙角造型
+        ctx.fillStyle = pat.horn;
+        ctx.beginPath();
+        ctx.moveTo(-6, -12);
+        ctx.lineTo(-10, -20);
+        ctx.lineTo(-2, -18);
+        ctx.closePath();
+        ctx.fill();
+        
+        ctx.beginPath();
+        ctx.moveTo(6, -12);
+        ctx.lineTo(10, -20);
+        ctx.lineTo(2, -18);
+        ctx.closePath();
+        ctx.fill();
+        
+        // 龙眼 - 中国传统龙眼
+        ctx.fillStyle = pat.eye;
+        ctx.beginPath();
+        ctx.arc(-4, -2, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(4, -2, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // 龙须 - 传统中国龙须
+        ctx.strokeStyle = '#000';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-2, 2);
+        ctx.lineTo(-8, -5);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(2, 2);
+        ctx.lineTo(8, -5);
+        ctx.stroke();
+        
+        // 龙焰 - 火龙特有的火焰效果
+        if (Math.random() < 0.3) { // 偶尔显示火焰效果
+            ctx.fillStyle = pat.flame;
+            ctx.globalAlpha = 0.7;
+            ctx.beginPath();
+            ctx.ellipse(0, -5, 3, 2, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+        
+        ctx.restore();
+    }
+
+    window.onbeforeunload = saveGame;
+
+    function rebuildPetTrails() { petTrails = petsOwned.filter(p=>p.active).map(()=>({x:player.x, y:player.y, roamX: 0, roamY: 0})); }
+</script>
+</body>
+</html>
