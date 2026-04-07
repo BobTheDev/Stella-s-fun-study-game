@@ -144,11 +144,14 @@
     // ---------- 配置与状态 ----------
     let curLang = localStorage.getItem('stella_lang') || 'zh';
     let coins = 0, flowers = 0, totalFlowers = 0, currentLevel = 1, petFood = 10;
+    let englishQuestions = {}; // Store loaded English questions by level: {1: [...], 2: [...], ...}
     let garden = [], trees = [], particles = [];
     let equipped = { outfits: "Pink Dress", shoes: "Sneakers", hair: "Black Bob" };
     let ownedItems = { outfits: {"Pink Dress": true}, shoes: {"Sneakers": true}, hair: {"Black Bob": true} };
     let petsOwned = [], nextPetId = 1;
     let menuOpen = false, petPanelOpen = false, mathActive = false, debugOpen = false, selectedMathIndex = 0;
+    let currentQuestionType = 'math'; // Track question type: 'math' or 'english'
+    let currentCorrectAnswer = null; // Store the correct answer for validation
     let lastHungerTick = Date.now();
     let petPaused = false;
     
@@ -892,32 +895,140 @@
         return { q: question, a: answerVal, type: 'word' };
     }
 
+    // Generate an English question from the loaded JSON data
+    function generateEnglishQuestion(level) {
+        const questions = englishQuestions[level];
+        if (!questions || questions.length === 0) {
+            console.warn('No English questions for level', level);
+            return null;
+        }
+        
+        // Pick a random question from the list
+        const qData = questions[Math.floor(Math.random() * questions.length)];
+        
+        // Display question text
+        document.getElementById('question-text').innerText = qData.question;
+        
+        // Store correct answer for validation
+        currentCorrectAnswer = qData.answer;
+        
+        // Generate options: shuffle the provided options array
+        const opts = [...qData.options].sort(() => Math.random() - 0.5);
+        
+        // Render options as buttons
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        
+        opts.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            if (i === 0) btn.classList.add('keyboard-focus');
+            
+            // Click handler calls checkAnswer with the option text
+            btn.onclick = () => checkAnswer(opt);
+            container.appendChild(btn);
+        });
+        
+        return true;
+    }
+
+    // Unified answer checking function for both Math and English questions
+    function checkAnswer(selectedOption) {
+        const fb = document.getElementById('feedback-box');
+        
+        let isCorrect = false;
+        
+        if (currentQuestionType === 'math') {
+            // For math: compare numeric values
+            isCorrect = parseInt(selectedOption) === currentCorrectAnswer;
+        } else {
+            // For English: compare strings directly
+            isCorrect = selectedOption === currentCorrectAnswer;
+        }
+        
+        if (isCorrect) {
+            fb.innerText = t('correct'); 
+            fb.style.color = "green";
+            coins += 10; flowers++; totalFlowers++;
+            
+            const petalC = `hsl(${Math.random()*360}, 70%, 75%)`;
+            garden.push({
+                x: player.x, 
+                y: player.y, 
+                color: petalC,
+                centerColor: '#ffeb3b',
+                angle: Math.random() * Math.PI,
+                isNewFlower: true
+            });
+        } else {
+            fb.innerText = t('wrong').replace('{a}', currentCorrectAnswer); 
+            fb.style.color = "red";
+            
+            // Highlight the correct answer button
+            const btns = document.querySelectorAll('.option-btn');
+            btns.forEach(b => {
+                if (b.innerText === currentCorrectAnswer) b.classList.add('correct-highlight');
+            });
+        }
+        
+        updateUI();
+        
+        setTimeout(() => {
+            closeAllModals();
+            wizard.x = Math.random()*(canvas.width-100)+50;
+            wizard.y = Math.random()*(canvas.height-100)+50;
+			clampWizard();   // 新增：边界限制
+        }, 1200);
+    }
+
     function startMath() {
-        mathActive = true; selectedMathIndex = 0;
+        mathActive = true; selectedMathIndex = 0; currentQuestionType = 'math'; // Track question type: 'math' or 'english'
         document.getElementById('feedback-box').innerText = ''; 
         document.getElementById('math-modal').style.display = 'block';
 
-        // 显示当前题型提示
+        // Decide whether to show Math or English question (50/50 chance for levels 1-15)
+        if (currentLevel <= 15 && englishQuestions[currentLevel] && englishQuestions[currentLevel].length > 0) {
+            currentQuestionType = Math.random() < 0.5 ? 'english' : 'math';
+        } else {
+            currentQuestionType = 'math'; // Default to math for levels > 15 or if English not loaded
+        }
+
+        // Update level hint with both subjects
         const levelHint = document.getElementById('math-level-hint');
         if (levelHint) {
             const hints = {
-                zh: ['','10以内加法','20以内加法','50以内加法','20以内减法','50以内减法','100以内减法',
-                     '小乘法表(1-5)','小乘法表(1-5)','99乘法表','加减乘混合','加减乘混合','加减乘混合',
-                     '乘除混合','乘除混合','乘除混合','综合练习','综合练习','综合练习','综合练习','综合练习'],
-                en: ['','Add ≤10','Add ≤20','Add ≤50','Sub ≤20','Sub ≤50','Sub ≤100',
-                     'Times 1-5','Times 1-5','Times 1-9','Mixed +-×','Mixed +-×','Mixed +-×',
-                     'Mixed ×÷','Mixed ×÷','Mixed ×÷','All Ops','All Ops','All Ops','All Ops','All Ops']
+                zh: ['','10 以内加法/CVC 单词','20 以内加法/颜色复数','50 以内加法/简单语法',
+                     '20 以内减法/基础动词','50 以内减法/形容词','100 以内减法/不规则动词',
+                     '小乘法表 (1-5)/-ight 词','小乘法表 (1-5)/澳洲拼写','99 乘法表/标点符号',
+                     '加减乘混合/-s/-es 复数','加减乘混合/不规则过去式','加减乘混合/比较级',
+                     '乘除混合/同音词','乘除混合/前缀 un-/后缀 -y','综合练习/所有格后缀'],
+                en: ['','Add ≤10/CVC Words','Add ≤20/Colors & Plurals','Add ≤50/Simple Grammar',
+                     'Sub ≤20/Basics Verbs','Sub ≤50/Adjectives','Sub ≤100/Irreg. Past',
+                     'Times 1-5/-ight Words','Times 1-5/Aus Spelling','Times 1-9/Punctuation',
+                     'Mixed +-×/Plurals -s/-es','Mixed +-×/Irreg. Past','Mixed +-×/Comparatives',
+                     'Mixed ×÷/Homophones','Mixed ×÷/Prefix un-/Suffix -y','All Ops/Suffixes & Possessives']
             };
             const idx = Math.min(currentLevel, 20);
             levelHint.innerText = (hints[curLang] || hints.zh)[idx];
         }
-        
-        const result = generateMathQuestion(currentLevel);
-        const q = result.q, a = result.a;
-        
-        // Display question - word problems don't need " = ?" suffix
-        document.getElementById('question-text').innerText = 
-            result.type === 'word' ? q : (q + " = ?");
+
+        // Generate question based on type
+        if (currentQuestionType === 'english') {
+            generateEnglishQuestion(currentLevel);
+        } else {
+            const result = generateMathQuestion(currentLevel);
+            const q = result.q, a = result.a;
+            
+            // Store correct answer for validation
+            currentCorrectAnswer = a;
+            
+            // Display question - word problems don't need " = ?" suffix
+            document.getElementById('question-text').innerText = 
+                result.type === 'word' ? q : (q + " = ?");
+        }
+        // Generate options (for math only - English uses its own function)
+        if (currentQuestionType === 'math') {
         // 生成干扰选项（确保合理范围，避免负数和0）
         let opts = [a];
         let attempts = 0;
@@ -939,41 +1050,12 @@
             btn.className = 'option-btn';
             btn.innerText = o;
             if (i === 0) btn.classList.add('keyboard-focus');
-            btn.onclick = () => checkMathAns(o, a);
+            btn.onclick = () => checkAnswer(o);
             container.appendChild(btn);
         });
     }
 
-    function checkMathAns(input, correct) {
-        const fb = document.getElementById('feedback-box');
-        if (input === correct) {
-            fb.innerText = t('correct'); fb.style.color = "green";
-            coins += 10; flowers++; totalFlowers++;
-            
-            const petalC = `hsl(${Math.random()*360}, 70%, 75%)`;
-            garden.push({
-                x: player.x, 
-                y: player.y, 
-                color: petalC,
-                centerColor: '#ffeb3b',
-                angle: Math.random() * Math.PI,
-                isNewFlower: true
-            });
-        } else {
-            fb.innerText = t('wrong').replace('{a}', correct); fb.style.color = "red";
-            const btns = document.querySelectorAll('.option-btn');
-            btns.forEach(b => {
-                if (parseInt(b.innerText) === correct) b.classList.add('correct-highlight');
-            });
-        }
-        updateUI();
-        setTimeout(() => {
-            closeAllModals();
-            wizard.x = Math.random()*(canvas.width-100)+50;
-            wizard.y = Math.random()*(canvas.height-100)+50;
-			clampWizard();   // 新增：边界限制
-        }, 1200);
-    }
+    // Old function removed - now using unified checkAnswer()
 
     function gameLoop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1437,12 +1519,36 @@
         if(menuOpen) renderShop(); 
     };
 
+    // Load English questions from JSON files (L1-L15)
+    async function loadEnglishQuestions() {
+        englishQuestions = {};
+        const levels = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+        
+        for (let lvl of levels) {
+            try {
+                const response = await fetch(`english-questions/eng_y3_L${lvl.toString().padStart(2,'0')}_001.json`);
+                if (response.ok) {
+                    englishQuestions[lvl] = await response.json();
+                } else {
+                    console.warn(`Failed to load English questions for Level ${lvl}`);
+                    englishQuestions[lvl] = [];
+                }
+            } catch (e) {
+                console.error(`Error loading English questions L${lvl}:`, e);
+                englishQuestions[lvl] = [];
+            }
+        }
+    }
+
     loadGame();
     resetWorld(); 
 	clampPlayer();   // 新增
 	clampWizard();   // 新增
     updateUI(); 
     gameLoop();
+    
+    // Load English questions in background (non-blocking)
+    loadEnglishQuestions().catch(console.error);
 
     setInterval(saveGame, 60000);
     // 绘制灵狐：狐狸特征（尖耳朵、蓬松毛发）
