@@ -775,14 +775,12 @@
         // level 16-20: 全类型综合
 
         let pool = [];
-        // 从等级 5 开始引入应用题，随等级增加逐渐提高频率
+        // 从等级 5 开始引入应用题，随等级增加线性提高频率（终点 L10+ 为 ~67%）
         if (level <= 3)       pool = ['add','add','add'];
         else if (level == 4)  pool = ['add','sub','sub'];
-        else if (level == 5)  pool = ['add','sub','word'];
-        else if (level <= 9)  pool = ['mul','mul','mul','add','sub','word'];
-        else if (level <= 12) pool = ['add','sub','mul','mul','word'];
-        else if (level <= 15) pool = ['mul','div','div','sub','word'];
-        else                  pool = ['add','sub','mul','mul','div','div','word','word'];
+        else if (level <= 5)  pool = ['add','sub','mul','div','word','word'];              // ~33% word
+        else if (level <= 7)  pool = ['add','sub','mul','word','word','word'];             // 50% word
+        else                  pool = ['mul','div','word','word','word','word'];            // ~67% word (固定，L10+)
 
         type = pool[Math.floor(Math.random() * pool.length)];
 
