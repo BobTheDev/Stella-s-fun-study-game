@@ -1,65 +1,48 @@
 # Stella Game — Agent Notes
 
 ## Architecture
-- Single self-contained HTML file (`stella-math-test-21.html`) with embedded CSS/JS. No build tools, no dependencies.
-- State persists via `localStorage`. Keys: `stella_garden`, `stella_trees`, `stella_inventory`, `stella_pets`, `stella_wardrobe`, `stella_lang`, `stella_level`, `stella_coins`, `stella_flowers`, `stella_food`.
-- On load, the game migrates legacy keys prefixed with `stella_v1_` to new names and clears the old ones.
+Single HTML file (`stella-math-test-21.html`). All CSS/JS inline. No build tools or dependencies.
+
+## State & Storage
+All state lives in localStorage with prefix `stella_`: garden, trees, inventory, pets, wardrobe, lang, level, coins, flowers, food. Legacy keys prefixed `stella_v1_` are auto-migrated on load.
 
 ## Currency System
-- **Coins**: Earned from correct math answers; spent on outfits in Shop.
-- **Flowers**: Earned from correct math answers (5 per correct answer); used as currency for buying pets AND feeding them (cost = 10 flowers + 2 food items per feed). Total flowers across all sessions is displayed separately.
-- **Food**: Earned from correct math answers; used alongside flowers when feeding pets.
-- Always update both `updateUI()` and persist via `saveState()` after any state change.
+- **Coins**: +10 per correct answer. Spent on outfits/shoes/hair/pets in Shop. Also used for pet feeding mechanics (hunger slows below 105 coins, stops at <55).
+- **Flowers**: +1 per correct answer. Used for level progression and buying pets. Total flowers are cumulative across sessions.
+- **Food**: Earned via Pet Biscuit purchase. Spent when feeding pets (1 item = +30% hunger bar).
 
-## Dual-Language Mode (`stella_lang` = 'en' or 'zh')
-Language affects:
-1. UI text strings (titles, labels, buttons) — use `getLangText(key)` for translations.
-2. Math problem generation — Chinese mode uses 中文 characters in problems; English uses digits/words.
-3. Pet translations live in `ShopData.pets[].zh/en` — not a separate catalog object.
+## Dual-Language Mode
+`curLang` is 'en' or 'zh'. Language affects:
+- UI text via `getLangText(key)`
+- Math problem rendering (Chinese mode uses 中文 characters)
+- Pet names/descriptions from `ShopData.pets[].zh/en` properties
 
-## Question Mixing (Levels 1-15)
-For levels 1-15, Math and English questions have a 50/50 random chance to appear. Levels >15 show only math problems. Both subjects are displayed together in the level hint bar (`hints[curLang][idx]`).
+**Important**: When modifying question generation or UI strings, update both language versions.
+
+## Question System
+- **Levels 1–4**: Math only. Difficulty scales: addition only for levels ≤3; multiplication/division introduced gradually after.
+- **Levels 5–15**: 50/50 random chance between Math and English questions.
+- **Level 16+**: Math only again.
+
+English questions are loaded from JSON files in `english-questions/` directory. Naming pattern: `eng_y3_L{level}_{seq}.json`. Each file contains a 20-question array with schema: `{id, level, category (spelling|grammar|punctuation), question, options[], answer, explanation}`.
 
 ## Key Functions
-- `generateQuestion()`: Creates math problems (levels ≤4) or loads English questions from JSON files (`english-questions/`) for levels 5+. Respects `curLang` for text rendering.
-- `checkAnswer()` / `verifyAnswer()`: Validates response, awards coins/flowers/food, triggers particle effects.
-- `buyItem()` / `equipOutfit()` / `purchasePet()` / `feedPet()`: State mutations that must call both `updateUI()` and `saveState()`.
+- `generateQuestion()`: Math for levels ≤4; loads English JSON files for levels 5+. Respects `curLang` for rendering.
+- `checkAnswer()` / `verifyAnswer()`: Validate response → award coins/flowers/food → trigger particles.
+- `buyItem()`, `equipOutfit()`, `purchasePet()`, `feedPet()`: All must call `updateUI()` AND `saveState()`.
 
 ## Modals & Shortcuts
-| Modal | Toggle Key | Button ID |
-|-------|------------|-----------|
-| Wardrobe/Shop | W | open-wardrobe-btn |
-| Pets Panel | P | open-pets-btn (shown in wardrobe) |
+| Modal | Toggle Key | Selector |
+|-------|------------|----------|
+| Wardrobe/Shop | W | #open-wardrobe-btn |
+| Pets Panel | P | #open-pets-btn (inside wardrobe) |
 | Debug Menu | D | debugIcon span |
 
 ## Level Progression
-- `currentLevel` stored in localStorage. Each level requires a certain coin threshold to unlock the next (`nextReqCoins()`).
-- Math difficulty scales with level: addition only for levels ≤3, then multiplication/division gradually introduced.
-
-## English Questions (Levels 5+)
-For levels 5 and above, questions are loaded from JSON files in `english-questions/`. Each file follows a naming pattern: `eng_y3_L{level}_{seq}.json`.
-**Question schema:**
-```javascript
-{
-  "id": "string",
-  "level": number,
-  "category": "spelling" | "grammar" | "punctuation",
-  "question": "string",
-  "options": ["string"],
-  "answer": "string (must match an option exactly)",
-  "explanation": "string"
-}
-```
-
-## Pet Catalog
-The `petCatalog` object defines available pets with language-specific properties:
-- `names`: `{ en: "...", zh: "..." }`
-- `descriptions`: `{ en: "...", zh: "..." }`
-- `cost`: flowers required to purchase
-- `feedCost`: food items required per feeding
+Current level stored in localStorage. `nextReqCoins()` returns coin threshold for next level unlock. Math difficulty scales: addition-only for levels ≤3, then multiplication/division gradually introduced.
 
 ## Garden & Trees
-The garden is where players grow flowers (currency). Trees provide decorative elements and may have special effects. Both are stored in `stella_garden` and `stella_trees` localStorage keys respectively.
+Garden is the flower-growing mechanic (flowers = currency). Trees are decorative with possible special effects. Stored via `stella_garden` and `stella_trees`.
 
 ## Reset Mechanism
-- "Reset Game" button clears all localStorage and reloads the page — use this before testing major changes.
+"Reset Game" button clears all localStorage and reloads page. Use before testing major changes.
