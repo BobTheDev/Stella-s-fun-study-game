@@ -18,7 +18,7 @@ Language affects:
 3. Pet names and descriptions are language-specific (see `petCatalog`).
 
 ## Key Functions
-- `generateQuestion()`: Creates math problems based on current level and selected difficulty; respects `curLang` for text rendering.
+- `generateQuestion()`: Creates math problems (levels ≤4) or loads English questions from JSON files (`english-questions/`) for levels 5+. Respects `curLang` for text rendering.
 - `checkAnswer()` / `verifyAnswer()`: Validates response, awards coins/flowers/food, triggers particle effects.
 - `buyItem()` / `equipOutfit()` / `purchasePet()` / `feedPet()`: State mutations that must call both `updateUI()` and `saveState()`.
 
@@ -32,6 +32,31 @@ Language affects:
 ## Level Progression
 - `currentLevel` stored in localStorage. Each level requires a certain coin threshold to unlock the next (`nextReqCoins()`).
 - Math difficulty scales with level: addition only for levels ≤3, then multiplication/division gradually introduced.
+
+## English Questions (Levels 5+)
+For levels 5 and above, questions are loaded from JSON files in `english-questions/`. Each file follows a naming pattern: `eng_y3_L{level}_{seq}.json`.
+**Question schema:**
+```javascript
+{
+  "id": "string",
+  "level": number,
+  "category": "spelling" | "grammar" | "punctuation",
+  "question": "string",
+  "options": ["string"],
+  "answer": "string (must match an option exactly)",
+  "explanation": "string"
+}
+```
+
+## Pet Catalog
+The `petCatalog` object defines available pets with language-specific properties:
+- `names`: `{ en: "...", zh: "..." }`
+- `descriptions`: `{ en: "...", zh: "..." }`
+- `cost`: flowers required to purchase
+- `feedCost`: food items required per feeding
+
+## Garden & Trees
+The garden is where players grow flowers (currency). Trees provide decorative elements and may have special effects. Both are stored in `stella_garden` and `stella_trees` localStorage keys respectively.
 
 ## Reset Mechanism
 - "Reset Game" button clears all localStorage and reloads the page — use this before testing major changes.
