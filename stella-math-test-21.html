@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
@@ -845,79 +845,45 @@
             n1 = n2 * quotient;
         }
         
+        // Initialize variables
         let question, answerVal;
         
-        // Chinese word problems
-        if (lang === 'zh') {
-            if (op === 'add') {
-                const scenarios = [
-                    ['小明有${n1}个苹果，又得到${n2}个，现在一共有多少个？'],
-                    ['花园里种了${n1}朵红花和${n2}朵黄花，一共有多少朵花？'],
-                    ['书架上有${n1}本故事书，${n2}本漫画书，总共有多少本书？']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            } else if (op === 'sub') {
-                const scenarios = [
-                    ['小红有${n1}个糖果，吃掉了${n2}个，还剩多少个？'],
-                    ['树上有${n1}只鸟，飞走了${n2}只，树上还有多少只？'],
-                    ['小明买了${n1}支铅笔，用去了${n2}支，还剩几支？']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            } else if (op === 'mul') {
-                const scenarios = [
-                    ['有${n1}个盒子，每个盒子里面有${n2}个球，总共有多少个球？'],
-                    ['小明每天读${n1}页书，读了${n2}天，一共读了多少页？'],
-                    ['每盘苹果有${n1}个，买了${n2}盘，一共有多少个苹果？']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            } else { // div
-                const scenarios = [
-                    ['小明把${n1}颗糖果平均分给${n2}个朋友，每人分到几颗？'],
-                    ['老师准备了${n1}支铅笔，要平均分给${n2}位同学，每人能分得多少支？'],
-                    ['${n1}个苹果放在${n2}个盘子里，每个盘子放几个？']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            }
-            
-            // Replace ${n1} and ${n2} with actual values
-            question = question.replace('${n1}', n1).replace('${n2}', n2);
-        } else {
-            // English word problems
-            if (op === 'add') {
-                const scenarios = [
-                    ['Tom has ${n1} apples and gets ${n2} more. How many does he have now?'],
-                    ['There are ${n1} red flowers and ${n2} yellow flowers in the garden. Total flowers?'],
-                    ['The shelf has ${n1} story books and ${n2} comic books. Total books?']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            } else if (op === 'sub') {
-                const scenarios = [
-                    ['Sarah had ${n1} candies and ate ${n2}. How many are left?'],
-                    ['There were ${n1} birds on a tree. ${n2} flew away. Birds remaining?'],
-                    ['John bought ${n1} pencils and used ${n2}. Pencils left?']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            } else if (op === 'mul') {
-                const scenarios = [
-                    ['There are ${n1} boxes with ${n2} balls in each. Total balls?'],
-                    ['Tom reads ${n1} pages daily for ${n2} days. Total pages read?'],
-                    ['Each plate has ${n1} apples. With ${n2} plates, total apples?']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            } else { // div
-                const scenarios = [
-                    ['Tom shares ${n1} candies equally among ${n2} friends. Each gets how many?'],
-                    ['The teacher has ${n1} pencils for ${n2} students. Pencils per student?'],
-                    ['${n1} apples in ${n2} baskets. Apples per basket?']
-                ];
-                question = scenarios[Math.floor(Math.random() * scenarios.length)];
-            }
-            
-            // Replace ${n1} and ${n2} with actual values
-            question = question.replace('${n1}', n1).replace('${n2}', n2);
+        // English word problems only
+        
+        const getRandomScenario = (arr) => {
+            return arr[Math.floor(Math.random() * arr.length)][0];
+        };
+        
+        if (op === 'add') {
+            question = getRandomScenario([
+                ['Tom has ${n1} apples and gets ${n2} more. How many does he have now?'],
+                ['There are ${n1} red flowers and ${n2} yellow flowers in the garden. Total flowers?'],
+                ['The shelf has ${n1} story books and ${n2} comic books. Total books?']
+            ]);
+        } else if (op === 'sub') {
+            question = getRandomScenario([
+                ['Sarah had ${n1} candies and ate ${n2}. How many are left?'],
+                ['There were ${n1} birds on a tree. ${n2} flew away. Birds remaining?'],
+                ['John bought ${n1} pencils and used ${n2}. Pencils left?']
+            ]);
+        } else if (op === 'mul') {
+            question = getRandomScenario([
+                ['There are ${n1} boxes with ${n2} balls in each. Total balls?'],
+                ['Tom reads ${n1} pages daily for ${n2} days. Total pages read?'],
+                ['Each plate has ${n1} apples. With ${n2} plates, total apples?']
+            ]);
+        } else { // div
+            question = getRandomScenario([
+                ['Tom shares ${n1} candies equally among ${n2} friends. Each gets how many?'],
+                ['The teacher has ${n1} pencils for ${n2} students. Pencils per student?'],
+                ['${n1} apples in ${n2} baskets. Apples per basket?']
+            ]);
         }
         
-        let answerVal;
+        // Replace ${n1} and ${n2} with actual values (now question is guaranteed to be a string)
+        question = question.replace('${n1}', n1).replace('${n2}', n2);
+        
+        // Calculate answer value (already declared above)
         if (op === 'add') answerVal = n1 + n2;
         else if (op === 'sub') answerVal = n1 - n2;
         else if (op === 'mul') answerVal = n1 * n2;
@@ -946,10 +912,12 @@
             levelHint.innerText = (hints[curLang] || hints.zh)[idx];
         }
         
-        const { q, a } = generateMathQuestion(currentLevel);
+        const result = generateMathQuestion(currentLevel);
+        const q = result.q, a = result.a;
         
-        document.getElementById('question-text').innerText = q + " = ?";
-
+        // Display question - word problems don't need " = ?" suffix
+        document.getElementById('question-text').innerText = 
+            result.type === 'word' ? q : (q + " = ?");
         // 生成干扰选项（确保合理范围，避免负数和0）
         let opts = [a];
         let attempts = 0;
