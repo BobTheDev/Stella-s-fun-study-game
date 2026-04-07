@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eng_y3_L13_241",
+    "level": 13,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The bird flew ____ the open window.'",
+    "options": ["threw", "through", "thru", "throughe"],
+    "answer": "through",
+    "explanation": "'Through' means moving from one side to the other. 'Threw' is the past tense of throw."
+  },
+  {
+    "id": "eng_y3_L13_242",
+    "level": 13,
+    "category": "grammar",
+    "question": "Choose the correct word: 'This weather is even ____ than yesterday.'",
+    "options": ["badder", "worse", "worst", "more bad"],
+    "answer": "worse",
+    "explanation": "'Worse' is the irregular comparative form of 'bad'."
+  },
+  {
+    "id": "eng_y3_L13_243",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Which sentence uses the apostrophe correctly for 'cannot'?",
+    "options": [
+      "I can'not find my keys.",
+      "I ca'nnot find my keys.",
+      "I can't find my keys.",
+      "I cant' find my keys."
+    ],
+    "answer": "I can't find my keys.",
+    "explanation": "'Can't' is the contraction for 'cannot'. The apostrophe replaces the 'no'."
+  },
+  {
+    "id": "eng_y3_L13_244",
+    "level": 13,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'He saved all his ____ in a jar.'",
+    "options": ["pennys", "pennies", "penies", "pennyes"],
+    "answer": "pennies",
+    "explanation": "For words ending in consonant + 'y', change 'y' to 'i' and add 'es' for plural."
+  },
+  {
+    "id": "eng_y3_L13_245",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'If you are finished ____ you may go outside.'",
+    "options": ["After finished", "After you", "After may", "No comma needed"],
+    "answer": "After finished",
+    "explanation": "Use a comma after an introductory 'if' clause."
+  },
+  {
+    "id": "eng_y3_L13_246",
+    "level": 13,
+    "category": "grammar",
+    "question": "Select the correct word: 'Is this book ____ or mine?'",
+    "options": ["your", "yours", "your's", "yours'"],
+    "answer": "yours",
+    "explanation": "'Yours' is a possessive pronoun and does not need an apostrophe."
+  },
+  {
+    "id": "eng_y3_L13_247",
+    "level": 13,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'Eating fruit makes you ____.'",
+    "options": ["healthyier", "healthier", "healthyer", "healthierr"],
+    "answer": "healthier",
+    "explanation": "Change the 'y' to 'i' before adding '-er' to 'healthy'."
+  },
+  {
+    "id": "eng_y3_L13_248",
+    "level": 13,
+    "category": "grammar",
+    "question": "Which word is the adjective: 'The energetic puppy ran in circles.'",
+    "options": ["energetic", "puppy", "ran", "circles"],
+    "answer": "energetic",
+    "explanation": "'Energetic' is an adjective because it describes the puppy."
+  },
+  {
+    "id": "eng_y3_L13_249",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Choose the best punctuation for the end: 'That is the best news ever _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "An exclamation mark shows strong positive emotion or excitement."
+  },
+  {
+    "id": "eng_y3_L13_250",
+    "level": 13,
+    "category": "spelling",
+    "question": "Correct the spelling: 'The ____ was very bright.'",
+    "options": ["lighting", "lightning", "lightening", "lightnin"],
+    "answer": "lightning",
+    "explanation": "'Lightning' refers to the flash of light in the sky during a storm."
+  },
+  {
+    "id": "eng_y3_L13_251",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Which sentence is correctly punctuated?",
+    "options": [
+      "\"I'm coming!\" called Tim.",
+      "\"I'm coming!\" Called Tim.",
+      "I'm coming! \"called Tim.\"",
+      "\"I'm coming\", called Tim."
+    ],
+    "answer": "\"I'm coming!\" called Tim.",
+    "explanation": "The tag 'called Tim' should not start with a capital letter if it follows the spoken words."
+  },
+  {
+    "id": "eng_y3_L13_252",
+    "level": 13,
+    "category": "grammar",
+    "question": "Choose the best word: 'Neither of the girls ____ at the party.'",
+    "options": ["was", "were", "are", "be"],
+    "answer": "was",
+    "explanation": "'Neither' is singular and takes a singular verb ('was')."
+  },
+  {
+    "id": "eng_y3_L13_253",
+    "level": 13,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was quite difficult.'",
+    "options": ["question", "queschon", "queshun", "questionne"],
+    "answer": "question",
+    "explanation": "Question is the standard spelling, ending in '-tion'."
+  },
+  {
+    "id": "eng_y3_L13_254",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Which sentence shows belonging for many dogs?",
+    "options": [
+      "The dogs' collars were red.",
+      "The dog's collars were red.",
+      "The dogs collars were red.",
+      "The dogs collars' were red."
+    ],
+    "answer": "The dogs' collars were red.",
+    "explanation": "For plural nouns ending in 's', place the apostrophe after the 's'."
+  },
+  {
+    "id": "eng_y3_L13_255",
+    "level": 13,
+    "category": "grammar",
+    "question": "Which word is a conjunction: 'I like milk but I don't like juice.'",
+    "options": ["like", "but", "milk", "juice"],
+    "answer": "but",
+    "explanation": "'But' is a conjunction used to connect two contrasting ideas."
+  },
+  {
+    "id": "eng_y3_L13_256",
+    "level": 13,
+    "category": "spelling",
+    "question": "Find the spelling error: 'I am going to the libery today.'",
+    "options": ["going", "libery", "today", "none"],
+    "answer": "libery",
+    "explanation": "The correct spelling is 'library'."
+  },
+  {
+    "id": "eng_y3_L13_257",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'we are going to perth in july.'",
+    "options": ["we", "perth", "july", "All of the above"],
+    "answer": "All of the above",
+    "explanation": "Capitalise the first word, city names, and months of the year."
+  },
+  {
+    "id": "eng_y3_L13_258",
+    "level": 13,
+    "category": "grammar",
+    "question": "Select the right word: 'They ____ for two hours yesterday.'",
+    "options": ["swim", "swam", "swum", "swimming"],
+    "answer": "swam",
+    "explanation": "'Swam' is the past tense of 'swim'."
+  },
+  {
+    "id": "eng_y3_L13_259",
+    "level": 13,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very helpful.'",
+    "options": ["assistent", "assistant", "assistent", "asistant"],
+    "answer": "assistant",
+    "explanation": "Assistant ends with '-ant'."
+  },
+  {
+    "id": "eng_y3_L13_260",
+    "level": 13,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Can we play now?",
+      "Can we play now.",
+      "can we play now?",
+      "Can we Play now?"
+    ],
+    "answer": "Can we play now?",
+    "explanation": "Questions must start with a capital and end with a question mark."
+  }
+]

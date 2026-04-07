@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eng_y3_L3_041",
+    "level": 3,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'I need to ____ a letter.'",
+    "options": ["rit", "write", "right", "wryt"],
+    "answer": "write",
+    "explanation": "'Write' has a silent 'w' and is used for composing text."
+  },
+  {
+    "id": "eng_y3_L3_042",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Choose the correct contraction for 'do not':",
+    "options": ["dont", "do'nt", "don't", "d'ont"],
+    "answer": "don't",
+    "explanation": "The apostrophe replaces the missing 'o' in 'not'."
+  },
+  {
+    "id": "eng_y3_L3_043",
+    "level": 3,
+    "category": "grammar",
+    "question": "Select the correct word: 'My mum and ____ went to the shop.'",
+    "options": ["me", "I", "my", "mine"],
+    "answer": "I",
+    "explanation": "Use 'I' when you are the subject of the sentence (the one doing the action)."
+  },
+  {
+    "id": "eng_y3_L3_044",
+    "level": 3,
+    "category": "spelling",
+    "question": "What is the plural of 'baby'?",
+    "options": ["babys", "babyes", "babies", "baby's"],
+    "answer": "babies",
+    "explanation": "For words ending in a consonant + 'y', change 'y' to 'i' and add 'es'."
+  },
+  {
+    "id": "eng_y3_L3_045",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Which sentence uses a comma correctly to separate items?",
+    "options": [
+      "I like red blue, and green.",
+      "I like red, blue and green.",
+      "I like, red blue and green.",
+      "I, like red blue and green."
+    ],
+    "answer": "I like red, blue and green.",
+    "explanation": "Commas separate the first few items in a list."
+  },
+  {
+    "id": "eng_y3_L3_046",
+    "level": 3,
+    "category": "grammar",
+    "question": "Choose the correct connecting word: 'It was sunny, ____ we went for a walk.'",
+    "options": ["but", "so", "because", "or"],
+    "answer": "so",
+    "explanation": "'So' shows the result of it being sunny."
+  },
+  {
+    "id": "eng_y3_L3_047",
+    "level": 3,
+    "category": "spelling",
+    "question": "Which is the correct spelling for something you use to eat?",
+    "options": ["nife", "knife", "knif", "nyfe"],
+    "answer": "knife",
+    "explanation": "Knife has a silent 'k' at the beginning."
+  },
+  {
+    "id": "eng_y3_L3_048",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'we are visiting grandma on sunday.'",
+    "options": ["grandma", "sunday", "we", "we and sunday"],
+    "answer": "we and sunday",
+    "explanation": "The start of a sentence and days of the week always need capitals."
+  },
+  {
+    "id": "eng_y3_L3_049",
+    "level": 3,
+    "category": "grammar",
+    "question": "Identify the past tense: 'He ____ his breakfast quickly.'",
+    "options": ["eat", "eats", "ate", "eating"],
+    "answer": "ate",
+    "explanation": "'Ate' is the irregular past tense of 'eat'."
+  },
+  {
+    "id": "eng_y3_L3_050",
+    "level": 3,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The ____ is very cold today.'",
+    "options": ["wether", "whether", "weather", "waether"],
+    "answer": "weather",
+    "explanation": "Weather (rain, sun, snow) is spelled with 'ea'."
+  },
+  {
+    "id": "eng_y3_L3_051",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Choose the correct contraction for 'cannot':",
+    "options": ["cann't", "cant", "can't", "c'ant"],
+    "answer": "can't",
+    "explanation": "The apostrophe replaces the 'no' in 'cannot'."
+  },
+  {
+    "id": "eng_y3_L3_052",
+    "level": 3,
+    "category": "grammar",
+    "question": "Pick the correct word: 'The flowers smell ____.'",
+    "options": ["sweet", "sweetly", "sweets", "sweeter"],
+    "answer": "sweet",
+    "explanation": "After 'smell', we use an adjective like 'sweet' to describe the subject."
+  },
+  {
+    "id": "eng_y3_L3_053",
+    "level": 3,
+    "category": "spelling",
+    "question": "What is the plural of 'bus'?",
+    "options": ["buss", "bussies", "buses", "bus's"],
+    "answer": "buses",
+    "explanation": "Words ending in 's' add 'es' to become plural."
+  },
+  {
+    "id": "eng_y3_L3_054",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Which sentence is a question?",
+    "options": [
+      "I am thirsty.",
+      "Help me please!",
+      "How old are you?",
+      "Go to bed."
+    ],
+    "answer": "How old are you?",
+    "explanation": "Questions start with words like 'How' and end with a question mark."
+  },
+  {
+    "id": "eng_y3_L3_055",
+    "level": 3,
+    "category": "grammar",
+    "question": "Select the correct word: 'This is ____ book.'",
+    "options": ["my", "me", "I", "mine"],
+    "answer": "my",
+    "explanation": "'My' is a possessive adjective used before a noun (book)."
+  },
+  {
+    "id": "eng_y3_L3_056",
+    "level": 3,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'I have ____ dollars.'",
+    "options": ["eight", "eite", "aight", "eght"],
+    "answer": "eight",
+    "explanation": "The number 8 is spelled 'eight'."
+  },
+  {
+    "id": "eng_y3_L3_057",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Which sentence has the correct exclamation mark?",
+    "options": [
+      "Wow! That is amazing.",
+      "Wow that is amazing!",
+      "Wow! That is amazing!",
+      "All of the above can be used depending on feelings."
+    ],
+    "answer": "All of the above can be used depending on feelings.",
+    "explanation": "Exclamations show strong emotion and can be used after interjections like 'Wow' or at the end."
+  },
+  {
+    "id": "eng_y3_L3_058",
+    "level": 3,
+    "category": "grammar",
+    "question": "Choose the best word: 'The dog ran ____ the road.'",
+    "options": ["across", "through", "between", "on top"],
+    "answer": "across",
+    "explanation": "You move from one side to the other 'across' a road."
+  },
+  {
+    "id": "eng_y3_L3_059",
+    "level": 3,
+    "category": "spelling",
+    "question": "Find the spelling error: 'The teatcher is very kind.'",
+    "options": ["teatcher", "very", "kind", "none"],
+    "answer": "teatcher",
+    "explanation": "The correct spelling is 'teacher'."
+  },
+  {
+    "id": "eng_y3_L3_060",
+    "level": 3,
+    "category": "punctuation",
+    "question": "Which sentence uses the correct full stop?",
+    "options": [
+      "I. see the moon",
+      "I see the moon.",
+      "I see the. moon",
+      "I see. the moon"
+    ],
+    "answer": "I see the moon.",
+    "explanation": "The full stop ends the sentence."
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "eng_y3_L6_101",
+    "level": 6,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The boy is ____ down the street.'",
+    "options": ["runing", "running", "runing", "runen"],
+    "answer": "running",
+    "explanation": "For short vowel words ending in a consonant, double the consonant before adding 'ing'."
+  },
+  {
+    "id": "eng_y3_L6_102",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Which sentence uses the correct apostrophe for 'it is'?",
+    "options": [
+      "Its' a beautiful day.",
+      "Its a beautiful day.",
+      "It's a beautiful day.",
+      "I'ts a beautiful day."
+    ],
+    "answer": "It's a beautiful day.",
+    "explanation": "It's is the contraction for 'it is'. 'Its' without the apostrophe shows possession."
+  },
+  {
+    "id": "eng_y3_L6_103",
+    "level": 6,
+    "category": "grammar",
+    "question": "Select the correct word: 'Neither of the boys ____ here today.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "is",
+    "explanation": "When using 'neither', the verb should be singular ('is')."
+  },
+  {
+    "id": "eng_y3_L6_104",
+    "level": 6,
+    "category": "spelling",
+    "question": "Find the correctly spelled word: 'I ____ to the party yesterday.'",
+    "options": ["cam", "came", "comm", "camme"],
+    "answer": "came",
+    "explanation": "Came is the past tense of come, using the long 'a' sound with a silent 'e'."
+  },
+  {
+    "id": "eng_y3_L6_105",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'If it rains ____ we will stay inside.'",
+    "options": [
+      "After rains",
+      "After we",
+      "After will",
+      "No comma needed"
+    ],
+    "answer": "After rains",
+    "explanation": "Use a comma after an introductory phrase to show a pause."
+  },
+  {
+    "id": "eng_y3_L6_106",
+    "level": 6,
+    "category": "grammar",
+    "question": "Choose the correct word: 'I ____ see the moon behind the clouds.'",
+    "options": ["could not", "can not", "does not", "did not"],
+    "answer": "could not",
+    "explanation": "Could not is used for past ability or possibility in this context."
+  },
+  {
+    "id": "eng_y3_L6_107",
+    "level": 6,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very loud.'",
+    "options": ["thundar", "thunder", "thundor", "thundre"],
+    "answer": "thunder",
+    "explanation": "Thunder ends with 'er'."
+  },
+  {
+    "id": "eng_y3_L6_108",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Which sentence has the correct question mark?",
+    "options": [
+      "Can you tell me what time it is?",
+      "I asked him what time it is?",
+      "Please tell me the time?",
+      "The time is three o'clock?"
+    ],
+    "answer": "Can you tell me what time it is?",
+    "explanation": "Direct questions starting with 'Can' need a question mark."
+  },
+  {
+    "id": "eng_y3_L6_109",
+    "level": 6,
+    "category": "grammar",
+    "question": "Fill in the blank: 'The cat licked ____ paw.'",
+    "options": ["it's", "its", "its'", "it"],
+    "answer": "its",
+    "explanation": "Its is the possessive form (belonging to it). No apostrophe is needed."
+  },
+  {
+    "id": "eng_y3_L6_110",
+    "level": 6,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'I am ____ to go.'",
+    "options": ["redy", "ready", "reedy", "readie"],
+    "answer": "ready",
+    "explanation": "Ready uses the 'ea' vowel combination."
+  },
+  {
+    "id": "eng_y3_L6_111",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "He said, \"I am hungry.\"",
+      "He said, I am hungry.",
+      "He said \"I am hungry\".",
+      "He said, \"i am hungry.\""
+    ],
+    "answer": "He said, \"I am hungry.\"",
+    "explanation": "Quotation marks surround the spoken words, which start with a capital letter."
+  },
+  {
+    "id": "eng_y3_L6_112",
+    "level": 6,
+    "category": "grammar",
+    "question": "Choose the best word: 'He ____ to the store every morning.'",
+    "options": ["go", "goes", "gone", "going"],
+    "answer": "goes",
+    "explanation": "For 'he', use the third-person singular form 'goes'."
+  },
+  {
+    "id": "eng_y3_L6_113",
+    "level": 6,
+    "category": "spelling",
+    "question": "Correct the spelling: 'The ____ is very green.'",
+    "options": ["grass", "gras", "grasse", "grase"],
+    "answer": "grass",
+    "explanation": "Grass is spelled with a double 's'."
+  },
+  {
+    "id": "eng_y3_L6_114",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'we visited the harbour bridge.'",
+    "options": ["we", "harbour", "bridge", "All of the above"],
+    "answer": "All of the above",
+    "explanation": "'We' starts the sentence, and 'Harbour Bridge' is a specific landmark."
+  },
+  {
+    "id": "eng_y3_L6_115",
+    "level": 6,
+    "category": "grammar",
+    "question": "Which word fits best: 'The bird sat ____ the branch.'",
+    "options": ["on", "under", "in", "between"],
+    "answer": "on",
+    "explanation": "Birds typically sit on top of branches."
+  },
+  {
+    "id": "eng_y3_L6_116",
+    "level": 6,
+    "category": "spelling",
+    "question": "Which is correct: 'The ____ is very bright.'",
+    "options": ["sunn", "sun", "son", "sone"],
+    "answer": "sun",
+    "explanation": "The star in our solar system is the 'sun'. 'Son' is a male child."
+  },
+  {
+    "id": "eng_y3_L6_117",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Which sentence uses commas correctly?",
+    "options": [
+      "I have a dog, a cat, and a bird.",
+      "I have a dog a cat, and a bird.",
+      "I, have a dog a cat and a bird.",
+      "I have a dog, a cat and a bird."
+    ],
+    "answer": "I have a dog, a cat and a bird.",
+    "explanation": "In Australian English (NAPLAN style), we typically use a comma to separate the first items but not usually before 'and' unless needed for clarity."
+  },
+  {
+    "id": "eng_y3_L6_118",
+    "level": 6,
+    "category": "grammar",
+    "question": "Select the right word: 'They ____ their homework already.'",
+    "options": ["did", "done", "doed", "doing"],
+    "answer": "did",
+    "explanation": "Did is the past tense of do."
+  },
+  {
+    "id": "eng_y3_L6_119",
+    "level": 6,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very small.'",
+    "options": ["mous", "mouse", "mowse", "mowce"],
+    "answer": "mouse",
+    "explanation": "Mouse is the standard spelling."
+  },
+  {
+    "id": "eng_y3_L6_120",
+    "level": 6,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Stop! cried the girl.",
+      "“Stop!” cried the girl.",
+      "“stop!” Cried the girl.",
+      "Stop! Cried the girl."
+    ],
+    "answer": "“Stop!” cried the girl.",
+    "explanation": "Direct speech should be in quotation marks. Since the sentence continues with 'cried', that word is not capitalised."
+  }
+]

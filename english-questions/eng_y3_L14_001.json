@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eng_y3_L14_261",
+    "level": 14,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'We bought new ____ for the lounge.'",
+    "options": ["fernitur", "furniture", "furnituer", "furnichure"],
+    "answer": "furniture",
+    "explanation": "Furniture ends with the '-ture' suffix."
+  },
+  {
+    "id": "eng_y3_L14_262",
+    "level": 14,
+    "category": "grammar",
+    "question": "Choose the correct word: 'Everyone ____ finished their lunch.'",
+    "options": ["has", "have", "having", "is"],
+    "answer": "has",
+    "explanation": "Indefinite pronouns like 'everyone' and 'someone' are singular and take a singular verb."
+  },
+  {
+    "id": "eng_y3_L14_263",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Which sentence shows that the cheese belongs to many mice?",
+    "options": [
+      "The mice's cheese was gone.",
+      "The mices' cheese was gone.",
+      "The mice cheese's was gone.",
+      "The mouse's cheese was gone."
+    ],
+    "answer": "The mice's cheese was gone.",
+    "explanation": "'Mice' is an irregular plural, so we add an apostrophe and 's' to show possession."
+  },
+  {
+    "id": "eng_y3_L14_264",
+    "level": 14,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'The dog barked ____ at the cat.'",
+    "options": ["gentley", "gently", "gentelly", "gentely"],
+    "answer": "gently",
+    "explanation": "For words ending in '-le', drop the 'e' before adding '-ly' to make an adverb."
+  },
+  {
+    "id": "eng_y3_L14_265",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'Although it was late ____ he kept working.'",
+    "options": ["After although", "After late", "After kept", "No comma needed"],
+    "answer": "After late",
+    "explanation": "Use a comma to separate an introductory clause (starting with 'Although') from the rest of the sentence."
+  },
+  {
+    "id": "eng_y3_L14_266",
+    "level": 14,
+    "category": "grammar",
+    "question": "Select the correct word: 'We will be there in ____ hour.'",
+    "options": ["a", "an", "the", "some"],
+    "answer": "an",
+    "explanation": "Use 'an' before words starting with a vowel sound. Since the 'h' in 'hour' is silent, it starts with a vowel sound."
+  },
+  {
+    "id": "eng_y3_L14_267",
+    "level": 14,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'The ____ was very clear.'",
+    "options": ["pickture", "picture", "pictur", "pikture"],
+    "answer": "picture",
+    "explanation": "Picture is the standard spelling, ending in '-ture'."
+  },
+  {
+    "id": "eng_y3_L14_268",
+    "level": 14,
+    "category": "grammar",
+    "question": "Which word is the adverb: 'The teacher spoke kindly to the class.'",
+    "options": ["teacher", "spoke", "kindly", "class"],
+    "answer": "kindly",
+    "explanation": "'Kindly' is an adverb because it describes how the teacher spoke."
+  },
+  {
+    "id": "eng_y3_L14_269",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Choose the best punctuation for the end: 'Watch out for the snake _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "Use an exclamation mark for urgent warnings."
+  },
+  {
+    "id": "eng_y3_L14_270",
+    "level": 14,
+    "category": "spelling",
+    "question": "Correct the spelling: 'The ____ is very old.'",
+    "options": ["bilding", "building", "buildinge", "buildin"],
+    "answer": "building",
+    "explanation": "Building is spelled with a 'u' after the 'b'."
+  },
+  {
+    "id": "eng_y3_L14_271",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "\"I'm ready,\" said Jack, \"to go home.\"",
+      "\"I'm ready\" said Jack \"to go home.\"",
+      "I'm ready, said Jack, \"to go home.\"",
+      "\"I'm ready,\" Said Jack, \"to go home.\""
+    ],
+    "answer": "\"I'm ready,\" said Jack, \"to go home.\"",
+    "explanation": "Commas are used to separate the spoken words from the tag 'said Jack'."
+  },
+  {
+    "id": "eng_y3_L14_272",
+    "level": 14,
+    "category": "grammar",
+    "question": "Choose the best word: 'Neither of the boys ____ the answer.'",
+    "options": ["know", "knows", "knowing", "known"],
+    "answer": "knows",
+    "explanation": "'Neither' is a singular subject, so it takes the singular verb 'knows'."
+  },
+  {
+    "id": "eng_y3_L14_273",
+    "level": 14,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was quite long.'",
+    "options": ["journey", "jurney", "journee", "journeye"],
+    "answer": "journey",
+    "explanation": "Journey is spelled with 'ou' and ends in 'ey'."
+  },
+  {
+    "id": "eng_y3_L14_274",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Which sentence shows belonging for the men?",
+    "options": [
+      "The mens' hats were black.",
+      "The men's hats were black.",
+      "The mens hats were black.",
+      "The men hats' were black."
+    ],
+    "answer": "The men's hats were black.",
+    "explanation": "'Men' is an irregular plural, so we add an apostrophe and 's'."
+  },
+  {
+    "id": "eng_y3_L14_275",
+    "level": 14,
+    "category": "grammar",
+    "question": "Which word is a proper noun: 'We are going to Melbourne next week.'",
+    "options": ["going", "Melbourne", "next", "week"],
+    "answer": "Melbourne",
+    "explanation": "The name of a specific city (Melbourne) is a proper noun and needs a capital letter."
+  },
+  {
+    "id": "eng_y3_L14_276",
+    "level": 14,
+    "category": "spelling",
+    "question": "Find the spelling error: 'The sience lab is closed.'",
+    "options": ["sience", "lab", "closed", "none"],
+    "answer": "sience",
+    "explanation": "The correct spelling is 'science'."
+  },
+  {
+    "id": "eng_y3_L14_277",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'i saw uncle tom yesterday.'",
+    "options": ["uncle", "tom", "uncle and tom", "yesterday"],
+    "answer": "uncle and tom",
+    "explanation": "When 'Uncle' is used as part of a name, both words need to be capitalised."
+  },
+  {
+    "id": "eng_y3_L14_278",
+    "level": 14,
+    "category": "grammar",
+    "question": "Select the right word: 'This is the ____ movie I have ever seen.'",
+    "options": ["goodest", "best", "better", "more good"],
+    "answer": "best",
+    "explanation": "'Best' is the irregular superlative form of 'good'."
+  },
+  {
+    "id": "eng_y3_L14_279",
+    "level": 14,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very bright.'",
+    "options": ["daimond", "diamond", "dymond", "diamonde"],
+    "answer": "diamond",
+    "explanation": "Diamond is spelled with 'ia' in the middle."
+  },
+  {
+    "id": "eng_y3_L14_280",
+    "level": 14,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Where are we going?",
+      "Where are we going.",
+      "where are we going?",
+      "Where are We going?"
+    ],
+    "answer": "Where are we going?",
+    "explanation": "A question starts with a capital letter and ends with a question mark."
+  }
+]

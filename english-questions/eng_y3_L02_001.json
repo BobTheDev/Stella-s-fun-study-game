@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L2_021",
+    "level": 2,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'I have a ____ nose.'",
+    "options": ["runy", "runney", "runnie", "runny"],
+    "answer": "runny",
+    "explanation": "When a short vowel word ends in a consonant, we often double the consonant before adding 'y'."
+  },
+  {
+    "id": "eng_y3_L2_022",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Which sentence uses the correct capital letters?",
+    "options": [
+      "my Birthday is in march.",
+      "My birthday is in March.",
+      "My Birthday is in march.",
+      "my birthday is in March."
+    ],
+    "answer": "My birthday is in March.",
+    "explanation": "Start of a sentence and months of the year (March) always need capitals."
+  },
+  {
+    "id": "eng_y3_L2_023",
+    "level": 2,
+    "category": "grammar",
+    "question": "Choose the correct word: 'The children ____ playing outside yesterday.'",
+    "options": ["is", "are", "was", "were"],
+    "answer": "were",
+    "explanation": "'Children' is plural and 'yesterday' is past tense, so we use 'were'."
+  },
+  {
+    "id": "eng_y3_L2_024",
+    "level": 2,
+    "category": "spelling",
+    "question": "Find the correctly spelled word: 'He is a very ____ boy.'",
+    "options": ["kind", "kynd", "kined", "kinnd"],
+    "answer": "kind",
+    "explanation": "Kind is a common word where the 'i' makes a long sound."
+  },
+  {
+    "id": "eng_y3_L2_025",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Which mark should go at the end: 'Will you help me_'",
+    "options": [".", "!", "?", ","],
+    "answer": "?",
+    "explanation": "This is a question starting with 'Will', so it needs a question mark."
+  },
+  {
+    "id": "eng_y3_L2_026",
+    "level": 2,
+    "category": "grammar",
+    "question": "Select the right word: 'She ____ a beautiful song last night.'",
+    "options": ["sing", "sings", "sang", "singed"],
+    "answer": "sang",
+    "explanation": "'Sang' is the irregular past tense of 'sing'."
+  },
+  {
+    "id": "eng_y3_L2_027",
+    "level": 2,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'We saw a ____ in the park.'",
+    "options": ["rabit", "rabbit", "rabbitt", "rabbitte"],
+    "answer": "rabbit",
+    "explanation": "Rabbit is spelled with a double 'b'."
+  },
+  {
+    "id": "eng_y3_L2_028",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Which sentence has the correct full stop?",
+    "options": [
+      "I am. eight years old",
+      "I am eight years old.",
+      "I. am eight years old",
+      "I am eight years. old"
+    ],
+    "answer": "I am eight years old.",
+    "explanation": "The full stop goes at the very end of the complete thought."
+  },
+  {
+    "id": "eng_y3_L2_029",
+    "level": 2,
+    "category": "grammar",
+    "question": "Fill in the blank: 'There ____ many stars in the sky.'",
+    "options": ["is", "are", "am", "was"],
+    "answer": "are",
+    "explanation": "'Many stars' is plural, so we use 'are'."
+  },
+  {
+    "id": "eng_y3_L2_030",
+    "level": 2,
+    "category": "spelling",
+    "question": "What is the correct spelling for '11'?",
+    "options": ["eleven", "aleven", "elevin", "eleivn"],
+    "answer": "eleven",
+    "explanation": "Eleven is the standard spelling for the number 11."
+  },
+  {
+    "id": "eng_y3_L2_031",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Pick the correct sentence:",
+    "options": [
+      "where is the Cat?",
+      "Where is the cat?",
+      "where is the cat",
+      "Where is the Cat."
+    ],
+    "answer": "Where is the cat?",
+    "explanation": "Capitalise the first word and use a question mark for a question."
+  },
+  {
+    "id": "eng_y3_L2_032",
+    "level": 2,
+    "category": "grammar",
+    "question": "Choose the best word: 'I ____ like to eat peas.'",
+    "options": ["does not", "do not", "am not", "is not"],
+    "answer": "do not",
+    "explanation": "With 'I', we use 'do not' (or don't)."
+  },
+  {
+    "id": "eng_y3_L2_033",
+    "level": 2,
+    "category": "spelling",
+    "question": "Correct the spelling: 'He is very ____.'",
+    "options": ["strong", "strowng", "stronge", "strongue"],
+    "answer": "strong",
+    "explanation": "Strong is the correct spelling."
+  },
+  {
+    "id": "eng_y3_L2_034",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Which name should have a capital letter: 'my dog is called rover.'",
+    "options": ["dog", "rover", "called", "is"],
+    "answer": "rover",
+    "explanation": "Names of pets (Rover) are proper nouns and need capital letters."
+  },
+  {
+    "id": "eng_y3_L2_035",
+    "level": 2,
+    "category": "grammar",
+    "question": "Which word fits best: 'The pencil is ____ the box.'",
+    "options": ["inside", "between", "on top", "underneath"],
+    "answer": "inside",
+    "explanation": "If a pencil is 'in' the box, it is 'inside'."
+  },
+  {
+    "id": "eng_y3_L2_036",
+    "level": 2,
+    "category": "spelling",
+    "question": "Which is correct: 'The ____ is very tall.'",
+    "options": ["tree", "tre", "treee", "trea"],
+    "answer": "tree",
+    "explanation": "Tree is spelled with a double 'e'."
+  },
+  {
+    "id": "eng_y3_L2_037",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Which sentence uses an exclamation mark correctly?",
+    "options": [
+      "Watch out!",
+      "What is that!",
+      "I am home!",
+      "Both 'Watch out!' and 'I am home!' can be correct."
+    ],
+    "answer": "Both 'Watch out!' and 'I am home!' can be correct.",
+    "explanation": "Exclamation marks are used for warnings or excitement."
+  },
+  {
+    "id": "eng_y3_L2_038",
+    "level": 2,
+    "category": "grammar",
+    "question": "Select the right word: 'We ____ our lunch at 12 o'clock.'",
+    "options": ["eat", "eats", "eating", "ate"],
+    "answer": "eat",
+    "explanation": "For a general habit or fact with 'We', we use 'eat'."
+  },
+  {
+    "id": "eng_y3_L2_039",
+    "level": 2,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The opposite of small is ____.'",
+    "options": ["large", "lardge", "larrge", "larj"],
+    "answer": "large",
+    "explanation": "Large is spelled with a 'ge' at the end."
+  },
+  {
+    "id": "eng_y3_L2_040",
+    "level": 2,
+    "category": "punctuation",
+    "question": "Which sentence is written correctly?",
+    "options": [
+      "I love Pizza",
+      "i love pizza.",
+      "I love pizza.",
+      "I Love Pizza."
+    ],
+    "answer": "I love pizza.",
+    "explanation": "Capital 'I', common noun 'pizza' (no capital), and a full stop."
+  }
+]

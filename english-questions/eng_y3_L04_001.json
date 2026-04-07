@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L4_061",
+    "level": 4,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'I can ____ the music.'",
+    "options": ["hear", "here", "heer", "heare"],
+    "answer": "hear",
+    "explanation": "You 'hear' with your 'ear'. 'Here' refers to a place."
+  },
+  {
+    "id": "eng_y3_L4_062",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Choose the correct contraction for 'I am':",
+    "options": ["Iam", "I'am", "I'm", "Im"],
+    "answer": "I'm",
+    "explanation": "The apostrophe replaces the letter 'a' in 'am'."
+  },
+  {
+    "id": "eng_y3_L4_063",
+    "level": 4,
+    "category": "grammar",
+    "question": "Select the correct word: 'A rabbit is ____ than a turtle.'",
+    "options": ["fast", "faster", "fastest", "fastly"],
+    "answer": "faster",
+    "explanation": "When comparing two things, we usually add 'er' to the adjective."
+  },
+  {
+    "id": "eng_y3_L4_064",
+    "level": 4,
+    "category": "spelling",
+    "question": "Find the correctly spelled word: 'The sky is very ____ today.'",
+    "options": ["cleer", "clear", "cleare", "clere"],
+    "answer": "clear",
+    "explanation": "Clear is spelled with 'ea'."
+  },
+  {
+    "id": "eng_y3_L4_065",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Which sentence uses an apostrophe to show belonging?",
+    "options": [
+      "It's a sunny day.",
+      "The girl's hat is red.",
+      "Don't run inside.",
+      "I'm going home."
+    ],
+    "answer": "The girl's hat is red.",
+    "explanation": "The apostrophe in 'girl's' shows that the hat belongs to the girl."
+  },
+  {
+    "id": "eng_y3_L4_066",
+    "level": 4,
+    "category": "grammar",
+    "question": "Choose the correct word: 'We ____ to the beach last Sunday.'",
+    "options": ["go", "goes", "going", "went"],
+    "answer": "went",
+    "explanation": "'Last Sunday' means the action happened in the past. 'Went' is the past tense of 'go'."
+  },
+  {
+    "id": "eng_y3_L4_067",
+    "level": 4,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'I ate a ____ for lunch.'",
+    "options": ["sannwich", "sandwich", "sandwitch", "sanwich"],
+    "answer": "sandwich",
+    "explanation": "Remember there is a 'd' in the middle of sandwich."
+  },
+  {
+    "id": "eng_y3_L4_068",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Which sentence has the correct question mark?",
+    "options": [
+      "I wonder if it will rain?",
+      "Can you play today?",
+      "Tell me your name?",
+      "The sun is hot?"
+    ],
+    "answer": "Can you play today?",
+    "explanation": "A direct question that expects an answer needs a question mark."
+  },
+  {
+    "id": "eng_y3_L4_069",
+    "level": 4,
+    "category": "grammar",
+    "question": "Fill in the blank: 'These apples ____ very sweet.'",
+    "options": ["is", "am", "are", "was"],
+    "answer": "are",
+    "explanation": "'These apples' is plural, so we use 'are'."
+  },
+  {
+    "id": "eng_y3_L4_070",
+    "level": 4,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'The ____ was very loud.'",
+    "options": ["noice", "noise", "noyse", "noisy"],
+    "answer": "noise",
+    "explanation": "Noise is the noun form, spelled with 'oi'."
+  },
+  {
+    "id": "eng_y3_L4_071",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Pick the correct sentence:",
+    "options": [
+      "i like sydney in the Summer.",
+      "I like Sydney in the summer.",
+      "I like sydney in the summer.",
+      "I like Sydney in the Summer."
+    ],
+    "answer": "I like Sydney in the summer.",
+    "explanation": "Names of cities are capitalised, but seasons (summer) usually are not."
+  },
+  {
+    "id": "eng_y3_L4_072",
+    "level": 4,
+    "category": "grammar",
+    "question": "Choose the best word: 'She is the ____ girl in the class.'",
+    "options": ["tall", "taller", "tallest", "talls"],
+    "answer": "tallest",
+    "explanation": "When comparing more than two, we use the 'est' form."
+  },
+  {
+    "id": "eng_y3_L4_073",
+    "level": 4,
+    "category": "spelling",
+    "question": "Correct the spelling: 'Please ____ for me.'",
+    "options": ["wait", "weight", "wate", "waite"],
+    "answer": "wait",
+    "explanation": "'Wait' means to stay in one place. 'Weight' is how heavy something is."
+  },
+  {
+    "id": "eng_y3_L4_074",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'last tuesday, we went to the zoo.'",
+    "options": ["last", "tuesday", "zoo", "last and tuesday"],
+    "answer": "last and tuesday",
+    "explanation": "Capitalise the start of the sentence and the days of the week."
+  },
+  {
+    "id": "eng_y3_L4_075",
+    "level": 4,
+    "category": "grammar",
+    "question": "Which word fits best: 'The cat hid ____ the bed.'",
+    "options": ["under", "between", "on", "up"],
+    "answer": "under",
+    "explanation": "Cats often hide in the space beneath a bed."
+  },
+  {
+    "id": "eng_y3_L4_076",
+    "level": 4,
+    "category": "spelling",
+    "question": "Which is correct: 'The ____ has seven days.'",
+    "options": ["week", "weak", "weke", "weake"],
+    "answer": "week",
+    "explanation": "A 'week' is 7 days. 'Weak' means not strong."
+  },
+  {
+    "id": "eng_y3_L4_077",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Which sentence uses commas correctly in a list?",
+    "options": [
+      "I need a pen, a ruler and paper.",
+      "I need a pen, a ruler, and, paper.",
+      "I, need a pen a ruler and paper.",
+      "I need a pen a ruler, and paper."
+    ],
+    "answer": "I need a pen, a ruler and paper.",
+    "explanation": "Commas are used to separate the items before the 'and'."
+  },
+  {
+    "id": "eng_y3_L4_078",
+    "level": 4,
+    "category": "grammar",
+    "question": "Select the right word: 'They ____ their breakfast already.'",
+    "options": ["have finished", "has finished", "is finished", "finishing"],
+    "answer": "have finished",
+    "explanation": "With 'They', we use 'have' to show a completed action."
+  },
+  {
+    "id": "eng_y3_L4_079",
+    "level": 4,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ is very shiny.'",
+    "options": ["mettal", "metal", "mettle", "metle"],
+    "answer": "metal",
+    "explanation": "Metal is spelled with one 't'."
+  },
+  {
+    "id": "eng_y3_L4_080",
+    "level": 4,
+    "category": "punctuation",
+    "question": "Which sentence is correct?",
+    "options": [
+      "Where are my shoes.",
+      "where are my shoes?",
+      "Where are my shoes?",
+      "Where are my Shoes?"
+    ],
+    "answer": "Where are my shoes?",
+    "explanation": "Capitalise the start, use a question mark, and 'shoes' is a common noun."
+  }
+]

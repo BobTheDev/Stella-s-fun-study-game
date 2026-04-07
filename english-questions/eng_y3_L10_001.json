@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L10_181",
+    "level": 10,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'I ____ a new book at the shop.'",
+    "options": ["thought", "thort", "though", "bought"],
+    "answer": "bought",
+    "explanation": "Bought is the past tense of 'buy'. Thought is the past tense of 'think'."
+  },
+  {
+    "id": "eng_y3_L10_182",
+    "level": 10,
+    "category": "grammar",
+    "question": "Choose the correct collective noun: 'A ____ of birds flew over the lake.'",
+    "options": ["pack", "flock", "herd", "swarm"],
+    "answer": "flock",
+    "explanation": "We use 'flock' to describe a group of birds or sheep."
+  },
+  {
+    "id": "eng_y3_L10_183",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Which sentence uses the apostrophe correctly for 'they are'?",
+    "options": [
+      "They're going to the park.",
+      "The'yre going to the park.",
+      "Theyre going to the park.",
+      "They are' going to the park."
+    ],
+    "answer": "They're going to the park.",
+    "explanation": "The apostrophe in 'they're' replaces the letter 'a' in 'are'."
+  },
+  {
+    "id": "eng_y3_L10_184",
+    "level": 10,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'The soup was hot ____.'",
+    "options": ["enuff", "enoughe", "enough", "anough"],
+    "answer": "enough",
+    "explanation": "Enough ends with 'ough' which makes an 'f' sound in this word."
+  },
+  {
+    "id": "eng_y3_L10_185",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'If you are tired ____ you should rest.'",
+    "options": [
+      "After tired",
+      "After should",
+      "After you",
+      "No comma needed"
+    ],
+    "answer": "After tired",
+    "explanation": "A comma is needed after an 'if' clause that starts a sentence."
+  },
+  {
+    "id": "eng_y3_L10_166",
+    "level": 10,
+    "category": "grammar",
+    "question": "Select the correct word: 'The dog wagged ____ tail happily.'",
+    "options": ["it's", "its", "its'", "it"],
+    "answer": "its",
+    "explanation": "'Its' is the possessive form. 'It's' means 'it is'."
+  },
+  {
+    "id": "eng_y3_L10_187",
+    "level": 10,
+    "category": "spelling",
+    "question": "What is the correct spelling for a person who lives next door?",
+    "options": ["neighbor", "neighbour", "naighbor", "neighbur"],
+    "answer": "neighbour",
+    "explanation": "In Australian English, we include the 'u' in 'neighbour'."
+  },
+  {
+    "id": "eng_y3_L10_188",
+    "level": 10,
+    "category": "grammar",
+    "question": "Which word is the verb: 'The golden sun shone brightly.'",
+    "options": ["golden", "sun", "shone", "brightly"],
+    "answer": "shone",
+    "explanation": "Shone is the past tense of 'shine' and is the action in the sentence."
+  },
+  {
+    "id": "eng_y3_L10_189",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Choose the correct ending: 'Look out for that car _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "Use an exclamation mark for a warning or an urgent command."
+  },
+  {
+    "id": "eng_y3_L10_190",
+    "level": 10,
+    "category": "spelling",
+    "question": "Correct the spelling: 'He is a very ____ man.'",
+    "options": ["gentle", "gentel", "gentil", "gentle"],
+    "answer": "gentle",
+    "explanation": "Gentle is spelled with 'le' at the end."
+  },
+  {
+    "id": "eng_y3_L10_191",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "\"Stop!\" the teacher shouted.",
+      "\"Stop\"! the teacher shouted.",
+      "Stop! \"the teacher shouted.\"",
+      "\"Stop! the teacher shouted.\""
+    ],
+    "answer": "\"Stop!\" the teacher shouted.",
+    "explanation": "The exclamation mark goes inside the quotation marks for the spoken word."
+  },
+  {
+    "id": "eng_y3_L10_192",
+    "level": 10,
+    "category": "grammar",
+    "question": "Choose the best word: 'She was reading ____ her brother was sleeping.'",
+    "options": ["during", "while", "because", "so"],
+    "answer": "while",
+    "explanation": "'While' is used to show two actions happening at the same time."
+  },
+  {
+    "id": "eng_y3_L10_193",
+    "level": 10,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ of the team was happy.'",
+    "options": ["captin", "captain", "capten", "captainne"],
+    "answer": "captain",
+    "explanation": "Captain is spelled with 'ai' in the second syllable."
+  },
+  {
+    "id": "eng_y3_L10_194",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Which sentence shows belonging for many students?",
+    "options": [
+      "The student's books were neat.",
+      "The students' books were neat.",
+      "The students books were neat.",
+      "The students books' were neat."
+    ],
+    "answer": "The students' books were neat.",
+    "explanation": "For plural nouns ending in 's', the apostrophe goes after the 's'."
+  },
+  {
+    "id": "eng_y3_L10_195",
+    "level": 10,
+    "category": "grammar",
+    "question": "Which word is an adjective: 'The huge elephant sprayed water.'",
+    "options": ["huge", "elephant", "sprayed", "water"],
+    "answer": "huge",
+    "explanation": "'Huge' describes the size of the elephant."
+  },
+  {
+    "id": "eng_y3_L10_196",
+    "level": 10,
+    "category": "spelling",
+    "question": "Find the spelling error: 'The sience lesson was fun.'",
+    "options": ["sience", "lesson", "fun", "none"],
+    "answer": "sience",
+    "explanation": "The correct spelling is 'science'."
+  },
+  {
+    "id": "eng_y3_L10_197",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Which name should start with a capital letter: 'i saw aunt mary today.'",
+    "options": ["aunt", "mary", "aunt and mary", "today"],
+    "answer": "aunt and mary",
+    "explanation": "When 'Aunt' is used as part of a name, it must be capitalised."
+  },
+  {
+    "id": "eng_y3_L10_198",
+    "level": 10,
+    "category": "grammar",
+    "question": "Select the right word: 'I ____ my homework before dinner.'",
+    "options": ["did", "done", "doed", "does"],
+    "answer": "did",
+    "explanation": "'Did' is the past tense of 'do'."
+  },
+  {
+    "id": "eng_y3_L10_199",
+    "level": 10,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very heavy.'",
+    "options": ["waight", "weight", "wait", "wight"],
+    "answer": "weight",
+    "explanation": "Weight (how heavy something is) is spelled with 'ei'."
+  },
+  {
+    "id": "eng_y3_L10_200",
+    "level": 10,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Can we go now?",
+      "Can we go now.",
+      "can we go now?",
+      "Can we Go now?"
+    ],
+    "answer": "Can we go now?",
+    "explanation": "A question starts with a capital and ends with a question mark."
+  }
+]

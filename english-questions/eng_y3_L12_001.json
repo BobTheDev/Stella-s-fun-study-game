@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eng_y3_L12_221",
+    "level": 12,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The whale was ____.'",
+    "options": ["enormus", "enormous", "enormose", "enormis"],
+    "answer": "enormous",
+    "explanation": "Many adjectives describing a quality end in the suffix '-ous'."
+  },
+  {
+    "id": "eng_y3_L12_222",
+    "level": 12,
+    "category": "grammar",
+    "question": "Choose the correct word: 'You like apples, ____ you?'",
+    "options": ["do", "don't", "are", "aren't"],
+    "answer": "don't",
+    "explanation": "In a question tag, if the statement is positive, the tag is usually negative."
+  },
+  {
+    "id": "eng_y3_L12_223",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Which sentence is correct?",
+    "options": [
+      "That blue bike is ours.",
+      "That blue bike is our's.",
+      "That blue bike is ours'.",
+      "That blue bike is our s."
+    ],
+    "answer": "That blue bike is ours.",
+    "explanation": "Possessive pronouns like 'ours', 'yours', and 'theirs' do not need an apostrophe."
+  },
+  {
+    "id": "eng_y3_L12_224",
+    "level": 12,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'The magical ____ lived in the forest.'",
+    "options": ["creachure", "creature", "creeter", "creaturee"],
+    "answer": "creature",
+    "explanation": "Creature uses the '-ture' suffix, which often sounds like 'ch-er'."
+  },
+  {
+    "id": "eng_y3_L12_225",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'Although it was cold ____ we went for a swim.'",
+    "options": ["After although", "After cold", "After went", "No comma needed"],
+    "answer": "After cold",
+    "explanation": "Use a comma to separate an introductory clause (starting with Although) from the main sentence."
+  },
+  {
+    "id": "eng_y3_L12_226",
+    "level": 12,
+    "category": "grammar",
+    "question": "Select the correct word: 'The team ____ celebrating their victory.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "is",
+    "explanation": "A collective noun like 'team' is usually treated as a single unit with a singular verb."
+  },
+  {
+    "id": "eng_y3_L12_227",
+    "level": 12,
+    "category": "spelling",
+    "question": "What is the correct spelling for a tool used to measure temperature?",
+    "options": ["thermometer", "thermomiter", "thermometre", "thermomoter"],
+    "answer": "thermometer",
+    "explanation": "Measuring devices often use the suffix '-meter'."
+  },
+  {
+    "id": "eng_y3_L12_228",
+    "level": 12,
+    "category": "grammar",
+    "question": "Which word is an adverb: 'The dancer moved gracefully.'",
+    "options": ["dancer", "moved", "gracefully", "The"],
+    "answer": "gracefully",
+    "explanation": "'Gracefully' is an adverb because it describes how the dancer moved."
+  },
+  {
+    "id": "eng_y3_L12_229",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Choose the best punctuation for the end: 'What a wonderful surprise _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "Use an exclamation mark for sentences expressing strong wonder or excitement."
+  },
+  {
+    "id": "eng_y3_L12_230",
+    "level": 12,
+    "category": "spelling",
+    "question": "Correct the spelling: 'He is a very ____ student.'",
+    "options": ["serious", "serius", "seriose", "serous"],
+    "answer": "serious",
+    "explanation": "Serious is spelled with the '-ious' suffix."
+  },
+  {
+    "id": "eng_y3_L12_231",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly for a thought?",
+    "options": [
+      "\"I can do this,\" thought Sarah.",
+      "I can do this, \"thought Sarah.\"",
+      "\"I can do this\" thought Sarah.",
+      "I can do this thought Sarah."
+    ],
+    "answer": "\"I can do this,\" thought Sarah.",
+    "explanation": "Direct thoughts are enclosed in quotation marks, just like spoken words."
+  },
+  {
+    "id": "eng_y3_L12_232",
+    "level": 12,
+    "category": "grammar",
+    "question": "Choose the correct word: 'The children ____ playing in the sand yesterday.'",
+    "options": ["was", "were", "is", "are"],
+    "answer": "were",
+    "explanation": "'Children' is plural, so we use 'were' for the past tense."
+  },
+  {
+    "id": "eng_y3_L12_233",
+    "level": 12,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was full of books.'",
+    "options": ["shelve", "shelf", "shelfe", "shelff"],
+    "answer": "shelf",
+    "explanation": "Shelf is the singular form; 'shelves' is the plural."
+  },
+  {
+    "id": "eng_y3_L12_234",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'we are visiting the sydney opera house.'",
+    "options": ["we", "sydney", "opera house", "All of the above"],
+    "answer": "All of the above",
+    "explanation": "Capitalize the first word and all parts of a proper noun (Sydney Opera House)."
+  },
+  {
+    "id": "eng_y3_L12_235",
+    "level": 12,
+    "category": "grammar",
+    "question": "Which word fits best: 'I have ____ apples than you.'",
+    "options": ["less", "fewer", "few", "lesser"],
+    "answer": "fewer",
+    "explanation": "Use 'fewer' for things you can count (like apples) and 'less' for things you cannot."
+  },
+  {
+    "id": "eng_y3_L12_236",
+    "level": 12,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ is very quiet.'",
+    "options": ["librery", "library", "libery", "librarey"],
+    "answer": "library",
+    "explanation": "Library is spelled with two 'r's."
+  },
+  {
+    "id": "eng_y3_L12_237",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Which sentence is correctly punctuated?",
+    "options": [
+      "It's a long way to Perth.",
+      "Its a long way to Perth.",
+      "It's a long way to perth.",
+      "Its' a long way to Perth."
+    ],
+    "answer": "It's a long way to Perth.",
+    "explanation": "Use 'It's' for 'It is' and capitalize the city name 'Perth'."
+  },
+  {
+    "id": "eng_y3_L12_238",
+    "level": 12,
+    "category": "grammar",
+    "question": "Select the right word: 'She has ____ many books to carry.'",
+    "options": ["to", "too", "two", "tow"],
+    "answer": "too",
+    "explanation": "'Too' means an excessive amount."
+  },
+  {
+    "id": "eng_y3_L12_239",
+    "level": 12,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ of the car was broken.'",
+    "options": ["engin", "engine", "engyne", "engen"],
+    "answer": "engine",
+    "explanation": "Engine is the standard spelling."
+  },
+  {
+    "id": "eng_y3_L12_240",
+    "level": 12,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Whose shoes are these?",
+      "Who's shoes are these?",
+      "Whose's shoes are these?",
+      "Whose shoes are these."
+    ],
+    "answer": "Whose shoes are these?",
+    "explanation": "'Whose' shows possession. 'Who's' means 'who is'."
+  }
+]

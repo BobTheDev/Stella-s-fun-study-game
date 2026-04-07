@@ -1,0 +1,203 @@
+[
+  {
+    "id": "eng_y3_L15_281",
+    "level": 15,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The dust made him ____.'",
+    "options": ["coff", "cough", "coughe", "cogh"],
+    "answer": "cough",
+    "explanation": "'Cough' uses the 'ough' spelling to make an 'off' sound."
+  },
+  {
+    "id": "eng_y3_L15_282",
+    "level": 15,
+    "category": "grammar",
+    "question": "Choose the correct word: 'The boy fixed the bike all by ____.'",
+    "options": ["hisself", "himself", "him", "he"],
+    "answer": "himself",
+    "explanation": "'Himself' is the correct reflexive pronoun. 'Hisself' is not a standard English word."
+  },
+  {
+    "id": "eng_y3_L15_283",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Which sentence uses the hyphen correctly for a number?",
+    "options": [
+      "There are twenty-five students in class.",
+      "There are twenty five students in class.",
+      "There are twentyfive students in class.",
+      "There are twenty - five students in class."
+    ],
+    "answer": "There are twenty-five students in class.",
+    "explanation": "Numbers between twenty-one and ninety-nine should be hyphenated."
+  },
+  {
+    "id": "eng_y3_L15_284",
+    "level": 15,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'She is a very talented ____.'",
+    "options": ["musician", "musicianne", "musichun", "musitian"],
+    "answer": "musician",
+    "explanation": "Words for many occupations ending in a 'shun' sound use '-cian' (like optician, magician)."
+  },
+  {
+    "id": "eng_y3_L15_285",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'If it rains tomorrow ____ the game will be cancelled.'",
+    "options": ["After tomorrow", "After rains", "After game", "No comma needed"],
+    "answer": "After tomorrow",
+    "explanation": "A comma is used to separate the 'if' clause from the main part of the sentence."
+  },
+  {
+    "id": "eng_y3_L15_286",
+    "level": 15,
+    "category": "grammar",
+    "question": "Select the correct plural: 'A flock of ____ flew over the house.'",
+    "options": ["gooses", "geese", "geeses", "goose"],
+    "answer": "geese",
+    "explanation": "'Geese' is the irregular plural form of 'goose'."
+  },
+  {
+    "id": "eng_y3_L15_287",
+    "level": 15,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'The giant was very ____.'",
+    "options": ["rugh", "ruff", "rough", "roughe"],
+    "answer": "rough",
+    "explanation": "'Rough' ends in 'ough', which here sounds like 'uff'."
+  },
+  {
+    "id": "eng_y3_L15_288",
+    "level": 15,
+    "category": "grammar",
+    "question": "Which word is the verb: 'The shiny rocket blasted into space.'",
+    "options": ["shiny", "rocket", "blasted", "space"],
+    "answer": "blasted",
+    "explanation": "'Blasted' is the action word (verb) in the sentence."
+  },
+  {
+    "id": "eng_y3_L15_289",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Choose the best punctuation for the end: 'Can you believe how fast he ran _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "Even though it starts with 'Can', this is an exclamation of surprise, so an exclamation mark fits best."
+  },
+  {
+    "id": "eng_y3_L15_290",
+    "level": 15,
+    "category": "spelling",
+    "question": "Correct the spelling: 'He has a very busy ____.'",
+    "schdule": ["shedule", "schedule", "skedule", "schedul"],
+    "options": ["shedule", "schedule", "skedule", "schedul"],
+    "answer": "schedule",
+    "explanation": "Schedule is the correct spelling, even though the 'sch' sound is tricky."
+  },
+  {
+    "id": "eng_y3_L15_291",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Which sentence is correctly punctuated?",
+    "options": [
+      "\"Help!\" shouted the boy.",
+      "\"Help\"! shouted the boy.",
+      "Help! \"shouted the boy.\"",
+      "\"Help! shouted the boy.\""
+    ],
+    "answer": "\"Help!\" shouted the boy.",
+    "explanation": "The exclamation mark goes inside the quotation marks."
+  },
+  {
+    "id": "eng_y3_L15_292",
+    "level": 15,
+    "category": "grammar",
+    "question": "Choose the best word: 'The kittens washed ____ after eating.'",
+    "options": ["themselves", "theirselves", "themself", "himself"],
+    "answer": "themselves",
+    "explanation": "'Themselves' is the correct plural reflexive pronoun."
+  },
+  {
+    "id": "eng_y3_L15_293",
+    "level": 15,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very helpful.'",
+    "options": ["librarian", "libraian", "librarien", "librairian"],
+    "answer": "librarian",
+    "explanation": "Librarian is spelled with 'ian' at the end."
+  },
+  {
+    "id": "eng_y3_L15_294",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Which sentence shows belonging for the women?",
+    "options": [
+      "The women's bags were all the same.",
+      "The womens' bags were all the same.",
+      "The womens bags were all the same.",
+      "The women bags' were all the same."
+    ],
+    "answer": "The women's bags were all the same.",
+    "explanation": "'Women' is already plural, so you add an apostrophe and 's'."
+  },
+  {
+    "id": "eng_y3_L15_295",
+    "level": 15,
+    "category": "grammar",
+    "question": "Which word is an adjective: 'The mysterious box sat on the porch.'",
+    "options": ["mysterious", "box", "sat", "porch"],
+    "answer": "mysterious",
+    "explanation": "'Mysterious' is an adjective because it describes the box."
+  },
+  {
+    "id": "eng_y3_L15_296",
+    "level": 15,
+    "category": "spelling",
+    "question": "Find the spelling error: 'The sience teacher is nice.'",
+    "options": ["sience", "teacher", "nice", "none"],
+    "answer": "sience",
+    "explanation": "The correct spelling is 'science'."
+  },
+  {
+    "id": "eng_y3_L15_297",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Which needs a capital letter: 'i would love to visit the blue mountains.'",
+    "options": ["i", "blue", "mountains", "All of the above"],
+    "answer": "All of the above",
+    "explanation": "Capitalise 'I', and both parts of the proper noun 'Blue Mountains'."
+  },
+  {
+    "id": "eng_y3_L15_298",
+    "level": 15,
+    "category": "grammar",
+    "question": "Select the right word: 'This is the ____ day of my life!'",
+    "options": ["happiest", "happyest", "happyer", "happier"],
+    "answer": "happiest",
+    "explanation": "For words ending in 'y', change 'y' to 'i' and add '-est' for the superlative."
+  },
+  {
+    "id": "eng_y3_L15_299",
+    "level": 15,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very loud.'",
+    "options": ["thunder", "thunder", "thundar", "thundre"],
+    "answer": "thunder",
+    "explanation": "Thunder is spelled with 'er' at the end."
+  },
+  {
+    "id": "eng_y3_L15_300",
+    "level": 15,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Is it my turn yet?",
+      "Is it my turn yet.",
+      "is it my turn yet?",
+      "Is it My turn yet?"
+    ],
+    "answer": "Is it my turn yet?",
+    "explanation": "A question starts with a capital letter and ends with a question mark."
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L7_121",
+    "level": 7,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The heavy rain ____ yesterday.'",
+    "options": ["stoped", "stopped", "stopt", "stopping"],
+    "answer": "stopped",
+    "explanation": "For short vowel words ending in a single consonant, double the consonant before adding 'ed'."
+  },
+  {
+    "id": "eng_y3_L7_122",
+    "level": 7,
+    "category": "grammar",
+    "question": "Choose the correct word: 'This secret is just between you and ____.'",
+    "options": ["I", "me", "my", "mine"],
+    "answer": "me",
+    "explanation": "'Me' is the correct object pronoun to use after a preposition like 'between'."
+  },
+  {
+    "id": "eng_y3_L7_123",
+    "level": 7,
+    "category": "punctuation",
+    "question": "Which sentence uses the apostrophe correctly for possession?",
+    "options": [
+      "The bird's wing was broken.",
+      "The birds' wing was broken.",
+      "The birds wing's was broken.",
+      "The birds wing was broken."
+    ],
+    "answer": "The bird's wing was broken.",
+    "explanation": "Use an apostrophe and 's' to show that something belongs to a singular noun (one bird)."
+  },
+  {
+    "id": "eng_y3_L7_124",
+    "level": 7,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'I am ____ to see the show.'",
+    "options": ["exited", "excited", "eggcited", "excitid"],
+    "answer": "excited",
+    "explanation": "Excited is the standard spelling, starting with 'ex'."
+  },
+  {
+    "id": "eng_y3_L7_125",
+    "level": 7,
+    "category": "punctuation",
+    "question": "Which punctuation mark is missing: 'I have a red_ blue and green shirt.'",
+    "options": [".", ",", "!", "?"],
+    "answer": ",",
+    "explanation": "A comma is used to separate items in a list."
+  },
+  {
+    "id": "eng_y3_L7_126",
+    "level": 7,
+    "category": "grammar",
+    "question": "Select the correct word: 'He ____ not want to go to the park.'",
+    "options": ["do", "does", "doing", "didnt"],
+    "answer": "does",
+    "explanation": "For singular third-person subjects (he/she/it), we use 'does'."
+  },
+  {
+    "id": "eng_y3_L7_127",
+    "level": 7,
+    "category": "spelling",
+    "question": "What is the correct plural of 'fly'?",
+    "options": ["flys", "flyes", "flies", "fly's"],
+    "answer": "flies",
+    "explanation": "Change 'y' to 'i' and add 'es' for words ending in consonant + y."
+  },
+  {
+    "id": "eng_y3_L7_128",
+    "level": 7,
+    "category": "grammar",
+    "question": "Which sentence is a command?",
+    "options": [
+      "Can you sit down?",
+      "Please sit down.",
+      "He is sitting down.",
+      "I like to sit down."
+    ],
+    "answer": "Please sit down.",
+    "explanation": "An imperative sentence (command) gives a direct instruction."
+  },
+  {
+    "id": "eng_y3_L7_129",
+    "level": 7,
+    "category": "grammar",
+    "question": "Choose the best word: 'The water was ____ cold to swim in.'",
+    "options": ["to", "two", "too", "tow"],
+    "answer": "too",
+    "explanation": "'Too' means an excessive amount or 'also'."
+  },
+  {
+    "id": "eng_y3_L7_130",
+    "level": 7,
+    "category": "spelling",
+    "question": "Correct the spelling: 'We went to the ____ to buy bread.'",
+    "options": ["marcket", "market", "markit", "markette"],
+    "answer": "market",
+    "explanation": "Market is the correct spelling for a place to buy goods."
+  },
+  {
+    "id": "eng_y3_L7_131",
+    "level": 7,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "\"Look!\" shouted Sam.",
+      "Look! shouted Sam.",
+      "\"Look!\" Shouted Sam.",
+      "Look! \"shouted Sam.\""
+    ],
+    "answer": "\"Look!\" shouted Sam.",
+    "explanation": "Quotation marks enclose the exact words spoken."
+  },
+  {
+    "id": "eng_y3_L7_132",
+    "level": 7,
+    "category": "grammar",
+    "question": "Choose the correct word: 'The ____ were grazing in the field.'",
+    "options": ["sheep", "sheeps", "sheepes", "sheeps'"],
+    "answer": "sheep",
+    "explanation": "'Sheep' is the same in both singular and plural forms."
+  },
+  {
+    "id": "eng_y3_L7_133",
+    "level": 7,
+    "category": "spelling",
+    "question": "Find the spelling error: 'I will be there in a minit.'",
+    "options": ["there", "minit", "will", "none"],
+    "answer": "minit",
+    "explanation": "The correct spelling is 'minute'."
+  },
+  {
+    "id": "eng_y3_L7_134",
+    "level": 7,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'next monday is a holiday.'",
+    "options": ["next", "monday", "holiday", "next and monday"],
+    "answer": "next and monday",
+    "explanation": "Capitalise the start of the sentence and days of the week."
+  },
+  {
+    "id": "eng_y3_L7_135",
+    "level": 7,
+    "category": "grammar",
+    "question": "Which word fits best: 'I am taller ____ my brother.'",
+    "options": ["then", "than", "that", "them"],
+    "answer": "than",
+    "explanation": "Use 'than' for making comparisons."
+  },
+  {
+    "id": "eng_y3_L7_136",
+    "level": 7,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ is very beautiful.'",
+    "options": ["flowar", "flower", "flour", "flowre"],
+    "answer": "flower",
+    "explanation": "A plant bloom is spelled 'flower'."
+  },
+  {
+    "id": "eng_y3_L7_137",
+    "level": 7,
+    "category": "punctuation",
+    "question": "Which sentence has the correct full stop?",
+    "options": [
+      "Wait for me.",
+      "Wait. for me",
+      "Wait for. me",
+      "Wait for me"
+    ],
+    "answer": "Wait for me.",
+    "explanation": "The full stop marks the end of the thought."
+  },
+  {
+    "id": "eng_y3_L7_138",
+    "level": 7,
+    "category": "grammar",
+    "question": "Select the right word: 'They ____ their lunch outside today.'",
+    "options": ["eated", "ate", "eaten", "eating"],
+    "answer": "ate",
+    "explanation": "'Ate' is the irregular past tense of 'eat'."
+  },
+  {
+    "id": "eng_y3_L7_139",
+    "level": 7,
+    "category": "spelling",
+    "question": "Which is the correct spelling for something you use to tell time?",
+    "options": ["watch", "wotch", "watche", "watsh"],
+    "answer": "watch",
+    "explanation": "Watch is the standard spelling."
+  },
+  {
+    "id": "eng_y3_L7_140",
+    "level": 7,
+    "category": "punctuation",
+    "question": "Which sentence is correct?",
+    "options": [
+      "Is it time to go.",
+      "is it time to go?",
+      "Is it time to go?",
+      "Is it Time to go?"
+    ],
+    "answer": "Is it time to go?",
+    "explanation": "Starts with a capital and ends with a question mark."
+  }
+]

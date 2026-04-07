@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L8_141",
+    "level": 8,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The sudden noise gave me a ____.'",
+    "options": ["frite", "fright", "fryte", "frighte"],
+    "answer": "fright",
+    "explanation": "Fright follows the 'ight' spelling pattern like 'night' and 'light'."
+  },
+  {
+    "id": "eng_y3_L8_142",
+    "level": 8,
+    "category": "grammar",
+    "question": "Choose the correct word: 'We helped ____ with the project.'",
+    "options": ["each other", "ourselves", "us", "together"],
+    "answer": "each other",
+    "explanation": "Use 'each other' when two or more people do the same thing to one another."
+  },
+  {
+    "id": "eng_y3_L8_143",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Which sentence uses the apostrophe correctly for a plural possessive?",
+    "options": [
+      "The boys' bags are in the hall.",
+      "The boy's bags are in the hall.",
+      "The boys bags' are in the hall.",
+      "The boys bags are in the hall."
+    ],
+    "answer": "The boys' bags are in the hall.",
+    "explanation": "For plural nouns ending in 's', put the apostrophe after the 's' to show possession."
+  },
+  {
+    "id": "eng_y3_L8_144",
+    "level": 8,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'He is the ____ in the race.'",
+    "options": ["winner", "winer", "winnar", "winere"],
+    "answer": "winner",
+    "explanation": "Double the 'n' in 'win' before adding the 'er' suffix."
+  },
+  {
+    "id": "eng_y3_L8_145",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'After the game ____ we all went for ice cream.'",
+    "options": [
+      "After game",
+      "After we",
+      "After went",
+      "No comma needed"
+    ],
+    "answer": "After game",
+    "explanation": "A comma is used after an introductory phrase to separate it from the main part of the sentence."
+  },
+  {
+    "id": "eng_y3_L8_146",
+    "level": 8,
+    "category": "grammar",
+    "question": "Select the correct word: 'I won't go ____ you come with me.'",
+    "options": ["unless", "although", "because", "so"],
+    "answer": "unless",
+    "explanation": "'Unless' means 'except if', which fits the logic of the sentence."
+  },
+  {
+    "id": "eng_y3_L8_147",
+    "level": 8,
+    "category": "spelling",
+    "question": "What is the correct plural of 'half'?",
+    "options": ["halfs", "halfes", "halves", "halve"],
+    "answer": "halves",
+    "explanation": "Change the 'f' to a 'v' and add 'es' for the plural of 'half'."
+  },
+  {
+    "id": "eng_y3_L8_148",
+    "level": 8,
+    "category": "grammar",
+    "question": "Which word is the verb in this sentence: 'The curious dolphin swam near the boat.'",
+    "options": ["curious", "dolphin", "swam", "boat"],
+    "answer": "swam",
+    "explanation": "A verb is an action word. 'Swam' is the action the dolphin did."
+  },
+  {
+    "id": "eng_y3_L8_149",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Choose the best punctuation: 'I am so excited _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "Use an exclamation mark to show strong feelings like excitement."
+  },
+  {
+    "id": "eng_y3_L8_150",
+    "level": 8,
+    "category": "spelling",
+    "question": "Correct the spelling: 'She is very ____ with her work.'",
+    "options": ["busie", "bizzy", "busy", "bussey"],
+    "answer": "busy",
+    "explanation": "Busy is the correct spelling."
+  },
+  {
+    "id": "eng_y3_L8_151",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "\"Is it lunch time yet?\" asked Ben.",
+      "Is it lunch time yet? \"asked Ben.\"",
+      "\"Is it lunch time yet? asked Ben.\"",
+      "\"Is it lunch time yet\", asked Ben."
+    ],
+    "answer": "\"Is it lunch time yet?\" asked Ben.",
+    "explanation": "The question mark belongs inside the quotation marks."
+  },
+  {
+    "id": "eng_y3_L8_152",
+    "level": 8,
+    "category": "grammar",
+    "question": "Choose the correct word: 'The flowers ____ beautifully in the spring.'",
+    "options": ["grow", "grows", "growed", "growing"],
+    "answer": "grow",
+    "explanation": "With plural subjects like 'flowers', use the base form of the verb 'grow'."
+  },
+  {
+    "id": "eng_y3_L8_153",
+    "level": 8,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very helpful.'",
+    "options": ["neighbor", "neighbour", "naighbor", "neighbur"],
+    "answer": "neighbour",
+    "explanation": "In Australian English, we use the spelling 'neighbour' with a 'u'."
+  },
+  {
+    "id": "eng_y3_L8_154",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Which sentence needs a comma to be clearer?",
+    "options": [
+      "Before we eat we must wash our hands.",
+      "The sun is very hot today.",
+      "I have a red pen.",
+      "He ran fast."
+    ],
+    "answer": "Before we eat we must wash our hands.",
+    "explanation": "A comma should be placed after 'eat' to separate the introductory clause."
+  },
+  {
+    "id": "eng_y3_L8_155",
+    "level": 8,
+    "category": "grammar",
+    "question": "Which word is an adjective: 'The fluffy cat slept on the rug.'",
+    "options": ["fluffy", "cat", "slept", "rug"],
+    "answer": "fluffy",
+    "explanation": "An adjective describes a noun. 'Fluffy' describes the cat."
+  },
+  {
+    "id": "eng_y3_L8_156",
+    "level": 8,
+    "category": "spelling",
+    "question": "Find the spelling error: 'The libery is a quiet place.'",
+    "options": ["libery", "quiet", "place", "none"],
+    "answer": "libery",
+    "explanation": "The correct spelling is 'library'."
+  },
+  {
+    "id": "eng_y3_L8_157",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Which word in this sentence should start with a capital: 'we visited bondi beach last year.'",
+    "options": ["bondi", "beach", "we", "All of the above"],
+    "answer": "All of the above",
+    "explanation": "'We' starts the sentence, and 'Bondi Beach' is a specific proper noun."
+  },
+  {
+    "id": "eng_y3_L8_158",
+    "level": 8,
+    "category": "grammar",
+    "question": "Select the right word: 'She ____ her book on the table.'",
+    "options": ["lay", "laid", "lied", "lain"],
+    "answer": "laid",
+    "explanation": "'Laid' is the past tense of 'lay' (to put something down)."
+  },
+  {
+    "id": "eng_y3_L8_159",
+    "level": 8,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very bright.'",
+    "options": ["light", "lite", "lyght", "lighte"],
+    "answer": "light",
+    "explanation": "Light is spelled with 'ight'."
+  },
+  {
+    "id": "eng_y3_L8_160",
+    "level": 8,
+    "category": "punctuation",
+    "question": "Which sentence has the correct question mark?",
+    "options": [
+      "Can you swim!",
+      "I wonder if you can swim.",
+      "Can you swim?",
+      "You can swim?"
+    ],
+    "answer": "Can you swim?",
+    "explanation": "Direct questions starting with a helping verb like 'Can' need a question mark."
+  }
+]

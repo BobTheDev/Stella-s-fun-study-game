@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L5_081",
+    "level": 5,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The tree has lost all its ____.'",
+    "options": ["leafs", "leaves", "leavs", "leafes"],
+    "answer": "leaves",
+    "explanation": "For many words ending in 'f', change the 'f' to a 'v' and add 'es' for plural."
+  },
+  {
+    "id": "eng_y3_L5_082",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which sentence uses an apostrophe correctly for 'do not'?",
+    "options": [
+      "I dont' like peas.",
+      "I do'nt like peas.",
+      "I don't like peas.",
+      "I d'ont like peas."
+    ],
+    "answer": "I don't like peas.",
+    "explanation": "The apostrophe in 'don't' goes between the 'n' and 't' to replace the 'o'."
+  },
+  {
+    "id": "eng_y3_L5_083",
+    "level": 5,
+    "category": "grammar",
+    "question": "What is the opposite of 'heavy'?",
+    "options": ["small", "light", "thin", "soft"],
+    "answer": "light",
+    "explanation": "'Light' is the antonym (opposite) of 'heavy'."
+  },
+  {
+    "id": "eng_y3_L5_084",
+    "level": 5,
+    "category": "spelling",
+    "question": "Find the correctly spelled word: 'I ____ a new toy today.'",
+    "options": ["brought", "bought", "boughte", "bort"],
+    "answer": "bought",
+    "explanation": "'Bought' is the past tense of 'buy'. 'Brought' is the past tense of 'bring'."
+  },
+  {
+    "id": "eng_y3_L5_085",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which sentence uses a capital letter for a proper noun correctly?",
+    "options": [
+      "We are going to the Park.",
+      "My friend is from Italy.",
+      "The Boy is tall.",
+      "I like eating Apples."
+    ],
+    "answer": "My friend is from Italy.",
+    "explanation": "Country names like 'Italy' are proper nouns and must be capitalised."
+  },
+  {
+    "id": "eng_y3_L5_086",
+    "level": 5,
+    "category": "grammar",
+    "question": "Choose the correct word: 'The mouse ran ____ the hole.'",
+    "options": ["through", "between", "over", "into"],
+    "answer": "into",
+    "explanation": "We use 'into' to show movement towards the inside of something."
+  },
+  {
+    "id": "eng_y3_L5_087",
+    "level": 5,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very funny.'",
+    "options": ["storry", "story", "storey", "stori"],
+    "answer": "story",
+    "explanation": "A tale or narrative is spelled 'story'."
+  },
+  {
+    "id": "eng_y3_L5_088",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which punctuation is missing: 'Wait_ I forgot my bag!'",
+    "options": [".", "!", "?", ","],
+    "answer": "!",
+    "explanation": "An exclamation mark after 'Wait' shows urgency or strong feeling."
+  },
+  {
+    "id": "eng_y3_L5_089",
+    "level": 5,
+    "category": "grammar",
+    "question": "Select the correct word: 'There are ____ many people here.'",
+    "options": ["to", "too", "two", "tow"],
+    "answer": "too",
+    "explanation": "'Too' means an excessive amount or 'also'."
+  },
+  {
+    "id": "eng_y3_L5_090",
+    "level": 5,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'I can ride a ____.'",
+    "options": ["bisicle", "bycicle", "bicycle", "bisycle"],
+    "answer": "bicycle",
+    "explanation": "Bicycle starts with 'bi' (meaning two) and 'cycle' (meaning wheel)."
+  },
+  {
+    "id": "eng_y3_L5_091",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which sentence has the correct commas?",
+    "options": [
+      "Monday, Tuesday and Wednesday are school days.",
+      "Monday Tuesday, and Wednesday are school days.",
+      "Monday Tuesday and Wednesday, are school days.",
+      "Monday, Tuesday, and, Wednesday are school days."
+    ],
+    "answer": "Monday, Tuesday and Wednesday are school days.",
+    "explanation": "Use a comma to separate the first two items in a list of three."
+  },
+  {
+    "id": "eng_y3_L5_092",
+    "level": 5,
+    "category": "grammar",
+    "question": "Choose the best word: 'She ____ a letter to her friend.'",
+    "options": ["write", "wrote", "writed", "writing"],
+    "answer": "wrote",
+    "explanation": "'Wrote' is the irregular past tense of 'write'."
+  },
+  {
+    "id": "eng_y3_L5_093",
+    "level": 5,
+    "category": "spelling",
+    "question": "Correct the spelling: 'I am ____ to see you.'",
+    "options": ["hapy", "happie", "happy", "happey"],
+    "answer": "happy",
+    "explanation": "Happy is spelled with a double 'p'."
+  },
+  {
+    "id": "eng_y3_L5_094",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'we went to the blue mountains.'",
+    "options": ["we", "blue", "mountains", "All of the above"],
+    "answer": "All of the above",
+    "explanation": "'We' starts the sentence, and 'Blue Mountains' is a specific geographic name."
+  },
+  {
+    "id": "eng_y3_L5_095",
+    "level": 5,
+    "category": "grammar",
+    "question": "Which word fits best: 'The cake was ____ by my sister.'",
+    "options": ["make", "made", "maked", "making"],
+    "answer": "made",
+    "explanation": "'Made' is the past participle used here to show who performed the action."
+  },
+  {
+    "id": "eng_y3_L5_096",
+    "level": 5,
+    "category": "spelling",
+    "question": "Which is correct: 'The ____ of the class is empty.'",
+    "options": ["frunt", "front", "froant", "fronte"],
+    "answer": "front",
+    "explanation": "Front is spelled with an 'o'."
+  },
+  {
+    "id": "eng_y3_L5_097",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which sentence uses the apostrophe to show ownership?",
+    "options": [
+      "It's very cold.",
+      "The cat's tail is long.",
+      "They're coming over.",
+      "I'm eight."
+    ],
+    "answer": "The cat's tail is long.",
+    "explanation": "The apostrophe in 'cat's' shows that the tail belongs to the cat."
+  },
+  {
+    "id": "eng_y3_L5_098",
+    "level": 5,
+    "category": "grammar",
+    "question": "Select the right word: 'Please be ____ when you cross the road.'",
+    "options": ["careful", "carefully", "careless", "caring"],
+    "answer": "careful",
+    "explanation": "We use the adjective 'careful' to describe how someone should be."
+  },
+  {
+    "id": "eng_y3_L5_099",
+    "level": 5,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The giant was very ____.'",
+    "options": ["strong", "strongue", "strowng", "stronge"],
+    "answer": "strong",
+    "explanation": "Strong is the standard spelling."
+  },
+  {
+    "id": "eng_y3_L5_100",
+    "level": 5,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "“Hello,” said Mum.",
+      "“Hello” said Mum.",
+      "“Hello,” Said mum.",
+      "hello said Mum."
+    ],
+    "answer": "“Hello,” said Mum.",
+    "explanation": "Direct speech starts with a capital, uses quotation marks, and a comma before the closing quote if the sentence continues."
+  }
+]

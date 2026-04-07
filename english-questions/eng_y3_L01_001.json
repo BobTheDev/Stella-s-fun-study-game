@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eng_y3_L1_001",
+    "level": 1,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The sun is very ____ today.'",
+    "options": ["hot", "hott", "hotte", "hat"],
+    "answer": "hot",
+    "explanation": "Hot is a simple CVC (consonant-vowel-consonant) word."
+  },
+  {
+    "id": "eng_y3_L1_002",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Which sentence ends with the correct punctuation mark?",
+    "options": [
+      "I like apples?",
+      "I like apples!",
+      "I like apples.",
+      "I like apples,"
+    ],
+    "answer": "I like apples.",
+    "explanation": "A simple statement ends with a full stop."
+  },
+  {
+    "id": "eng_y3_L1_003",
+    "level": 1,
+    "category": "grammar",
+    "question": "Choose the right word: 'One dog ____ barking.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "is",
+    "explanation": "We use 'is' for one thing (singular)."
+  },
+  {
+    "id": "eng_y3_L1_004",
+    "level": 1,
+    "category": "spelling",
+    "question": "Find the correctly spelled word: 'I have a ____ cat.'",
+    "options": ["blak", "black", "blaick", "blake"],
+    "answer": "black",
+    "explanation": "Black ends with the 'ck' sound."
+  },
+  {
+    "id": "eng_y3_L1_005",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Which word needs a capital letter: 'my name is sam.'",
+    "options": ["my", "name", "is", "my and sam"],
+    "answer": "my and sam",
+    "explanation": "The start of a sentence and a person's name both need capital letters."
+  },
+  {
+    "id": "eng_y3_L1_006",
+    "level": 1,
+    "category": "grammar",
+    "question": "Fill in the blank: 'The birds ____ flying.'",
+    "options": ["is", "am", "are", "was"],
+    "answer": "are",
+    "explanation": "'Birds' is plural (more than one), so we use 'are'."
+  },
+  {
+    "id": "eng_y3_L1_007",
+    "level": 1,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'Can I have ____ cake?'",
+    "options": ["sum", "some", "som", "sone"],
+    "answer": "some",
+    "explanation": "Some is a common high-frequency word."
+  },
+  {
+    "id": "eng_y3_L1_008",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Which is a question?",
+    "options": [
+      "It is raining.",
+      "Stop that now!",
+      "Can I play?",
+      "I am happy."
+    ],
+    "answer": "Can I play?",
+    "explanation": "Questions ask for information and end with a question mark."
+  },
+  {
+    "id": "eng_y3_L1_009",
+    "level": 1,
+    "category": "grammar",
+    "question": "Which word makes sense: 'I ____ to school every day.'",
+    "options": ["walk", "walks", "walking", "walked"],
+    "answer": "walk",
+    "explanation": "With 'I', we use the base form 'walk' for daily habits."
+  },
+  {
+    "id": "eng_y3_L1_010",
+    "level": 1,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'I sit on a ____.'",
+    "options": ["mat", "matt", "mate", "met"],
+    "answer": "mat",
+    "explanation": "Mat is spelled with a short 'a' sound."
+  },
+  {
+    "id": "eng_y3_L1_011",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Select the correct sentence:",
+    "options": [
+      "Dad is home",
+      "dad is home.",
+      "Dad is home.",
+      "dad Is Home"
+    ],
+    "answer": "Dad is home.",
+    "explanation": "Sentences need a capital at the start and a full stop at the end."
+  },
+  {
+    "id": "eng_y3_L1_012",
+    "level": 1,
+    "category": "grammar",
+    "question": "Pick the correct word: 'Look at ____ big truck!'",
+    "options": ["that", "those", "these", "them"],
+    "answer": "that",
+    "explanation": "Use 'that' for one thing (singular) that is over there."
+  },
+  {
+    "id": "eng_y3_L1_013",
+    "level": 1,
+    "category": "spelling",
+    "question": "Correct the spelling: 'She is my ____.'",
+    "options": ["frend", "friend", "freind", "frind"],
+    "answer": "friend",
+    "explanation": "Remember 'i' before 'e' except after 'c' in friend."
+  },
+  {
+    "id": "eng_y3_L1_014",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Which letter should be a capital: 'we went to sydney.'",
+    "options": ["w", "s", "w and s", "none"],
+    "answer": "w and s",
+    "explanation": "'We' starts the sentence and 'Sydney' is a city name."
+  },
+  {
+    "id": "eng_y3_L1_015",
+    "level": 1,
+    "category": "grammar",
+    "question": "Choose the best word: 'The apple is ____ the table.'",
+    "options": ["on", "under", "in", "between"],
+    "answer": "on",
+    "explanation": "Apples usually sit 'on' a table."
+  },
+  {
+    "id": "eng_y3_L1_016",
+    "level": 1,
+    "category": "spelling",
+    "question": "Which is correct: 'The ____ is blue.'",
+    "options": ["sky", "skie", "skye", "skai"],
+    "answer": "sky",
+    "explanation": "Sky ends with the letter 'y' making the long 'i' sound."
+  },
+  {
+    "id": "eng_y3_L1_017",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Where does the question mark go: 'How are you_'",
+    "options": ["At the start", "After How", "At the end", "No question mark"],
+    "answer": "At the end",
+    "explanation": "Question marks always go at the very end of the sentence."
+  },
+  {
+    "id": "eng_y3_L1_018",
+    "level": 1,
+    "category": "grammar",
+    "question": "Select the right one: 'A boy ____ running.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "is",
+    "explanation": "'A boy' is singular, so we use 'is'."
+  },
+  {
+    "id": "eng_y3_L1_019",
+    "level": 1,
+    "category": "spelling",
+    "question": "Spell the number: 'I have ____ hands.'",
+    "options": ["to", "too", "two", "tow"],
+    "answer": "two",
+    "explanation": "The number 2 is spelled 'two'."
+  },
+  {
+    "id": "eng_y3_L1_020",
+    "level": 1,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "stop!",
+      "Stop!",
+      "Stop",
+      "stop"
+    ],
+    "answer": "Stop!",
+    "explanation": "An exclamation starts with a capital and ends with an exclamation mark."
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L9_161",
+    "level": 9,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'We took a boat to the ____.'",
+    "options": ["iland", "island", "aisland", "islund"],
+    "answer": "island",
+    "explanation": "Island has a silent 's' that is not pronounced."
+  },
+  {
+    "id": "eng_y3_L9_162",
+    "level": 9,
+    "category": "grammar",
+    "question": "Choose the correct adverb: 'The cat walked ____ across the roof.'",
+    "options": ["silent", "silently", "silence", "silenter"],
+    "answer": "silently",
+    "explanation": "Adverbs often end in 'ly' and describe how an action (walking) is done."
+  },
+  {
+    "id": "eng_y3_L9_163",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Which sentence shows that the toys belong to many children?",
+    "options": [
+      "The childrens' toys were messy.",
+      "The children's toys were messy.",
+      "The childrens toys were messy.",
+      "The children toys' were messy."
+    ],
+    "answer": "The children's toys were messy.",
+    "explanation": "'Children' is already plural, so we add an apostrophe and 's'."
+  },
+  {
+    "id": "eng_y3_L9_164",
+    "level": 9,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'The flower was very ____.'",
+    "options": ["beautyfull", "beautiful", "beautyful", "beautifull"],
+    "answer": "beautiful",
+    "explanation": "When the word 'full' is used as a suffix, it only has one 'l'."
+  },
+  {
+    "id": "eng_y3_L9_165",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'Actually ____ I don't think that is right.'",
+    "options": [
+      "After Actually",
+      "After don't",
+      "After think",
+      "No comma needed"
+    ],
+    "answer": "After Actually",
+    "explanation": "Use a comma after an introductory word like 'Actually'."
+  },
+  {
+    "id": "eng_y3_L9_166",
+    "level": 9,
+    "category": "grammar",
+    "question": "Select the correct word: 'Between you and ____, I am a bit nervous.'",
+    "options": ["I", "me", "my", "mine"],
+    "answer": "me",
+    "explanation": "After a preposition like 'between', use the object pronoun 'me'."
+  },
+  {
+    "id": "eng_y3_L9_167",
+    "level": 9,
+    "category": "spelling",
+    "question": "What is the correct spelling: 'The newspaper has a gossip ____.'",
+    "options": ["colum", "collum", "column", "colome"],
+    "answer": "column",
+    "explanation": "Column has a silent 'n' at the end."
+  },
+  {
+    "id": "eng_y3_L9_168",
+    "level": 9,
+    "category": "grammar",
+    "question": "Which word is the adverb in this sentence: 'He ran very quickly to the shop.'",
+    "options": ["ran", "very", "quickly", "shop"],
+    "answer": "quickly",
+    "explanation": "'Quickly' describes how he ran."
+  },
+  {
+    "id": "eng_y3_L9_169",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Choose the best punctuation: 'Stop right there _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "An exclamation mark is used for strong commands or warnings."
+  },
+  {
+    "id": "eng_y3_L9_170",
+    "level": 9,
+    "category": "spelling",
+    "question": "Correct the spelling: 'The ____ was very helpful.'",
+    "options": ["doctor", "doctur", "docter", "doctre"],
+    "answer": "doctor",
+    "explanation": "Doctor is spelled with 'or' at the end."
+  },
+  {
+    "id": "eng_y3_L9_171",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly for a split sentence?",
+    "options": [
+      "\"I think,\" said Leo, \"that we are lost.\"",
+      "\"I think\" said Leo \"that we are lost.\"",
+      "I think, said Leo, that we are lost.",
+      "\"I think,\" Said Leo, \"that we are lost.\""
+    ],
+    "answer": "\"I think,\" said Leo, \"that we are lost.\"",
+    "explanation": "Commas separate the spoken parts from the speaker tag."
+  },
+  {
+    "id": "eng_y3_L9_172",
+    "level": 9,
+    "category": "grammar",
+    "question": "Choose the correct word: 'Neither of my parents ____ at home.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "is",
+    "explanation": "When using 'neither', the verb should be singular."
+  },
+  {
+    "id": "eng_y3_L9_173",
+    "level": 9,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was quite loud.'",
+    "options": ["echoe", "echo", "ekko", "echoo"],
+    "answer": "echo",
+    "explanation": "Echo is the standard spelling."
+  },
+  {
+    "id": "eng_y3_L9_174",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Which sentence needs an apostrophe?",
+    "options": [
+      "The cats bowl is empty.",
+      "The cats are sleeping.",
+      "I saw two cats.",
+      "Cats like fish."
+    ],
+    "answer": "The cats bowl is empty.",
+    "explanation": "If the bowl belongs to the cat, it needs an apostrophe (cat's)."
+  },
+  {
+    "id": "eng_y3_L9_175",
+    "level": 9,
+    "category": "grammar",
+    "question": "Which word is a proper noun: 'The little girl visited Canberra.'",
+    "options": ["little", "girl", "visited", "Canberra"],
+    "answer": "Canberra",
+    "explanation": "Names of specific places (Canberra) are proper nouns."
+  },
+  {
+    "id": "eng_y3_L9_176",
+    "level": 9,
+    "category": "spelling",
+    "question": "Find the spelling error: 'I am so happy that you cam.'",
+    "options": ["happy", "that", "cam", "none"],
+    "answer": "cam",
+    "explanation": "The past tense of come is 'came'."
+  },
+  {
+    "id": "eng_y3_L9_177",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Which name should start with a capital: 'we saw doctor smith yesterday.'",
+    "options": ["doctor", "smith", "doctor and smith", "yesterday"],
+    "answer": "doctor and smith",
+    "explanation": "Titles (Doctor) when used with a name, and the name itself (Smith), both need capitals."
+  },
+  {
+    "id": "eng_y3_L9_178",
+    "level": 9,
+    "category": "grammar",
+    "question": "Select the right word: 'This cake is ____ than the other one.'",
+    "options": ["gooder", "better", "best", "more good"],
+    "answer": "better",
+    "explanation": "'Better' is the irregular comparative form of 'good'."
+  },
+  {
+    "id": "eng_y3_L9_179",
+    "level": 9,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very brave.'",
+    "options": ["soljer", "soldier", "soldyer", "soldure"],
+    "answer": "soldier",
+    "explanation": "Soldier is spelled with a 'd' in the middle."
+  },
+  {
+    "id": "eng_y3_L9_180",
+    "level": 9,
+    "category": "punctuation",
+    "question": "Which sentence is correct?",
+    "options": [
+      "Why are you late.",
+      "why are you late?",
+      "Why are you late?",
+      "Why are You late?"
+    ],
+    "answer": "Why are you late?",
+    "explanation": "Sentences must start with a capital and questions end with a question mark."
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "eng_y3_L11_201",
+    "level": 11,
+    "category": "spelling",
+    "question": "Which word is spelled correctly: 'The boy hurt his ____.'",
+    "options": ["nee", "knee", "kneo", "kne"],
+    "answer": "knee",
+    "explanation": "Knee has a silent 'k' at the beginning."
+  },
+  {
+    "id": "eng_y3_L11_202",
+    "level": 11,
+    "category": "grammar",
+    "question": "Choose the correct word: 'Neither the cat nor the dogs ____ hungry.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "are",
+    "explanation": "When using 'neither/nor', the verb agrees with the noun closest to it ('dogs' is plural)."
+  },
+  {
+    "id": "eng_y3_L11_203",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Which sentence uses the apostrophe correctly for 'will not'?",
+    "options": [
+      "I wo'nt go to the party.",
+      "I wont' go to the party.",
+      "I don't go to the party.",
+      "I won't go to the party."
+    ],
+    "answer": "I won't go to the party.",
+    "explanation": "'Won't' is the contraction for 'will not'. The apostrophe replaces the 'o' in 'not'."
+  },
+  {
+    "id": "eng_y3_L11_204",
+    "level": 11,
+    "category": "spelling",
+    "question": "Identify the correctly spelled word: 'The ____ was very scary.'",
+    "options": ["gost", "ghost", "ghoste", "gosht"],
+    "answer": "ghost",
+    "explanation": "Ghost has a silent 'h' after the 'g'."
+  },
+  {
+    "id": "eng_y3_L11_205",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Where should the comma go: 'To tell you the truth ____ I am very tired.'",
+    "options": [
+      "After truth",
+      "After you",
+      "After tell",
+      "No comma needed"
+    ],
+    "answer": "After truth",
+    "explanation": "Use a comma after an introductory phrase to show a pause."
+  },
+  {
+    "id": "eng_y3_L11_206",
+    "level": 11,
+    "category": "grammar",
+    "question": "Select the correct word: 'The box of chocolates ____ on the table.'",
+    "options": ["is", "are", "am", "be"],
+    "answer": "is",
+    "explanation": "The subject is 'box' (singular), not 'chocolates', so we use 'is'."
+  },
+  {
+    "id": "eng_y3_L11_207",
+    "level": 11,
+    "category": "spelling",
+    "question": "What is the correct spelling for a small bird?",
+    "options": ["sparow", "sparrow", "sparroe", "sparrowe"],
+    "answer": "sparrow",
+    "explanation": "Sparrow is spelled with double 'r'."
+  },
+  {
+    "id": "eng_y3_L11_208",
+    "level": 11,
+    "category": "grammar",
+    "question": "Which word is the preposition: 'The cat jumped over the fence.'",
+    "options": ["cat", "jumped", "over", "fence"],
+    "answer": "over",
+    "explanation": "'Over' is a preposition showing the position or direction of the jump."
+  },
+  {
+    "id": "eng_y3_L11_209",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Choose the correct ending: 'How amazing that is _'",
+    "options": [".", "?", "!", ","],
+    "answer": "!",
+    "explanation": "Exclamation marks are used for excitement or wonder."
+  },
+  {
+    "id": "eng_y3_L11_210",
+    "level": 11,
+    "category": "spelling",
+    "question": "Correct the spelling: 'She is a very ____ person.'",
+    "options": ["gentel", "gentle", "gentil", "gentell"],
+    "answer": "gentle",
+    "explanation": "Gentle is the standard spelling, meaning kind and calm."
+  },
+  {
+    "id": "eng_y3_L11_211",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "\"Run!\" he cried, \"the rain is starting.\"",
+      "\"Run!\" he cried \"the rain is starting.\"",
+      "Run! he cried, \"the rain is starting.\"",
+      "\"Run! he cried, the rain is starting.\""
+    ],
+    "answer": "\"Run!\" he cried, \"the rain is starting.\"",
+    "explanation": "A comma and quotation marks separate the spoken words from the speaker tag."
+  },
+  {
+    "id": "eng_y3_L11_212",
+    "level": 11,
+    "category": "grammar",
+    "question": "Choose the best word: 'She ____ to the music while she cleaned.'",
+    "options": ["listen", "listens", "listened", "listening"],
+    "answer": "listened",
+    "explanation": "Since 'cleaned' is in the past, 'listened' should also be in the past tense."
+  },
+  {
+    "id": "eng_y3_L11_213",
+    "level": 11,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ is a very smart animal.'",
+    "options": ["dolfin", "dolphin", "dolfyn", "dolphyn"],
+    "answer": "dolphin",
+    "explanation": "Dolphin is spelled with 'ph' making the 'f' sound."
+  },
+  {
+    "id": "eng_y3_L11_214",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Which sentence shows belonging for James?",
+    "options": [
+      "James book is on the table.",
+      "James's book is on the table.",
+      "Jameses book is on the table.",
+      "James' book is on the table."
+    ],
+    "answer": "James's book is on the table.",
+    "explanation": "For a singular name ending in 's', you can add an apostrophe and another 's'."
+  },
+  {
+    "id": "eng_y3_L11_215",
+    "level": 11,
+    "category": "grammar",
+    "question": "Which word is an adverb: 'The dog barked loudly at the mailman.'",
+    "options": ["dog", "barked", "loudly", "mailman"],
+    "answer": "loudly",
+    "explanation": "'Loudly' describes how the dog barked."
+  },
+  {
+    "id": "eng_y3_L11_216",
+    "level": 11,
+    "category": "spelling",
+    "question": "Find the spelling error: 'He has a sore thum.'",
+    "options": ["sore", "thum", "has", "none"],
+    "answer": "thum",
+    "explanation": "The correct spelling is 'thumb' with a silent 'b' at the end."
+  },
+  {
+    "id": "eng_y3_L11_217",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Which name should start with a capital letter: 'i live in western australia.'",
+    "options": ["western", "australia", "western and australia", "live"],
+    "answer": "western and australia",
+    "explanation": "Specific names of regions like 'Western Australia' need to be capitalised."
+  },
+  {
+    "id": "eng_y3_L11_218",
+    "level": 11,
+    "category": "grammar",
+    "question": "Select the right word: 'I ____ my lunch before going out.'",
+    "options": ["ate", "eated", "eat", "eats"],
+    "answer": "ate",
+    "explanation": "'Ate' is the irregular past tense of 'eat'."
+  },
+  {
+    "id": "eng_y3_L11_219",
+    "level": 11,
+    "category": "spelling",
+    "question": "Identify the correct spelling: 'The ____ was very shiny.'",
+    "options": ["dimond", "diamond", "dymond", "diamonde"],
+    "answer": "diamond",
+    "explanation": "Diamond is spelled with 'ia' in the middle."
+  },
+  {
+    "id": "eng_y3_L11_220",
+    "level": 11,
+    "category": "punctuation",
+    "question": "Which is correct?",
+    "options": [
+      "Where are we going.",
+      "where are we going?",
+      "Where are we going?",
+      "Where are We going?"
+    ],
+    "answer": "Where are we going?",
+    "explanation": "Direct questions start with a capital and end with a question mark."
+  }
+]
