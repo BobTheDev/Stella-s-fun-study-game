@@ -820,9 +820,6 @@
         }
     }
 
-        return { q, a, type };
-    }
-
     // Generate word problems for a specific operation (called from generateMathQuestion)
     function generateWordProblemForOp(op, level) {
         const lang = curLang;
@@ -844,9 +841,11 @@
         } else { // div
             const divisorLimit = level < 14 ? 5 : 9;
             n2 = Math.floor(Math.random() * (divisorLimit - 1)) + 2;
-            const quotient = Math.floor(Math.random() * limit) + 1;
+            const quotient = Math.floor(Math.random() * 8) + 1;
             n1 = n2 * quotient;
         }
+        
+        let question, answerVal;
         
         // Chinese word problems
         if (lang === 'zh') {
