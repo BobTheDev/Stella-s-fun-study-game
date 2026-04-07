@@ -886,13 +886,18 @@
         // Replace ${n1} and ${n2} with actual values (now question is guaranteed to be a string)
         question = question.replace('${n1}', n1).replace('${n2}', n2);
         
-        // Calculate answer value (already declared above)
-        if (op === 'add') answerVal = n1 + n2;
-        else if (op === 'sub') answerVal = n1 - n2;
-        else if (op === 'mul') answerVal = n1 * n2;
-        else answerVal = n1 / n2;
+        // Calculate answer value and store correctAnswer for checkAnswer() comparison
+        if (op === 'add') {
+            correctAnswer = n1 + n2;
+        } else if (op === 'sub') {
+            correctAnswer = n1 - n2;
+        } else if (op === 'mul') {
+            correctAnswer = n1 * n2;
+        } else { // div
+            correctAnswer = n1 / n2;
+        }
         
-        return { q: question, a: answerVal, type: 'word' };
+        return { q: question, correctAnswer: correctAnswer, type: 'word' };
     }
 
     // Generate an English question from the loaded JSON data
@@ -1018,10 +1023,10 @@
             generateEnglishQuestion(currentLevel);
         } else {
             const result = generateMathQuestion(currentLevel);
-            const q = result.q, a = result.a;
+            const q = result.q;
             
             // Store correct answer for validation
-            currentCorrectAnswer = a;
+            currentCorrectAnswer = result.correctAnswer;
             
             // Display question - word problems don't need " = ?" suffix
             document.getElementById('question-text').innerText = 
