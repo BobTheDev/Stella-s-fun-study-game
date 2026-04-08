@@ -1233,6 +1233,9 @@
         if (modal && feedbackBox && questionText && optionsContainer) {
             modal.style.display = 'block';
             feedbackBox.innerText = '';
+            const hintEl = document.getElementById('question-hint');
+            if (hintEl) hintEl.innerText = '';
+
         } else {
             console.error("Math modal elements missing!");
             return;
@@ -1298,9 +1301,15 @@
         
         opts.sort(() => Math.random() - 0.5);
         // Show hint for English questions (use explanation as hint)
-        if (result.type === 'english' && result.explanation) {
-            document.getElementById('question-hint').innerText = result.explanation;
+        const hintEl = document.getElementById('question-hint');
+        if (hintEl) {
+            if (result.type === 'english' && result.explanation) {
+                hintEl.innerText = result.explanation;
+            } else {
+                hintEl.innerText = '';
+            }
         }
+
 
         const container = document.getElementById('options-container');
          container.innerHTML = '';
