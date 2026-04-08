@@ -150,6 +150,7 @@
     let ownedItems = { outfits: {"Pink Dress": true}, shoes: {"Sneakers": true}, hair: {"Black Bob": true} };
     let petsOwned = [], nextPetId = 1;
     let menuOpen = false, petPanelOpen = false, mathActive = false, debugOpen = false, selectedMathIndex = 0;
+let wizardDisabledUntil = 0;
     let lastHungerTick = Date.now();
     let petPaused = false;
     
@@ -1414,9 +1415,9 @@
 
     function startMath() {
         mathActive = true; selectedMathIndex = 0;
-        document.getElementById('feedback-box').innerText = '';
+        if (document.getElementById('feedback-box')) document.getElementById('feedback-box').innerText = '';
         // clear previous hint
-        document.getElementById('question-hint').innerText = ''; 
+        if (document.getElementById('question-hint')) document.getElementById('question-hint').innerText = ''; 
         document.getElementById('math-modal').style.display = 'block';
 
         // 显示当前题型提示
@@ -1443,6 +1444,14 @@
             // include provided options and ensure the correct answer is among them
             opts = [...result.options];
             if (!opts.includes(result.a)) opts.push(result.a);
+            // ensure we have 4 options; add simple placeholder strings if needed
+            const placeholderPool = ['Option A','Option B','Option C','Option D'];
+            let phIdx = 0;
+            while (opts.length < 4) {
+                const ph = placeholderPool[phIdx % placeholderPool.length];
+                if (ph !== result.a && !opts.includes(ph)) opts.push(ph);
+                phIdx++;
+            }
         } else {
             // Generate dummy options later
             opts = [a];
@@ -1485,8 +1494,14 @@
     }
 
     function checkMathAns(input, correct) {
-        const fb = document.getElementById('feedback-box');
+    // Ensure modal is closed and state reset regardless of outcome
+    mathActive = false;
+    const modal = document.getElementById('math-modal');
+    if (modal) modal.style.display = 'none';
+        const fb = document.getElementById('feedback-box'); if (!fb) return;
         if (input === correct) {
+            // move wizard away and set cooldown so it won't immediately trigger another question
+            wizard.x = -9999; wizard.y = -9999;
             fb.innerText = t('correct'); fb.style.color = "green";
             coins += 10; flowers++; totalFlowers++;
             
@@ -1501,10 +1516,10 @@
             });
         } else {
             fb.innerText = t('wrong').replace('{a}', correct); fb.style.color = "red";
-            const btns = document.querySelectorAll('.option-btn');
-            btns.forEach(b => {
-                if (parseInt(b.innerText) === correct) b.classList.add('correct-highlight');
-            });
+const btns = document.querySelectorAll('.option-btn');
+        btns.forEach(b => {
+            if (b.innerText == correct) b.classList.add('correct-highlight');
+        });
         }
         updateUI();
         setTimeout(() => {
@@ -1696,7 +1711,7 @@
             }
         });
 
-        if (Math.hypot(player.x-wizard.x, player.y-wizard.y) < wizard.r && !mathActive && !menuOpen) startMath();
+        if (Math.hypot(player.x-wizard.x, player.y-wizard.y) < wizard.r && !mathActive && !menuOpen && Date.now() > wizardDisabledUntil) startMath();
 
         requestAnimationFrame(gameLoop);
     }
@@ -1813,7 +1828,10 @@
                         coins -= item.price;
                         petFood += item.amount;
                         alert(t('buyFood'));
-                        updateUI();
+updateUI();
+        // close math modal and allow next question
+        mathActive = false;
+        document.getElementById('math-modal').style.display = 'none';
                     } else {
                         if (item.price > 0 && !ownedItems[cat][item.id]) {
                             if (confirm(t('confirmBuy').replace('{n}', curLang==='zh'?item.zh:item.en).replace('{p}', item.price))) {
