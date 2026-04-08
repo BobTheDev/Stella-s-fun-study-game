@@ -1268,6 +1268,19 @@
     }
 
     function generateMathQuestion(level) {
+        // Decide whether to use an English question (mix with math)
+        // English probability starts at 45% (level 1) and reaches 100% at level 16
+        const engProb = Math.min(1, 0.45 + (level - 1) * (0.55 / 15));
+        if (Math.random() < engProb) {
+            // Filter English questions up to current level
+            const eligible = EnglishQuestions.filter(q => q.level <= level);
+            if (eligible.length > 0) {
+                const sel = eligible[Math.floor(Math.random() * eligible.length)];
+                return { q: sel.question, a: sel.answer, options: sel.options, type: 'english' };
+            }
+        }
+        // fallback to math question generation as before
+
         let q, a, type;
 
         // 第一步：根据等级决定运算类型池（加减乘除）
@@ -1419,11 +1432,35 @@
         const result = generateMathQuestion(currentLevel);
         const q = result.q, a = result.a;
         
-        // Display question - word problems don't need " = ?" suffix
+        // Determine options: if English question provides its own options, use them; otherwise generate as before
+        let opts;
+        if (result.type === 'english') {
+            opts = [...result.options];
+        } else {
+            // Generate dummy options later
+            opts = [a];
+        }
+        
+        // Display question - word problems and English questions don't need " = ?" suffix
         document.getElementById('question-text').innerText = 
-            result.type === 'word' ? q : (q + " = ?");
-        // 生成干扰选项（确保合理范围，避免负数和0）
-        let opts = [a];
+            (result.type === 'word' || result.type === 'english') ? q : (q + " = ?");
+        // For non-English, generate distractors if needed
+        if (result.type !== 'english') {
+            // 生成干扰选项（确保合理范围，避免负数和0）
+            let attempts = 0;
+            while (opts.length < 4 && attempts < 200) {
+                attempts++;
+                let delta;
+                if (a <= 10)       delta = Math.floor(Math.random() * 5) + 1;
+                else if (a <= 30)  delta = Math.floor(Math.random() * 8) + 1;
+                else               delta = Math.floor(Math.random() * 12) + 1;
+                let o = a + (Math.random() < 0.5 ? delta : -delta);
+                if (o > 0 && o !== a && !opts.includes(o)) opts.push(o);
+            }
+        }
+        
+        opts.sort(() => Math.random() - 0.5);
+
         let attempts = 0;
         while (opts.length < 4 && attempts < 200) {
             attempts++;
