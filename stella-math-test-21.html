@@ -1223,39 +1223,22 @@
     }
 
     function startMath() {
-        console.log("startMath called");
         mathActive = true; selectedMathIndex = 0;
         
-        // First check if all elements exist BEFORE showing modal
         const modal = document.getElementById('math-modal');
         const feedbackBox = document.getElementById('feedback-box');
         const questionText = document.getElementById('question-text');
         const optionsContainer = document.getElementById('options-container');
         
-        console.log("Elements before showing modal:");
-        console.log("- Modal:", !!modal, "element:", modal);
-        console.log("- Feedback box:", !!feedbackBox, "element:", feedbackBox);
-        console.log("- Question text:", !!questionText, "element:", questionText);
-        console.log("- Options container:", !!optionsContainer, "element:", optionsContainer);
-        
-        if (modal) {
+        if (modal && feedbackBox && questionText && optionsContainer) {
             modal.style.display = 'block';
-            console.log("Modal display after setting:", modal.style.display);
-            
-            // Check elements again AFTER showing modal
-            const fbAfter = document.getElementById('feedback-box');
-            const qtAfter = document.getElementById('question-text');
-            const ocAfter = document.getElementById('options-container');
-            console.log("Elements after showing modal:");
-            console.log("- Feedback box:", !!fbAfter, "element:", fbAfter);
-            console.log("- Question text:", !!qtAfter, "element:", qtAfter);
-            console.log("- Options container:", !!ocAfter, "element:", ocAfter);
+            feedbackBox.innerText = '';
         } else {
-            console.error("Math modal not found!");
+            console.error("Math modal elements missing!");
             return;
         }
-        
-        if (feedbackBox) feedbackBox.innerText = '';
+
+
 
 
         // 显示当前题型提示
@@ -1323,29 +1306,23 @@
          container.innerHTML = '';
         opts.forEach((o, i) => {
              const btn = document.createElement('button');
-             console.log("Creating button with option:", o);
              btn.className = 'option-btn';
              btn.innerText = o;
              if (i === 0) btn.classList.add('keyboard-focus');
-              btn.onclick = (e) => { 
-                  console.log("Button clicked!");
-                  console.log("Event target:", e.target);
-                  console.log("Option value:", o, "Correct answer:", a);
+              btn.onclick = () => { 
                   checkMathAns(o, a); 
               };
              container.appendChild(btn);
-             console.log("Button appended to container. Container now has", container.children.length, "buttons");
         });
     }
 
+
+
     function checkMathAns(input, correct) {
-        console.log("checkMathAns called!");
-        console.log("Input:", input);
-        console.log("Correct:", correct);
         const fb = document.getElementById('feedback-box'); 
-        console.log("Feedback box element:", fb);
         if (!fb) { console.error("No feedback-box found! Proceeding without it"); }
         
+
         if (input === correct) {
             // hide wizard and set cooldown so it won't immediately trigger another question
             wizardHidden = true;
@@ -1377,51 +1354,17 @@
 
         }
         setTimeout(() => {
-
-            console.log("setTimeout callback - closing math modal");
-            
-            // Check all modals in DOM first
-            const allModals = document.querySelectorAll('.modal');
-            console.log("All modals found:", allModals.length);
-            allModals.forEach(m => console.log("  -", m.id));
-            
             const modal = document.getElementById('math-modal');
-            console.log("Modal element in setTimeout:", modal);
-            
             if (modal) {
-                // Check that internal elements still exist
-                const fb = document.getElementById('feedback-box');
-                const qt = document.getElementById('question-text');
-                const oc = document.getElementById('options-container');
-                
-                console.log("Internal elements check:");
-                console.log("  - feedback-box:", !!fb);
-                console.log("  - question-text:", !!qt);
-                console.log("  - options-container:", !!oc);
-                
-                // Always try to hide modal and reset mathActive, regardless of internal element state
-                console.log("Setting modal display to none");
                 modal.style.display = 'none';
-                
             } else {
                 console.error("Modal is null in setTimeout - it may have been removed from DOM!");
-                
-                // Try to recreate math-modal if it's missing
-                const bodyHTML = document.body.innerHTML;
-                if (bodyHTML.includes('id="math-modal"')) {
-                    console.log("math-modal found in HTML but getElementById failed - possible duplicate ID issue");
-                } else {
-                    console.error("math-modal not found in DOM at all!");
-                }
             }
-            
-            // Always reset mathActive regardless of whether modal was successfully hidden
-            console.log("Setting mathActive = false");
             mathActive = false;
-            // Don't reset wizardHidden here - let gameLoop handle it when cooldown expires
             updateUI();
         }, 1200);
     }
+
 
     function gameLoop() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1616,26 +1559,9 @@
         const canTriggerWizard = !wizardHidden && wizardDistance < wizard.r && !mathActive && !menuOpen && Date.now() > wizardDisabledUntil;
         
         if (canTriggerWizard) {
-            console.log("=== WIZARD TRIGGER ===");
-            console.log("Player:", player.x, player.y);
-            console.log("Wizard:", wizard.x, wizard.y);
-            console.log("Distance:", wizardDistance);
-            console.log("wizardHidden:", wizardHidden);
-            console.log("mathActive:", mathActive);
-            console.log("menuOpen:", menuOpen);
-            console.log("Date.now():", Date.now());
-            console.log("wizardDisabledUntil:", wizardDisabledUntil);
             startMath();
-        } else {
-            // Debug: show why wizard is not triggering
-            if (wizardDistance < wizard.r) {
-                console.log("Wizard proximity but NOT triggering. Reasons:");
-                if (wizardHidden) console.log("  - wizardHidden is true");
-                if (mathActive) console.log("  - mathActive is true");
-                if (menuOpen) console.log("  - menuOpen is true");
-                if (Date.now() <= wizardDisabledUntil) console.log("  - cooldown not expired");
-            }
         }
+
 
         requestAnimationFrame(gameLoop);
     }
@@ -1706,62 +1632,30 @@
     }
     
     function closeAllModals() { 
-        console.log("closeAllModals called!");
-        
-        // Check all modals before hiding
-        const allModals = document.querySelectorAll('.modal');
-        console.log(`Found ${allModals.length} total modals:`);
-        allModals.forEach(m => {
-            console.log(`- Modal "${m.id || 'no-id'}" display:`, m.style.display, "displayAttribute:", m.getAttribute('style'));
-        });
-        
-        // Check math-modal specifically before hiding others
+        // Check math-modal before hiding others
         const mathModal = document.getElementById('math-modal');
-        if (mathModal) {
-            console.log("Math modal exists! Display:", mathModal.style.display);
-            
-            // If mathActive is true and we're closing modals, also reset it immediately
-            if (mathActive && !wizardHidden) {
-                console.warn("closeAllModals called while mathActive=true - resetting immediately");
-                mathActive = false;
-                
-                // Also hide the modal now instead of waiting for setTimeout
-                const fb = document.getElementById('feedback-box');
-                const qt = document.getElementById('question-text');
-                const oc = document.getElementById('options-container');
-                
-                if (fb && qt && oc) {
-                    console.log("Closing math-modal immediately");
-                    mathModal.style.display = 'none';
-                } else {
-                    console.error("Math modal children missing, can't close it safely");
-                }
+        if (mathModal && mathActive && !wizardHidden) {
+            console.warn("closeAllModals called while mathActive=true - resetting immediately");
+            mathActive = false;
+            const fb = document.getElementById('feedback-box');
+            const qt = document.getElementById('question-text');
+            const oc = document.getElementById('options-container');
+            if (fb && qt && oc) {
+                mathModal.style.display = 'none';
+            } else {
+                console.error("Math modal children missing, can't close it safely");
             }
-            
-            console.log("Checking children of math modal:");
-            ['feedback-box', 'question-text', 'options-container'].forEach(id => {
-                const child = mathModal.querySelector(`#${id}`);
-                console.log(`  ${id}:`, !!child, "element:", child);
-            });
-        } else {
+        } else if (!mathModal) {
             console.error("Math modal not found!");
         }
         
-        // Don't hide math-modal - it should stay visible during question answering
+        // Hide other modals
         const modals = document.querySelectorAll('.modal:not(#math-modal)');
-        console.log(`Hiding ${modals.length} non-math modals...`);
-        modals.forEach(m => {
-            console.log(`Hiding modal "${m.id || 'no-id'}"`);
-            m.style.display='none'; 
-        });
-        
-        // Verify math-modal is still visible after hiding others
-        if (mathModal) {
-            console.log("After hiding others, math modal display:", mathModal.style.display);
-        }
+        modals.forEach(m => { m.style.display='none'; });
         
         menuOpen=petPanelOpen=false; debugOpen=false;
     }
+
     
     function renderShop() {
         document.getElementById('shop-title').innerText = t('shopTitle');
