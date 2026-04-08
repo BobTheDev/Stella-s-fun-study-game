@@ -1,7 +1,8 @@
 # Stella Math & English Game — Agent Instructions
 
 ## Project Overview
-Single-file HTML game (no build tools or dependencies). All CSS/JS inline. Pure vanilla JavaScript with localStorage persistence.
+Single-file HTML game (no build tools or dependencies). All CSS/JS inline. Pure vanilla JavaScript with localStorage persistence. Direct-run: double-click `stella-math-test-21.html` in a browser (localStorage saves progress); use the in-page Reset button to clear data when testing.
+
 
 ## File Structure
 ```
@@ -15,9 +16,10 @@ Single-file HTML game (no build tools or dependencies). All CSS/JS inline. Pure 
 
 ## Currency System (Critical)
 Three separate currencies stored in localStorage:
-- **Coins**: +10 per correct answer. Spent on outfits/shoes/hair/pets in Shop. Also used for pet feeding mechanics (hunger slows below 105 coins, stops at <55).
-- **Flowers**: +1 per correct answer. Used for level progression AND buying pets. Cumulative across sessions.
-- **Food**: Earned via Pet Biscuit purchase. Spent when feeding pets (1 item = +30% hunger bar).
+- **Coins**: +10 per correct answer; spent on outfits/shoes/hair/pets. Pet hunger recovery slows when coins <105 and halts when <55.
+- **Flowers**: +1 per correct answer; used for level progression and buying pets; cumulative across sessions.
+- **Food**: Earned via Pet Biscuit purchase; feeding spends 1 item for +30% hunger bar (must own Food to feed).
+
 
 ## Dual-Language Mode
 `curLang` is 'en' or 'zh'. Affects:
@@ -25,10 +27,11 @@ Three separate currencies stored in localStorage:
 - Math problem rendering (Chinese mode uses Chinese characters)
 - Pet names/descriptions from `ShopData.pets[].zh/en` properties
 
-**When modifying question generation or UI strings, update both language versions.**
+**When adding/changing UI text, questions, or pet copy, update both `Texts` (en/zh) and `ShopData.pets` zh/en fields to keep languages in sync.**
+
 
 ## Question System Logic
-Currently all questions are **math only** via `generateMathQuestion()`. English questions exist in inline `EnglishQuestions` array (line 192) but are not actively used in the game flow.
+Gameplay currently uses `generateMathQuestion()` only (math flow). An inline `EnglishQuestions` array (around line 192) exists but is not wired into the flow.
 
 Math difficulty progression:
 - L1-3: Addition only (≤10, ≤20, ≤50)
@@ -40,12 +43,16 @@ Word problems gradually introduced at L5+ (10%-70% probability based on level).
 
 **Note**: JSON files in `english-questions/` folder are NOT loaded at runtime (questions are embedded inline).
 
+
 ## Key Functions
-- `generateMathQuestion(level)`: Generates math problems with difficulty scaling by level. Called from `startMath()`.
-- `startMath()`: Triggered when player touches wizard. Shows math modal with level-appropriate question.
+- `generateMathQuestion(level)`: Generates math problems with difficulty scaling by level; called from `startMath()`.
+- `startMath()`: Triggered when player touches wizard; shows math modal with level-appropriate question.
 - `checkMathAns(input, correct)`: Validates answer, awards coins/flowers, triggers particles.
-- `feedPet(id)`: Feeds pet (+30% hunger), requires food inventory.
-- `updateUI()` / `saveGame()`: Must call both after any state change.
+- `feedPet(id)`: Feeds pet (+30% hunger), requires Food inventory.
+- `updateUI()` / `saveGame()`: Always call together after any state change (currencies, garden, pets) to keep UI and localStorage in sync.
+
+All key logic lives inside `stella-math-test-21.html`; use in-file search to jump to these functions.
+
 
 ## Modals & Shortcuts
 | Modal | Toggle Key | Selector |
@@ -55,7 +62,8 @@ Word problems gradually introduced at L5+ (10%-70% probability based on level).
 | Debug Menu | D | debugIcon span |
 
 ## Level Progression
-Current level stored in localStorage. `nextReqCoins()` returns coin threshold for next level unlock.
+Level is stored in localStorage. `nextReqCoins()` returns the coin threshold for the next unlock; coin gain is +10 per correct answer via `checkMathAns()`.
+
 
 ## Garden & Trees
 - **Garden**: Flower-growing mechanic (flowers = currency)
