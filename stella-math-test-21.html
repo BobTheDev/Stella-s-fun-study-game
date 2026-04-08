@@ -763,7 +763,14 @@
 		wizard.y = Math.min(Math.max(wizard.y, minY), maxY);
 	}
 
+    function repositionWizard() {
+        wizard.x = Math.random() * (canvas.width - 2 * wizard.r) + wizard.r;
+        wizard.y = Math.random() * (canvas.height - 2 * wizard.r) + wizard.r;
+        clampWizard();
+    }
+
     function updateUI() {
+
         document.getElementById('coin-count').innerText = Math.floor(coins);
         document.getElementById('flower-count').innerText = flowers;
         document.getElementById('total-flower-count').innerText = totalFlowers;
@@ -1542,7 +1549,9 @@
         if (input === correct) {
             // hide wizard and set cooldown so it won't immediately trigger another question
             wizardHidden = true;
-            wizardDisabledUntil = Date.now() + 6000; // cooldown for 6 seconds
+            wizardDisabledUntil = Date.now() + 2000; // cooldown ~2s to avoid rapid re-trigger
+
+
             if (fb) { fb.innerText = t('correct'); fb.style.color = "green"; }
             coins += 10; flowers++; totalFlowers++;
             
@@ -1563,7 +1572,9 @@
             });
             // Also hide wizard on wrong answer to prevent immediate re-trigger
             wizardHidden = true;
-            wizardDisabledUntil = Date.now() + 3000; // shorter cooldown for wrong answers
+            wizardDisabledUntil = Date.now() + 2000; // cooldown ~2s even on wrong answers to prevent spam
+
+
         }
         setTimeout(() => {
 
@@ -1795,10 +1806,12 @@
 
         // Reset hidden flag when cooldown expires
         if (wizardHidden && Date.now() > wizardDisabledUntil) {
+            repositionWizard();
             wizardHidden = false;
         }
         
         // Only trigger math question if wizard is visible and not in cooldown
+
         const wizardDistance = Math.hypot(player.x-wizard.x, player.y-wizard.y);
         const canTriggerWizard = !wizardHidden && wizardDistance < wizard.r && !mathActive && !menuOpen && Date.now() > wizardDisabledUntil;
         
@@ -2133,6 +2146,8 @@
     }
 
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    repositionWizard(); // 初始随机位置
+
     document.getElementById('next-level-btn').onclick = goToNextLevel;
     
     document.getElementById('new-game-btn').onclick = () => {
