@@ -1276,7 +1276,7 @@
         if (Math.random() < engProb) {
             const eligible = level < 16
                 ? EnglishQuestions.filter(q => q.level <= level)
-+                : EnglishQuestions; // all English questions after level 16
+                : EnglishQuestions; // all English questions after level 16
             if (eligible.length > 0) {
                 const sel = eligible[Math.floor(Math.random() * eligible.length)];
                 return { q: sel.question, a: sel.answer, options: sel.options, explanation: sel.explanation, type: 'english' };
