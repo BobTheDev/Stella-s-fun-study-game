@@ -104,9 +104,14 @@
         <button class="sys-btn" onclick="currentLevel++;updateUI()">Level Up</button>
         <button class="sys-btn" onclick="localStorage.clear();location.reload();">Reset Game</button>
         <button class="sys-btn" onclick="togglePetPause()" id="toggle-pet-pause">⏸️ Pause Pets</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <label for="wrong-reveal-input" style="font-size:0.85rem;">Wrong answer reveal (ms):</label>
+            <input id="wrong-reveal-input" type="number" min="500" step="500" style="width:120px; padding:6px; border-radius:8px; border:1px solid #ccc;" />
+        </div>
     </div>
     <button onclick="closeAllModals()" class="sys-btn" style="display:block; margin:20px auto 0;">Close</button>
 </div>
+
 
 <div id="wardrobe" class="modal">
     <h2 id="shop-title" style="text-align:center">🎪 Shop</h2>
@@ -154,6 +159,8 @@
  let wizardDisabledUntil = 0, wizardHidden = false;
     let lastHungerTick = Date.now();
     let petPaused = false;
+    let wrongRevealMs = parseInt(localStorage.getItem('stella_wrong_reveal_ms') || '5000', 10) || 5000;
+
     
     const GameConfig = {
         maxLevel: 50, maxPets: 10, keepPercent: 0.8,
@@ -1325,10 +1332,9 @@
         });
     }
 
-
-
     function checkMathAns(input, correct) {
         const fb = document.getElementById('feedback-box'); 
+
         if (!fb) { console.error("No feedback-box found! Proceeding without it"); }
         
 
@@ -1359,9 +1365,10 @@
             // Also hide wizard on wrong answer to prevent immediate re-trigger
             wizardHidden = true;
             wizardDisabledUntil = Date.now() + 2000; // cooldown ~2s even on wrong answers to prevent spam
-
-
         }
+
+        const revealDelay = input === correct ? 1200 : wrongRevealMs;
+
         setTimeout(() => {
             const modal = document.getElementById('math-modal');
             if (modal) {
@@ -1371,8 +1378,9 @@
             }
             mathActive = false;
             updateUI();
-        }, 1200);
+        }, revealDelay);
     }
+
 
 
     function gameLoop() {
@@ -1874,12 +1882,25 @@
         if(menuOpen) renderShop(); 
     };
 
+    const wrongRevealInput = document.getElementById('wrong-reveal-input');
+    if (wrongRevealInput) {
+        wrongRevealInput.value = wrongRevealMs;
+        wrongRevealInput.onchange = () => {
+            const v = parseInt(wrongRevealInput.value, 10);
+            if (!isNaN(v) && v >= 500) {
+                wrongRevealMs = v;
+                localStorage.setItem('stella_wrong_reveal_ms', wrongRevealMs);
+            }
+        };
+    }
+
     loadGame();
     resetWorld(); 
 	clampPlayer();   // 新增
 	clampWizard();   // 新增
     updateUI(); 
     gameLoop();
+
 
     setInterval(saveGame, 60000);
     // 绘制灵狐：狐狸特征（尖耳朵、蓬松毛发）
