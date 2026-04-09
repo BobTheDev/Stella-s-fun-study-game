@@ -728,10 +728,69 @@ let wizardDisabledUntil = 0, wizardHidden = false;
         const hair = ShopData.hair.find(h => h.id === equipped.hair);
         const shoe = ShopData.shoes.find(s => s.id === equipped.shoes);
 
+        const shoePalette = {
+            'Sneakers': '#4e342e',
+            'Cloud Sandals': '#b2ebf2',
+            'Bubble Bounce': '#80deea',
+            'Fire Walkers': '#ff7043',
+            'Star Sliders': '#ffd54f',
+            'Rainbow Sneakers': '#ec407a'
+        };
+        const shoeColor = shoePalette[shoe?.id] || '#555';
+
         ctx.fillStyle = "rgba(0,0,0,0.1)";
         ctx.beginPath(); ctx.ellipse(x, y+28, 15, 8, 0, 0, Math.PI*2); ctx.fill();
 
+        // shoes
+        ctx.fillStyle = shoeColor;
+        ctx.beginPath(); ctx.roundRect(x-14, y+14+bob, 12, 8, 3); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x+2, y+14+bob, 12, 8, 3); ctx.fill();
+        // shoe accents by effect
+        if (shoe?.id === 'Star Sliders') {
+            ctx.fillStyle = '#fff59d';
+            ctx.beginPath(); ctx.arc(x-8, y+18+bob, 2, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x+8, y+18+bob, 2, 0, Math.PI*2); ctx.fill();
+        } else if (shoe?.id === 'Fire Walkers') {
+            ctx.strokeStyle = '#ffab91'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(x-13, y+21+bob); ctx.lineTo(x-6, y+16+bob); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x+3, y+21+bob); ctx.lineTo(x+10, y+16+bob); ctx.stroke();
+        } else if (shoe?.id === 'Cloud Sandals') {
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.beginPath(); ctx.ellipse(x-8, y+21+bob, 7, 3, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(x+8, y+21+bob, 7, 3, 0, 0, Math.PI*2); ctx.fill();
+        }
+
+        // shoe aura (更显眼)
+        const effect = shoe?.effect;
+        ctx.save();
+        if (effect === 'fire') {
+            ctx.strokeStyle = 'rgba(255,87,34,0.8)'; ctx.lineWidth = 5; ctx.shadowColor = 'rgba(255,87,34,0.6)'; ctx.shadowBlur = 12;
+            ctx.beginPath(); ctx.ellipse(x-8, y+19+bob, 10, 5, 0, 0, Math.PI*2); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(x+8, y+19+bob, 10, 5, 0, 0, Math.PI*2); ctx.stroke();
+        } else if (effect === 'cloud') {
+            ctx.fillStyle = 'rgba(255,255,255,0.65)';
+            ctx.beginPath(); ctx.ellipse(x-8, y+21+bob, 10, 5, 0, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(x+8, y+21+bob, 10, 5, 0, 0, Math.PI*2); ctx.fill();
+        } else if (effect === 'bubble') {
+            ctx.strokeStyle = 'rgba(0,188,212,0.9)'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.ellipse(x-8, y+19+bob, 9, 5, 0, 0, Math.PI*2); ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(x+8, y+19+bob, 9, 5, 0, 0, Math.PI*2); ctx.stroke();
+        } else if (effect === 'star') {
+            ctx.fillStyle = 'rgba(255,215,0,0.9)';
+            ctx.beginPath(); ctx.moveTo(x-8, y+14+bob); ctx.lineTo(x-6, y+20+bob); ctx.lineTo(x-2, y+20+bob); ctx.lineTo(x-5, y+23+bob); ctx.lineTo(x-3, y+29+bob); ctx.lineTo(x-8, y+25+bob); ctx.lineTo(x-13, y+29+bob); ctx.lineTo(x-11, y+23+bob); ctx.lineTo(x-14, y+20+bob); ctx.lineTo(x-10, y+20+bob); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(x+8, y+14+bob); ctx.lineTo(x+10, y+20+bob); ctx.lineTo(x+14, y+20+bob); ctx.lineTo(x+11, y+23+bob); ctx.lineTo(x+13, y+29+bob); ctx.lineTo(x+8, y+25+bob); ctx.lineTo(x+3, y+29+bob); ctx.lineTo(x+5, y+23+bob); ctx.lineTo(x+2, y+20+bob); ctx.lineTo(x+6, y+20+bob); ctx.closePath(); ctx.fill();
+        } else if (effect === 'rainbow') {
+            const grd = ctx.createLinearGradient(x-10, y+14+bob, x+10, y+14+bob);
+            grd.addColorStop(0, '#ff5252'); grd.addColorStop(0.33, '#ffeb3b'); grd.addColorStop(0.66, '#40c4ff'); grd.addColorStop(1, '#ab47bc');
+            ctx.strokeStyle = grd; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(x-10, y+22+bob); ctx.lineTo(x-2, y+17+bob); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x+2, y+17+bob); ctx.lineTo(x+10, y+22+bob); ctx.stroke();
+        }
+        ctx.restore();
+
         let bodyColor = outfit.color;
+
+
         if (outfit.type === 'rainbow') bodyColor = `hsl(${Date.now()%360}, 70%, 60%)`;
         if (outfit.id === "Neon Runner") bodyColor = `hsl(${(Date.now()*0.2)%360}, 80%, 60%)`;
         
@@ -1467,11 +1526,12 @@ let wizardDisabledUntil = 0, wizardHidden = false;
             player.idleTime = 0;
             player.anim++;
             const sEffect = ShopData.shoes.find(s => s.id === equipped.shoes).effect;
-            if (player.anim % 5 === 0) emitParticles(player.x, player.y, sEffect);
+            if (player.anim % 3 === 0) emitParticles(player.x, player.y, sEffect);
             
             playerTrail.unshift({x:player.x, y:player.y});
             if(playerTrail.length > 200) playerTrail.pop();
         } else {
+
             player.idleTime += 16.6;
         }
 
