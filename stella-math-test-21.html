@@ -160,9 +160,11 @@
     let lastHungerTick = Date.now();
     let petPaused = false;
     let wrongRevealMs = parseInt(localStorage.getItem('stella_wrong_reveal_ms') || '5000', 10) || 5000;
+   let revealTimer = null;
 
     
     const GameConfig = {
+
         maxLevel: 50, maxPets: 10, keepPercent: 0.8,
         hStop: 55, hSlow: 105, sFactor: 0.3
     };
@@ -1338,7 +1340,9 @@
         if (!fb) { console.error("No feedback-box found! Proceeding without it"); }
         
 
-        if (input === correct) {
+        const isCorrect = input === correct;
+
+        if (isCorrect) {
             // hide wizard and set cooldown so it won't immediately trigger another question
             wizardHidden = true;
             wizardDisabledUntil = Date.now() + 2000; // cooldown ~2s to avoid rapid re-trigger
@@ -1367,19 +1371,25 @@
             wizardDisabledUntil = Date.now() + 2000; // cooldown ~2s even on wrong answers to prevent spam
         }
 
-        const revealDelay = input === correct ? 1200 : wrongRevealMs;
+        const infiniteReveal = !isCorrect && wrongRevealMs > 30000;
+        const revealDelay = isCorrect ? 1200 : wrongRevealMs;
 
-        setTimeout(() => {
-            const modal = document.getElementById('math-modal');
-            if (modal) {
-                modal.style.display = 'none';
-            } else {
-                console.error("Modal is null in setTimeout - it may have been removed from DOM!");
-            }
-            mathActive = false;
-            updateUI();
-        }, revealDelay);
+        if (revealTimer) clearTimeout(revealTimer);
+
+        if (!infiniteReveal) {
+            revealTimer = setTimeout(() => {
+                const modal = document.getElementById('math-modal');
+                if (modal) {
+                    modal.style.display = 'none';
+                } else {
+                    console.error("Modal is null in setTimeout - it may have been removed from DOM!");
+                }
+                mathActive = false;
+                updateUI();
+            }, revealDelay);
+        }
     }
+
 
 
 
