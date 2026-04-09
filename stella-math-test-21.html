@@ -162,9 +162,12 @@ let wizardDisabledUntil = 0, wizardHidden = false;
    let wrongRevealMs = parseInt(localStorage.getItem('stella_wrong_reveal_ms') || '5000', 10) || 5000;
    let revealTimer = null;
    let currentQuestionHadWrong = false;
+   let lastCanvasWidth = window.innerWidth;
+   let lastCanvasHeight = window.innerHeight;
 
     
     const GameConfig = {
+
 
 
         maxLevel: 50, maxPets: 10, keepPercent: 0.8,
@@ -1756,14 +1759,40 @@ let wizardDisabledUntil = 0, wizardHidden = false;
         });
     }
 	
+
 	window.addEventListener('resize', () => {
-		canvas.width = window.innerWidth;
-		canvas.height = window.innerHeight;
+        const oldW = canvas.width;
+        const oldH = canvas.height;
+        const newW = window.innerWidth;
+        const newH = window.innerHeight;
+
+        canvas.width = newW;
+        canvas.height = newH;
+
+        if (oldW > 0 && oldH > 0) {
+            const sx = newW / oldW;
+            const sy = newH / oldH;
+
+            trees.forEach(t => { t.x *= sx; t.y *= sy; });
+            garden.forEach(f => { f.x *= sx; f.y *= sy; });
+            player.x *= sx; player.y *= sy;
+            wizard.x *= sx; wizard.y *= sy;
+            petTrails.forEach(pt => {
+                if (!pt) return;
+                pt.x *= sx; pt.y *= sy;
+                pt.roamX *= sx; pt.roamY *= sy;
+            });
+            if (mouseTarget) { mouseTarget.x *= sx; mouseTarget.y *= sy; }
+        }
+
+        lastCanvasWidth = newW;
+        lastCanvasHeight = newH;
 		clampPlayer();
 		clampWizard();
 	});
 
     function renderPetPanel() {
+
         const container = document.getElementById('pet-list-container');
         container.innerHTML = '';
         if (petsOwned.length === 0) {
@@ -1841,15 +1870,21 @@ let wizardDisabledUntil = 0, wizardHidden = false;
 
     function resetWorld() {
         trees = []; for(let i=0; i<15; i++) trees.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, size: 20+Math.random()*15});
-        garden = garden.slice(0, flowers); 
+        if (!garden || garden.length === 0) {
+            garden = garden.slice(0, flowers);
+        }
     }
+
 
     // 自动保存
     function saveGame() {
         const data = {
             coins, flowers, totalFlowers, currentLevel, petFood,
             equipped, ownedItems, petsOwned, nextPetId,
-            lang: curLang
+            lang: curLang,
+            garden: garden.map(g => ({
+                x: g.x, y: g.y, color: g.color, centerColor: g.centerColor, angle: g.angle, isNewFlower: g.isNewFlower
+            }))
         };
         localStorage.setItem('stella_save_v17', JSON.stringify(data));
     }
@@ -1869,17 +1904,23 @@ let wizardDisabledUntil = 0, wizardHidden = false;
                 petsOwned = data.petsOwned || [];
                 nextPetId = data.nextPetId || 1;
                 curLang = data.lang || curLang;
+                garden = Array.isArray(data.garden) ? data.garden.map(g => ({
+                    x: g.x, y: g.y, color: g.color || '#ff69b4', centerColor: g.centerColor || '#ffeb3b', angle: g.angle || 0, isNewFlower: !!g.isNewFlower
+                })) : garden;
                 rebuildPetTrails();
             } catch(e) { console.error("Load fail", e); }
         }
     }
 
+
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    lastCanvasWidth = canvas.width; lastCanvasHeight = canvas.height;
     repositionWizard(); // 初始随机位置
 
     document.getElementById('next-level-btn').onclick = goToNextLevel;
     
     document.getElementById('new-game-btn').onclick = () => {
+
         if (confirm(t('confirmNewGame'))) {
             window.onbeforeunload = null;
             localStorage.removeItem('stella_save_v17');
