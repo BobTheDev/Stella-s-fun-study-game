@@ -734,9 +734,12 @@ let wizardDisabledUntil = 0, wizardHidden = false;
             'Bubble Bounce': '#80deea',
             'Fire Walkers': '#ff7043',
             'Star Sliders': '#ffd54f',
-            'Rainbow Sneakers': '#ec407a'
+            'Rainbow Sneakers': '#ec407a',
+            'Lava Stompers': '#ff7043',
+            'Void Steppers': '#7e57c2'
         };
         const shoeColor = shoePalette[shoe?.id] || '#555';
+
 
         ctx.fillStyle = "rgba(0,0,0,0.1)";
         ctx.beginPath(); ctx.ellipse(x, y+28, 15, 8, 0, 0, Math.PI*2); ctx.fill();
@@ -747,9 +750,27 @@ let wizardDisabledUntil = 0, wizardHidden = false;
         ctx.beginPath(); ctx.roundRect(x+2, y+14+bob, 12, 8, 3); ctx.fill();
         // shoe accents by effect
         if (shoe?.id === 'Star Sliders') {
-            ctx.fillStyle = '#fff59d';
-            ctx.beginPath(); ctx.arc(x-8, y+18+bob, 2, 0, Math.PI*2); ctx.fill();
-            ctx.beginPath(); ctx.arc(x+8, y+18+bob, 2, 0, Math.PI*2); ctx.fill();
+            const tHue = (Date.now() * 0.2) % 360;
+            const shimmer = ctx.createLinearGradient(x-12, y+14+bob, x+12, y+14+bob);
+            shimmer.addColorStop(0, `hsl(${tHue}, 90%, 65%)`);
+            shimmer.addColorStop(0.5, `hsl(${(tHue+120)%360}, 90%, 70%)`);
+            shimmer.addColorStop(1, `hsl(${(tHue+240)%360}, 90%, 65%)`);
+            ctx.fillStyle = shimmer;
+            ctx.beginPath(); ctx.roundRect(x-14, y+13+bob, 12, 10, 5); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(x+2, y+13+bob, 12, 10, 5); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.5;
+            ctx.strokeRect(x-14, y+13+bob, 12, 10);
+            ctx.strokeRect(x+2, y+13+bob, 12, 10);
+        } else if (shoe?.id === 'Void Steppers') {
+            const vGrad = ctx.createLinearGradient(x-14, y+14+bob, x+14, y+22+bob);
+            vGrad.addColorStop(0, '#6a1b9a');
+            vGrad.addColorStop(1, '#311b92');
+            ctx.fillStyle = vGrad;
+            ctx.beginPath(); ctx.roundRect(x-14, y+13+bob, 12, 10, 4); ctx.fill();
+            ctx.beginPath(); ctx.roundRect(x+2, y+13+bob, 12, 10, 4); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.arc(x-8, y+18+bob, 4, 0, Math.PI*2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(x+8, y+18+bob, 4, 0, Math.PI*2); ctx.stroke();
         } else if (shoe?.id === 'Fire Walkers') {
             ctx.strokeStyle = '#ffab91'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(x-13, y+21+bob); ctx.lineTo(x-6, y+16+bob); ctx.stroke();
@@ -764,6 +785,7 @@ let wizardDisabledUntil = 0, wizardHidden = false;
         const effect = shoe?.effect;
         ctx.save();
         if (effect === 'fire') {
+
             ctx.strokeStyle = 'rgba(255,87,34,0.8)'; ctx.lineWidth = 5; ctx.shadowColor = 'rgba(255,87,34,0.6)'; ctx.shadowBlur = 12;
             ctx.beginPath(); ctx.ellipse(x-8, y+19+bob, 10, 5, 0, 0, Math.PI*2); ctx.stroke();
             ctx.beginPath(); ctx.ellipse(x+8, y+19+bob, 10, 5, 0, 0, Math.PI*2); ctx.stroke();
@@ -776,10 +798,29 @@ let wizardDisabledUntil = 0, wizardHidden = false;
             ctx.beginPath(); ctx.ellipse(x-8, y+19+bob, 9, 5, 0, 0, Math.PI*2); ctx.stroke();
             ctx.beginPath(); ctx.ellipse(x+8, y+19+bob, 9, 5, 0, 0, Math.PI*2); ctx.stroke();
         } else if (effect === 'star') {
-            ctx.fillStyle = 'rgba(255,215,0,0.9)';
-            ctx.beginPath(); ctx.moveTo(x-8, y+14+bob); ctx.lineTo(x-6, y+20+bob); ctx.lineTo(x-2, y+20+bob); ctx.lineTo(x-5, y+23+bob); ctx.lineTo(x-3, y+29+bob); ctx.lineTo(x-8, y+25+bob); ctx.lineTo(x-13, y+29+bob); ctx.lineTo(x-11, y+23+bob); ctx.lineTo(x-14, y+20+bob); ctx.lineTo(x-10, y+20+bob); ctx.closePath(); ctx.fill();
-            ctx.beginPath(); ctx.moveTo(x+8, y+14+bob); ctx.lineTo(x+10, y+20+bob); ctx.lineTo(x+14, y+20+bob); ctx.lineTo(x+11, y+23+bob); ctx.lineTo(x+13, y+29+bob); ctx.lineTo(x+8, y+25+bob); ctx.lineTo(x+3, y+29+bob); ctx.lineTo(x+5, y+23+bob); ctx.lineTo(x+2, y+20+bob); ctx.lineTo(x+6, y+20+bob); ctx.closePath(); ctx.fill();
+            if (shoe?.id === 'Star Sliders') {
+                const hue = (Date.now()*0.4) % 360;
+                const grad = ctx.createLinearGradient(x-14, y+14+bob, x+14, y+24+bob);
+                grad.addColorStop(0, `hsl(${hue}, 100%, 65%)`);
+                grad.addColorStop(0.5, `hsl(${(hue+120)%360}, 100%, 70%)`);
+                grad.addColorStop(1, `hsl(${(hue+240)%360}, 100%, 65%)`);
+                ctx.strokeStyle = grad; ctx.lineWidth = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.shadowBlur = 14;
+                ctx.beginPath(); ctx.ellipse(x-8, y+19+bob, 11, 6, 0, 0, Math.PI*2); ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(x+8, y+19+bob, 11, 6, 0, 0, Math.PI*2); ctx.stroke();
+            } else if (shoe?.id === 'Void Steppers') {
+                ctx.strokeStyle = 'rgba(123,97,255,0.8)'; ctx.lineWidth = 5; ctx.shadowColor = 'rgba(103,58,183,0.7)'; ctx.shadowBlur = 18;
+                ctx.beginPath(); ctx.ellipse(x-8, y+19+bob, 12, 7, 0, 0, Math.PI*2); ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(x+8, y+19+bob, 12, 7, 0, 0, Math.PI*2); ctx.stroke();
+                ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.arc(x-8, y+19+bob, 4, 0, Math.PI*2); ctx.stroke();
+                ctx.beginPath(); ctx.arc(x+8, y+19+bob, 4, 0, Math.PI*2); ctx.stroke();
+            } else {
+                ctx.fillStyle = 'rgba(255,215,0,0.9)';
+                ctx.beginPath(); ctx.moveTo(x-8, y+14+bob); ctx.lineTo(x-6, y+20+bob); ctx.lineTo(x-2, y+20+bob); ctx.lineTo(x-5, y+23+bob); ctx.lineTo(x-3, y+29+bob); ctx.lineTo(x-8, y+25+bob); ctx.lineTo(x-13, y+29+bob); ctx.lineTo(x-11, y+23+bob); ctx.lineTo(x-14, y+20+bob); ctx.lineTo(x-10, y+20+bob); ctx.closePath(); ctx.fill();
+                ctx.beginPath(); ctx.moveTo(x+8, y+14+bob); ctx.lineTo(x+10, y+20+bob); ctx.lineTo(x+14, y+20+bob); ctx.lineTo(x+11, y+23+bob); ctx.lineTo(x+13, y+29+bob); ctx.lineTo(x+8, y+25+bob); ctx.lineTo(x+3, y+29+bob); ctx.lineTo(x+5, y+23+bob); ctx.lineTo(x+2, y+20+bob); ctx.lineTo(x+6, y+20+bob); ctx.closePath(); ctx.fill();
+            }
         } else if (effect === 'rainbow') {
+
             const grd = ctx.createLinearGradient(x-10, y+14+bob, x+10, y+14+bob);
             grd.addColorStop(0, '#ff5252'); grd.addColorStop(0.33, '#ffeb3b'); grd.addColorStop(0.66, '#40c4ff'); grd.addColorStop(1, '#ab47bc');
             ctx.strokeStyle = grd; ctx.lineWidth = 5;
@@ -1132,6 +1173,13 @@ let wizardDisabledUntil = 0, wizardHidden = false;
         if (type === 'fire') particles.push(new Particle(x, y+25, '#ff4500', (Math.random()-0.5)*2, Math.random()*2, 20, 4));
         else if (type === 'bubble') particles.push(new Particle(x, y+25, '#a2d2ff', (Math.random()-0.5)*1, -Math.random()*2, 40, 5));
         else if (type === 'star') particles.push(new Particle(x, y+25, '#ffd700', (Math.random()-0.5)*3, (Math.random()-0.5)*3, 15, 3));
+        else if (type === 'star-rainbow') {
+            const hue = (Date.now() * 2 + Math.random()*60) % 360;
+            particles.push(new Particle(x, y+25, `hsl(${hue}, 100%, 65%)`, (Math.random()-0.5)*3, (Math.random()-0.5)*3, 18, 3.5));
+        }
+        else if (type === 'void-star') {
+            particles.push(new Particle(x, y+25, 'rgba(123,97,255,0.9)', (Math.random()-0.5)*2, (Math.random()-0.5)*2, 18, 3.5));
+        }
         else if (type === 'foot') particles.push(new Particle(x, y+28, 'rgba(0,0,0,0.1)', 0, 0, 50, 4));
         else if (type === 'sparkle') particles.push(new Particle(x+(Math.random()-0.5)*30, y+(Math.random()-0.5)*30, '#fff', 0, -1, 20, 2));
         else if (type === 'cloud') particles.push(new Particle(x, y+25, 'rgba(255,255,255,0.4)', (Math.random()-0.5)*1, -0.5, 30, 8));
@@ -1139,6 +1187,7 @@ let wizardDisabledUntil = 0, wizardHidden = false;
             const hue = (Date.now() * 0.5) % 360;
             particles.push(new Particle(x, y+28, `hsl(${hue}, 80%, 60%)`, 0, 0, 45, 6));
         }
+
     }
 
     class Particle {
@@ -1525,12 +1574,16 @@ let wizardDisabledUntil = 0, wizardHidden = false;
         if (player.moving) {
             player.idleTime = 0;
             player.anim++;
-            const sEffect = ShopData.shoes.find(s => s.id === equipped.shoes).effect;
+            const shoeCfg = ShopData.shoes.find(s => s.id === equipped.shoes);
+            let sEffect = shoeCfg.effect;
+            if (shoeCfg.id === 'Star Sliders') sEffect = 'star-rainbow';
+            else if (shoeCfg.id === 'Void Steppers') sEffect = 'void-star';
             if (player.anim % 3 === 0) emitParticles(player.x, player.y, sEffect);
             
             playerTrail.unshift({x:player.x, y:player.y});
             if(playerTrail.length > 200) playerTrail.pop();
         } else {
+
 
             player.idleTime += 16.6;
         }
