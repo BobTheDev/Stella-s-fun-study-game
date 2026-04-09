@@ -155,15 +155,17 @@
     let equipped = { outfits: "Pink Dress", shoes: "Sneakers", hair: "Black Bob" };
     let ownedItems = { outfits: {"Pink Dress": true}, shoes: {"Sneakers": true}, hair: {"Black Bob": true} };
     let petsOwned = [], nextPetId = 1;
-    let menuOpen = false, petPanelOpen = false, mathActive = false, debugOpen = false, selectedMathIndex = 0;
- let wizardDisabledUntil = 0, wizardHidden = false;
-    let lastHungerTick = Date.now();
-    let petPaused = false;
-    let wrongRevealMs = parseInt(localStorage.getItem('stella_wrong_reveal_ms') || '5000', 10) || 5000;
+let menuOpen = false, petPanelOpen = false, mathActive = false, debugOpen = false, selectedMathIndex = 0;
+let wizardDisabledUntil = 0, wizardHidden = false;
+   let lastHungerTick = Date.now();
+   let petPaused = false;
+   let wrongRevealMs = parseInt(localStorage.getItem('stella_wrong_reveal_ms') || '5000', 10) || 5000;
    let revealTimer = null;
+   let currentQuestionHadWrong = false;
 
     
     const GameConfig = {
+
 
         maxLevel: 50, maxPets: 10, keepPercent: 0.8,
         hStop: 55, hSlow: 105, sFactor: 0.3
@@ -1232,10 +1234,11 @@
     }
 
     function startMath() {
-        mathActive = true; selectedMathIndex = 0;
+        mathActive = true; selectedMathIndex = 0; currentQuestionHadWrong = false;
         
         const modal = document.getElementById('math-modal');
         const feedbackBox = document.getElementById('feedback-box');
+
         const questionText = document.getElementById('question-text');
         const optionsContainer = document.getElementById('options-container');
         
@@ -1349,18 +1352,22 @@
 
 
             if (fb) { fb.innerText = t('correct'); fb.style.color = "green"; }
-            coins += 10; flowers++; totalFlowers++;
-            
-            const petalC = `hsl(${Math.random()*360}, 70%, 75%)`;
-            garden.push({
-                x: player.x, 
-                y: player.y, 
-                color: petalC,
-                centerColor: '#ffeb3b',
-                angle: Math.random() * Math.PI,
-                isNewFlower: true
-            });
+            const eligibleForReward = !currentQuestionHadWrong;
+            if (eligibleForReward) {
+                coins += 10; flowers++; totalFlowers++;
+                
+                const petalC = `hsl(${Math.random()*360}, 70%, 75%)`;
+                garden.push({
+                    x: player.x, 
+                    y: player.y, 
+                    color: petalC,
+                    centerColor: '#ffeb3b',
+                    angle: Math.random() * Math.PI,
+                    isNewFlower: true
+                });
+            }
         } else {
+            currentQuestionHadWrong = true;
             if (fb) { fb.innerText = t('wrong').replace('{a}', correct); fb.style.color = "red"; }
             const btns = document.querySelectorAll('.option-btn');
             btns.forEach(b => {
@@ -1373,6 +1380,7 @@
 
         const infiniteReveal = !isCorrect && wrongRevealMs > 30000;
         const revealDelay = isCorrect ? 1200 : wrongRevealMs;
+
 
         if (revealTimer) clearTimeout(revealTimer);
 
